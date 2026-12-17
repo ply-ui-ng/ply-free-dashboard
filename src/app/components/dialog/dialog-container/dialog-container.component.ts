@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   AfterViewInit,
   Component,
@@ -18,6 +14,7 @@ import { animate, style, transition, trigger, animateChild, query } from '@angul
 import { FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
 import { DialogContainer } from '../dialog-container';
 import { DialogContext } from '../dialog-context';
+import { BASE_UI_I18N } from '../../i18n/i18n';
 
 let dialogLabelIdCounter = 0;
 
@@ -57,6 +54,7 @@ export class DialogContainerComponent implements DialogContainer, AfterViewInit,
   /** Browser-only DOM work below; prerendering runs these hooks too. */
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   className = '';
+  hideOnBackdropClick = true;
 
   readonly container = viewChild.required('container', { read: ViewContainerRef });
   readonly dialogBox = viewChild<ElementRef<HTMLElement>>('dialogBox');
@@ -69,6 +67,7 @@ export class DialogContainerComponent implements DialogContainer, AfterViewInit,
   private previouslyFocused: HTMLElement | null = null;
   private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private focusTrapFactory = inject(FocusTrapFactory);
+  private readonly i18n = inject(BASE_UI_I18N);
 
   ngAfterViewInit(): void {
     if (!this.isSsrSafeBrowser) return;
@@ -83,23 +82,33 @@ export class DialogContainerComponent implements DialogContainer, AfterViewInit,
     this.previouslyFocused?.focus();
   }
 
+  onBackdropClick(): void {
+    if (this.hideOnBackdropClick) {
+      this.context?.close();
+    }
+  }
+
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.context?.close();
   }
 
-  private applyDialogLabelling(): void {
+  applyDialogLabelling(): void {
     const box = this.dialogBox()?.nativeElement;
     if (!box) return;
 
-    const heading = box.querySelector('h1, h2, h3, [ply-dialog-header], ply-dialog-header');
+    const heading =
+      box.querySelector('h1, h2, h3') ??
+      box.querySelector('[ply-dialog-header], ply-dialog-header');
     if (heading instanceof HTMLElement) {
       if (!heading.id) {
         heading.id = this.dialogLabelId;
       }
       box.setAttribute('aria-labelledby', heading.id);
+      box.removeAttribute('aria-label');
     } else {
-      box.setAttribute('aria-label', 'Dialog');
+      box.setAttribute('aria-label', this.i18n.dialog);
+      box.removeAttribute('aria-labelledby');
     }
   }
 }

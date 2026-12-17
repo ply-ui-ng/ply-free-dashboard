@@ -1,14 +1,9 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 @if (open()) {
-<div class="fixed inset-0 z-1000 bg-slate-900/50 dark:bg-slate-900/80 backdrop-blur-sm"
+<div role="presentation" class="fixed inset-0 z-1000 bg-slate-900/50 dark:bg-slate-900/80 backdrop-blur-sm"
   [@fade] (click)="onBackdropClick()"></div>
 
 <div
-  class="fixed bottom-0 left-0 right-0 z-1001 mx-auto w-full sm:max-w-140 flex flex-col bg-white dark:bg-slate-900 rounded-t-2xl shadow-2xl overflow-hidden"
+  class="fixed bottom-0 start-0 end-0 z-1001 mx-auto w-full sm:max-w-140 flex flex-col bg-white dark:bg-slate-900 rounded-t-2xl shadow-2xl overflow-hidden"
   [class]="heightClass()"
   [style.height]="customHeightStyle()"
   [style.transform]="'translateY(' + dragOffset() + 'px)'"
@@ -21,7 +16,8 @@
   role="dialog"
   aria-modal="true"
   [attr.aria-label]="sheetLabel()"
-  (click)="$event.stopPropagation()">
+  (click)="$event.stopPropagation()"
+  (keydown.escape)="onBackdropClick()">
 
   @if (showHandle()) {
   <div class="flex justify-center py-3 cursor-grab active:cursor-grabbing touch-none shrink-0"
@@ -32,7 +28,7 @@
 
   @if (showClose()) {
   <button ply-icon-button color="transparent" size="sm" (click)="close()"
-    class="absolute! top-3 right-3 z-10" aria-label="Close bottom sheet">
+    class="absolute! top-3 end-3 z-10" [attr.aria-label]="i18n.closeBottomSheet">
     <ply-icon name="close"></ply-icon>
   </button>
   }

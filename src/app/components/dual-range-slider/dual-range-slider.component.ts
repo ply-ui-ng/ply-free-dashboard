@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,7 +5,7 @@ import {
   computed,
   forwardRef,
   input,
-  model,
+
   numberAttribute,
   signal,
 } from '@angular/core';
@@ -39,56 +35,6 @@ import { cn } from '../tw-merge/tw-merge';
   host: {
     '[class]': 'hostClass()',
   },
-  styles: [
-    `
-      :host input[type='range'] {
-        -webkit-appearance: none;
-        appearance: none;
-        background: transparent;
-        pointer-events: none;
-      }
-      :host input[type='range']::-webkit-slider-runnable-track {
-        background: transparent;
-        height: 0.375rem;
-      }
-      :host input[type='range']::-moz-range-track {
-        background: transparent;
-        height: 0.375rem;
-        border: none;
-      }
-      :host input[type='range']::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        pointer-events: auto;
-        height: 1rem;
-        width: 1rem;
-        margin-top: -0.3125rem;
-        border-radius: 9999px;
-        border: 2px solid white;
-        box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-        cursor: pointer;
-        background: var(--ply-dual-thumb);
-      }
-      :host input[type='range']::-moz-range-thumb {
-        pointer-events: auto;
-        height: 1rem;
-        width: 1rem;
-        border-radius: 9999px;
-        border: 2px solid white;
-        box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-        cursor: pointer;
-        background: var(--ply-dual-thumb);
-      }
-      :host input[type='range']:disabled::-webkit-slider-thumb {
-        cursor: default;
-        opacity: 0.6;
-      }
-      :host input[type='range']:disabled::-moz-range-thumb {
-        cursor: default;
-        opacity: 0.6;
-      }
-    `,
-  ],
 })
 export class DualRangeSliderComponent implements ControlValueAccessor {
   /**
@@ -129,7 +75,18 @@ export class DualRangeSliderComponent implements ControlValueAccessor {
    * @example
    * <ply-dual-range-slider [disabled]="true" [(ngModel)]="range"></ply-dual-range-slider>
    */
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
 
   /**
    * Always show the selected start–end label after the track.
@@ -175,10 +132,19 @@ export class DualRangeSliderComponent implements ControlValueAccessor {
   readonly end = signal(80);
   readonly activeThumb = signal<'start' | 'end' | null>(null);
 
-  private onChange: (value: DualRangeValue) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: DualRangeValue) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   protected readonly hostClass = computed(() => cn('block w-full', this.extraClass()));
+
+  protected readonly rangeInputClass =
+    'absolute inset-x-0 top-1/2 h-8 w-full -translate-y-1/2 appearance-none bg-transparent pointer-events-none ' +
+    '[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent ' +
+    '[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent ' +
+    '[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:mt-[-0.3125rem] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0_/_0.25)] [&::-webkit-slider-thumb]:bg-[var(--ply-dual-thumb)] ' +
+    '[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:shadow-[0_1px_3px_rgb(0_0_0_/_0.25)] [&::-moz-range-thumb]:bg-[var(--ply-dual-thumb)] ' +
+    'disabled:[&::-webkit-slider-thumb]:cursor-default disabled:[&::-webkit-slider-thumb]:opacity-60 ' +
+    'disabled:[&::-moz-range-thumb]:cursor-default disabled:[&::-moz-range-thumb]:opacity-60';
 
   protected readonly thumbCssVar = computed(() => {
     const map: Record<SliderColor, string> = {
@@ -280,7 +246,7 @@ export class DualRangeSliderComponent implements ControlValueAccessor {
   }
 
   onStartInput(event: Event): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
     const raw = Number((event.target as HTMLInputElement).value);
     const next = Math.min(this.clamp(raw), this.end());
     this.start.set(next);
@@ -289,7 +255,7 @@ export class DualRangeSliderComponent implements ControlValueAccessor {
   }
 
   onEndInput(event: Event): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
     const raw = Number((event.target as HTMLInputElement).value);
     const next = Math.max(this.clamp(raw), this.start());
     this.end.set(next);
@@ -338,6 +304,6 @@ export class DualRangeSliderComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 }

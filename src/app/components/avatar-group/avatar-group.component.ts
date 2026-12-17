@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, computed, input ,
   ChangeDetectionStrategy
 } from '@angular/core';
@@ -58,6 +54,6 @@ export class AvatarGroupComponent {
   });
 
   readonly borderClasses = computed(() => {
-    return 'rounded-full border-2 border-white dark:border-slate-800 -ml-4 first:ml-0 group-hover:-ml-2 transition-[margin] duration-300 ease-in-out';
+    return 'rounded-full border-2 border-white dark:border-slate-800 -ms-4 first:ms-0 group-hover:-ms-2 transition-[margin] duration-300 ease-in-out';
   });
 }

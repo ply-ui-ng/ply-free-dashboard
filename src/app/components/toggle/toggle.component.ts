@@ -1,16 +1,13 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 
 import { Component, forwardRef, input, model, computed ,
+  signal,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { ToggleColor, ToggleSize, ToggleShape } from "../types";
 
 /**
  * A highly customizable toggle/switch component.
- * Integrates natively with Angular Forms (`ngModel` and `formControlName`).
+ * Integrates natively with Angular Forms (`ngModel`, `formControlName`, and signal-forms `[formField]`).
  * 
  * @example
  * <ply-toggle [(ngModel)]="isActive" color="success" size="lg" shape="rounded"></ply-toggle>
@@ -41,25 +38,40 @@ export class ToggleComponent implements ControlValueAccessor {
    * Accessible name applied to the underlying checkbox input, for cases where
    * the toggle has no adjacent visible text label (e.g. a standalone switch).
    *
+   * Bound as a property (not `aria-label`): Angular applies `aria-*` attribute
+   * bindings to the host element, which never reaches this input.
+   *
    * @example
-   * <ply-toggle aria-label="Two-factor authentication"></ply-toggle>
+   * <ply-toggle [ariaLabel]="'Two-factor authentication'"></ply-toggle>
    */
-  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'ariaLabel' });
 
   /** Disables the toggle, preventing interaction. */
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
   
   /** The current checked/unchecked state. */
   readonly checked = model(false);
 
-  private onChange: (value: boolean) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: boolean) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   readonly containerClasses = computed(() => {
     const base = 'cursor-pointer inline-block relative transition-all duration-300';
     const sizeMap: Record<ToggleSize, string> = {
       'sm': 'h-5 w-9',
       'md': 'h-6 w-11',
+      'default': 'h-6 w-11',
       'lg': 'h-7 w-[52px]'
 };
     return `${base} ${sizeMap[this.size()] || sizeMap['md']}`;
@@ -86,7 +98,7 @@ export class ToggleComponent implements ControlValueAccessor {
   });
 
   readonly thumbClasses = computed(() => {
-    const base = 'bg-white absolute left-0.5 top-0.5 transform transition-all duration-300 peer-disabled:cursor-default';
+    const base = 'bg-white absolute start-0.5 top-0.5 transform transition-all duration-300 peer-disabled:cursor-default';
     
     const shapeMap: Record<ToggleShape, string> = {
       'rounded': 'rounded-full',
@@ -95,9 +107,10 @@ export class ToggleComponent implements ControlValueAccessor {
 };
 
     const sizeMap: Record<ToggleSize, string> = {
-      'sm': 'h-4 w-4 peer-checked:translate-x-4',
-      'md': 'h-5 w-5 peer-checked:translate-x-5',
-      'lg': 'h-6 w-6 peer-checked:translate-x-6'
+      'sm': 'h-4 w-4 peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4',
+      'md': 'h-5 w-5 peer-checked:translate-x-5 rtl:peer-checked:-translate-x-5',
+      'default': 'h-5 w-5 peer-checked:translate-x-5 rtl:peer-checked:-translate-x-5',
+      'lg': 'h-6 w-6 peer-checked:translate-x-6 rtl:peer-checked:-translate-x-6',
 };
 
     return `${base} ${shapeMap[this.shape()] || shapeMap['smooth']} ${sizeMap[this.size()] || sizeMap['md']}`;
@@ -123,6 +136,6 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 }

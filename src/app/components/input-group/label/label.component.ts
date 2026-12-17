@@ -1,8 +1,4 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Component, computed, input ,
+import { Component, computed, input, signal,
   ChangeDetectionStrategy
 } from '@angular/core';
 import { cn } from '../../tw-merge/tw-merge';
@@ -21,6 +17,16 @@ import { cn } from '../../tw-merge/tw-merge';
 })
 export class LabelComponent {
   readonly extraClass = input('', { alias: 'class' });
+
+  /** Explicit `for` attribute; `ply-input-group` auto-fills it via {@link associatedId}. */
+  readonly forInput = input('', { alias: 'for' });
+
+  /** Set by `ply-input-group` to associate this label with the projected control. */
+  readonly associatedId = signal('');
+
+  /** Native `<label for>` — explicit input wins, otherwise the group's generated id. */
+  protected readonly effectiveFor = computed(() => this.forInput() || this.associatedId() || null);
+
   protected readonly hostCls = computed(() =>
     cn('block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1', this.extraClass())
   );

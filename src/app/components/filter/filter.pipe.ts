@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Pipe, PipeTransform } from '@angular/core';
 
 /**
@@ -16,7 +12,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class FilterPipe implements PipeTransform {
   transform<T>(
-    data: T[],
+    data: T[] | null | undefined,
     filterValue: string,
     filterKeys?: string | string[]
   ): T[] {

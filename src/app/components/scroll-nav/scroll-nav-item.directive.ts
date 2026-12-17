@@ -1,12 +1,7 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Directive,
   ElementRef,
   inject,
-  NgZone,
   input,
   signal,
   output
@@ -24,7 +19,8 @@ import {
   host: {
     '(click)': 'onClick()',
     '[class.scroll-nav-item]': 'true',
-    '[class.!text-blue-500]': 'isActive()',
+    '[class.!text-blue-600]': 'isActive()',
+    '[class.dark:!text-blue-400]': 'isActive()',
     '[attr.aria-current]': 'isActive() ? "location" : null',
   },
 })

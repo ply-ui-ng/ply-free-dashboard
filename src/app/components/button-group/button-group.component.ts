@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   computed,
@@ -52,7 +48,7 @@ export class ButtonGroupComponent implements ControlValueAccessor {
    * <ply-button-group size="sm">...</ply-button-group>
    */
   readonly size = input<GroupButtonSize>('default');
-  readonly change     = output<unknown>();
+  readonly valueChange = output<unknown>();
 
   readonly buttons = contentChildren(GroupButtonComponent);
 
@@ -63,8 +59,8 @@ export class ButtonGroupComponent implements ControlValueAccessor {
     )
   );
 
-  private onChange: (v: unknown) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (v: unknown) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
   private currentValue: unknown;
   private toggleButtonService = inject(ToggleButtonService);
 
@@ -83,7 +79,7 @@ export class ButtonGroupComponent implements ControlValueAccessor {
     this.buttons().forEach(b => b.active.set(false));
     btn.active.set(true);
     this.currentValue = btn.value();
-    this.change.emit(this.currentValue);
+    this.valueChange.emit(this.currentValue);
     this.onChange(this.currentValue);
     this.onTouched();
   }
@@ -95,5 +91,5 @@ export class ButtonGroupComponent implements ControlValueAccessor {
   writeValue(v: unknown)                   { this.currentValue = v; this.selectByValue(v); }
   registerOnChange(fn: (v: unknown) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void)          { this.onTouched = fn; }
-  setDisabledState?(_: boolean): void {}
+  setDisabledState?(_: boolean): void { return; }
 }

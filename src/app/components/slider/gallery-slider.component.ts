@@ -1,14 +1,9 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   OnDestroy,
   AfterContentInit,
   HostListener,
   PLATFORM_ID,
   inject,
-  ChangeDetectorRef,
   forwardRef,
   input,
   output,
@@ -19,6 +14,7 @@ import { Component,
 import { isPlatformBrowser } from '@angular/common';
 import { Subject, Subscription, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { injectElementDirection } from '../direction/inject-direction';
 import { IconComponent } from '../icon/icon.component';
 import { IconButtonDirective } from '../button/ply-icon-button.directive';
 import { GALLERY_SLIDER_TOKEN } from './slider.tokens';
@@ -46,25 +42,11 @@ import { cn } from '../tw-merge/tw-merge';
     '[class]': 'hostClass()',
     '[class.carousel-dark]': 'dark()',
     '(mouseenter)': 'onMouseEnter()',
-    '(mouseleave)': 'onMouseLeave()'
-},
-  styles: [
-    `
-      @keyframes fadeInDown {
-        from { opacity: 0; transform: translateY(-20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      :host ::ng-deep .active .animate-fadeInDown { animation: fadeInDown 1s ease-out forwards; }
-      :host ::ng-deep .active .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
-      :host ::ng-deep .carousel-item:not(.active) .animate-fadeInDown,
-      :host ::ng-deep .carousel-item:not(.active) .animate-fadeInUp { opacity: 0; }
-    `]
+    '(mouseleave)': 'onMouseLeave()',
+  },
 })
 export class GallerySliderComponent implements AfterContentInit, OnDestroy {
+  private readonly writingDirection = injectElementDirection();
   /** Additional CSS classes to merge into the host element. */
   readonly extraClass = input('', { alias: "class" });
 
@@ -114,6 +96,14 @@ export class GallerySliderComponent implements AfterContentInit, OnDestroy {
     return this.items().length > 0 ? this.items().length : (this.slides()?.length || 1);
   });
 
+  /** Slide track moves toward the inline end, so RTL shifts the opposite way. */
+  readonly trackTransform = computed(() => {
+    if (this.transition() !== 'slide') return 'none';
+    const shift = this.activeIndex() * (100 / this.totalItems());
+    const sign = this.writingDirection() === 'rtl' ? 1 : -1;
+    return `translateX(${sign * shift}%)`;
+  });
+
   readonly trackClass = computed(() => cn(
     'carousel-track h-full',
     this.transition() === 'slide' && 'flex transition-transform duration-600 ease-in-out',
@@ -132,7 +122,6 @@ export class GallerySliderComponent implements AfterContentInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
   private platformId = inject(PLATFORM_ID);
-  private cdr = inject(ChangeDetectorRef);
   private timerSubscription?: Subscription;
 
   private startX: number | null = null;
@@ -182,8 +171,7 @@ export class GallerySliderComponent implements AfterContentInit, OnDestroy {
     this.direction.set(direction || (index > activeIndex ? 'next' : 'prev'));
     this.activeIndex.set(index);
     this.updateActiveItem();
-    this.itemChange.emit(activeIndex);
-    this.cdr.detectChanges();
+    this.itemChange.emit(index);
     this.restartAutoplay();
   }
 
@@ -257,9 +245,10 @@ export class GallerySliderComponent implements AfterContentInit, OnDestroy {
     const deltaX = endX - this.startX;
     this.startX = null;
 
-    if (deltaX > this.threshold) {
+    const rtl = this.writingDirection() === 'rtl';
+    if ((rtl ? deltaX < -this.threshold : deltaX > this.threshold)) {
       this.prev();
-    } else if (deltaX < -this.threshold) {
+    } else if ((rtl ? deltaX > this.threshold : deltaX < -this.threshold)) {
       this.next();
     }
   }

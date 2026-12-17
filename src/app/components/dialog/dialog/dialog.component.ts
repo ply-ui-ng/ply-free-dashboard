@@ -1,13 +1,25 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { AfterViewInit, Component, input, contentChild ,
+import { AfterViewInit, Component, input, contentChild, computed ,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DialogBodyComponent } from '../dialog-body/dialog-body.component';
 import { injectTimers } from '../../safe-timer/safe-timer';
+
+/**
+ * Turn a `width` input into a CSS size.
+ * Template attributes are always strings (`width="400"`), so a bare number
+ * must become `400px` — unitless CSS width is invalid and the overlay
+ * flex layout then stretches the dialog to the viewport.
+ */
+function cssWidth(width: number | string | undefined | null): string | null {
+  if (width == null || width === '') return null;
+  if (typeof width === 'number') {
+    return Number.isFinite(width) ? `${width}px` : null;
+  }
+  const trimmed = width.trim();
+  if (!trimmed) return null;
+  if (/^\d+(\.\d+)?$/.test(trimmed)) return `${trimmed}px`;
+  return trimmed;
+}
 
 /**
  * The main wrapper component for dialog/modal content.
@@ -23,14 +35,21 @@ import { injectTimers } from '../../safe-timer/safe-timer';
 @Component({
   selector: 'ply-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
-  templateUrl: './dialog.component.html'
+  imports: [],
+  templateUrl: './dialog.component.html',
+  host: {
+    class: 'block w-fit max-w-full',
+    '[style.width]': 'widthStyle()',
+  },
 })
 export class DialogComponent implements AfterViewInit {
   /** Timers cancelled automatically on destroy — see utils/safe-timer. */
   private readonly timers = injectTimers();
-  /** Explicit width in pixels. If not provided, it relies on Tailwind classes or content size. */
-  readonly width = input<number>();
+  /** Explicit width: pixels as a number or any CSS width string (e.g. `'640'`, `'48rem'`). */
+  readonly width = input<number | string>();
+
+  /** Resolved CSS width, or `null` to size to content instead of stretching. */
+  protected readonly widthStyle = computed(() => cssWidth(this.width()));
   
   /** Explicit height in pixels. Applied dynamically to the `ply-dialog-body` for scrolling. */
   readonly height = input<number>();

@@ -1,10 +1,5 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <div
-  class="flex h-9 w-full items-center overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800"
+  class="flex h-9 w-full items-center overflow-hidden rounded-[var(--ply-radius)] border border-slate-300 bg-white transition-colors duration-200 focus-within:border-[var(--ply-primary)] focus-within:ring-2 focus-within:ring-[var(--ply-ring)] dark:border-slate-700 dark:bg-slate-800"
   [class.opacity-50]="disabled()"
   [class.pointer-events-none]="disabled()">
   @if (showSymbol()) {
@@ -17,7 +12,7 @@
     inputmode="decimal"
     autocomplete="off"
     class="h-9 min-h-9 w-full appearance-none bg-transparent px-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed dark:text-slate-100 dark:placeholder:text-slate-500"
-    [class.pl-3]="!showSymbol()"
+    [class.ps-3]="!showSymbol()"
     [value]="displayText()"
     [placeholder]="placeholder()"
     [disabled]="disabled()"

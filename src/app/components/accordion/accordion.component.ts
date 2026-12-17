@@ -1,12 +1,10 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
+  ElementRef,
   OnDestroy,
   computed,
   contentChildren,
   effect,
+  inject,
   input,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 
@@ -14,6 +12,7 @@ import { outputToObservable } from '@angular/core/rxjs-interop';
 import { AccordionItemComponent } from './accordion-item/accordion-item.component';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { DOCUMENT } from '@angular/common';
 import { cn } from '../tw-merge/tw-merge';
 
 /**
@@ -29,9 +28,12 @@ import { cn } from '../tw-merge/tw-merge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './accordion.component.html',
-  host: { '[class]': 'hostCls()' }
+  host: { '[class]': 'hostCls()', '(keydown)': 'onHostKeydown($event)' }
 })
 export class AccordionComponent implements OnDestroy {
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly document = inject(DOCUMENT);
+
   readonly extraClass = input('', { alias: 'class' });
   readonly multi = input(false, { transform: booleanAttribute });
 
@@ -39,7 +41,7 @@ export class AccordionComponent implements OnDestroy {
 
   protected readonly hostCls = computed(() =>
     cn(
-      'overflow-hidden flex flex-col rounded-xl border border-slate-300 dark:border-slate-700',
+      'overflow-hidden flex flex-col rounded-[var(--ply-radius)] border border-slate-300 dark:border-slate-700',
       this.extraClass()
     )
   );
@@ -63,6 +65,31 @@ export class AccordionComponent implements OnDestroy {
           if (isOpen && !this.multi()) this.closeAllExcept(item);
         });
     });
+  }
+
+  /**
+   * WAI-ARIA accordion keyboard pattern: arrow keys move focus between header
+   * buttons, Home/End jump to the first/last item.
+   */
+  onHostKeydown(event: KeyboardEvent): void {
+    const key = event.key;
+    if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return;
+
+    const headers = Array.from(
+      this.elementRef.nativeElement.querySelectorAll('button[aria-expanded]')
+    ) as HTMLButtonElement[];
+    if (!headers.length) return;
+
+    const current = this.document.activeElement as HTMLButtonElement | null;
+    const index = headers.indexOf(current!);
+    let next = 0;
+    if (key === 'ArrowDown') next = index < 0 ? 0 : (index + 1) % headers.length;
+    if (key === 'ArrowUp') next = index < 0 ? headers.length - 1 : (index - 1 + headers.length) % headers.length;
+    if (key === 'Home') next = 0;
+    if (key === 'End') next = headers.length - 1;
+
+    event.preventDefault();
+    headers[next].focus();
   }
 
   closeAllExcept(exceptItem: AccordionItemComponent): void {

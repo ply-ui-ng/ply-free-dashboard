@@ -1,9 +1,5 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
 
-
-import { Component, forwardRef, input, model, signal, computed ,
+import { Component, forwardRef, input, signal, computed ,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { SliderColor } from "../types";
@@ -25,17 +21,28 @@ export class RangeSliderComponent implements ControlValueAccessor {
   readonly max = input(100);
   readonly step = input(1);
   readonly color = input<SliderColor>('primary');
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
   readonly showValue = input(false, { transform: booleanAttribute });
   readonly showMinMax = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input('Slider');
 
   readonly value = signal(0);
-  private onChange: (value: number) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: number) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   readonly trackClasses = computed(() => {
-    const base = 'w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-default focus:outline-none range-thumb';
+    const base = 'w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ply-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ply-background)] range-thumb';
     const colorMap: Record<SliderColor, string> = {
       'primary': 'accent-blue-500',
       'success': 'accent-green-500',
@@ -77,6 +84,6 @@ export class RangeSliderComponent implements ControlValueAccessor {
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 }

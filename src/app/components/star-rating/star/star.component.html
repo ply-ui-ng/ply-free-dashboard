@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <svg
   viewBox="0 0 1160 200"
   class="h-5 w-auto"
@@ -16,25 +11,25 @@
   >
   <defs>
     <polygon
-      id="star"
+      [attr.id]="uid + '-star'"
       points="100,0 131,66 200,76 150,128 162,200 100,166 38,200 50,128 0,76 69,66 "
       />
 
-    <clipPath id="stars">
+    <clipPath [attr.id]="uid + '-stars'">
       @for (rating of ratings; track rating) {
         <use
-          href="#star"
+          [attr.href]="'#' + uid + '-star'"
           [attr.x]="rating.x"
           />
       }
     </clipPath>
   </defs>
-  <rect class="fill-slate-300 w-full h-full" clip-path="url(#stars)"></rect>
+  <rect class="fill-slate-300 w-full h-full" [attr.clip-path]="'url(#' + uid + '-stars)'"></rect>
 
   <rect
     class="h-full fill-[#FFB800]"
     [style.width]="fillWidth()"
-    clip-path="url(#stars)"
+    [attr.clip-path]="'url(#' + uid + '-stars)'"
     #startRect
   ></rect>
   @for (rating of ratings; track rating) {

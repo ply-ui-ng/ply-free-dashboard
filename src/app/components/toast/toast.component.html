@@ -1,22 +1,36 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 @for (group of positionGroups(); track group.position) {
-<div [class]="getContainerClasses(group.position)">
+<div
+  data-toast-stack
+  [class]="getContainerClasses(group.position)"
+  [style]="getContainerStyle(group)"
+  (pointerenter)="onStackEnter()"
+  (pointerleave)="onStackLeave()"
+  (focusin)="onStackEnter()"
+  (focusout)="onStackLeave($event)">
   @for (toast of group.items; track toast.id) {
-  <div [class]="getToastClasses(toast)" [attr.role]="getToastRole(toast)" aria-live="polite" aria-atomic="true">
+  <div
+    [attr.data-toast-id]="toast.id"
+    [class]="getToastClasses(toast)"
+    [style]="getToastStyle(toast, group)"
+    [attr.role]="getToastRole(toast)"
+    [attr.inert]="isToastInert(toast, group) ? '' : null"
+    aria-atomic="true"
+    (pointerdown)="onPointerDown($event, toast)"
+    (pointermove)="onPointerMove($event, toast)"
+    (pointerup)="onPointerUp($event, toast)"
+    (pointercancel)="onPointerUp($event, toast)">
     <ply-icon [name]="toast.icon" [class]="getIconClasses(toast)" aria-hidden="true"></ply-icon>
     <span class="flex-1 text-sm font-medium">{{ toast.message }}</span>
     @if (toast.action) {
     <button type="button"
-      class="shrink-0 text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+      [class]="getActionClasses()"
       (click)="runAction(toast)">
       {{ toast.action.label }}
     </button>
     }
-    <button type="button" class="flex items-center justify-center shrink-0" (click)="dismissToast(toast)"
+    <button type="button"
+      [class]="getDismissButtonClasses()"
+      (click)="dismissToast(toast)"
       [attr.aria-label]="'Dismiss notification: ' + toast.message">
       <ply-icon name="close" [class]="getCloseClasses()"></ply-icon>
     </button>

@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   ElementRef,
@@ -11,6 +7,7 @@ import {
   ViewContainerRef,
   ChangeDetectionStrategy,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -18,7 +15,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ConnectedPosition, Overlay, OverlayModule, OverlayRef } from '@angular/cdk/overlay';
+import { Overlay, OverlayModule, OverlayRef } from '@angular/cdk/overlay';
+import { injectElementDirection } from '../direction/inject-direction';
+import { overlayPositions } from '../overlay-position/overlay-position';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { cn } from '../tw-merge/tw-merge';
 import { PopoverPlacement } from '../types';
@@ -46,6 +45,7 @@ let hoverCardIdCounter = 0;
   host: { '[class]': 'hostCls()' },
 })
 export class HoverCardComponent implements OnDestroy {
+  private readonly writingDirection = injectElementDirection();
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly overlay = inject(Overlay);
   private readonly viewContainerRef = inject(ViewContainerRef);
@@ -66,6 +66,13 @@ export class HoverCardComponent implements OnDestroy {
    * <ply-hover-card minWidth="280px"></ply-hover-card>
    */
   readonly minWidth = input('240px');
+
+  /**
+   * Accessible name for the hover-card dialog.
+   * @example
+   * <ply-hover-card label="Ada Lovelace"></ply-hover-card>
+   */
+  readonly label = input('Hover card');
 
   /**
    * Preferred placement relative to the trigger. Flips when there is not enough room.
@@ -101,6 +108,17 @@ export class HoverCardComponent implements OnDestroy {
   protected readonly hostCls = computed(() => cn('inline-block relative', this.extraClass()));
 
   readonly isOpen = signal(false);
+
+  constructor() {
+    // aria-expanded belongs on the projected trigger (link or button), not the
+    // generic wrapper span.
+    effect(() => {
+      const trigger = this.triggerSlot()?.nativeElement.querySelector('[hover-card-trigger]');
+      if (!(trigger instanceof HTMLElement)) return;
+      trigger.setAttribute('aria-expanded', String(this.isOpen()));
+      trigger.setAttribute('aria-controls', this.panelId);
+    });
+  }
 
   private overlayRef: OverlayRef | null = null;
   private openTimer: ReturnType<typeof setTimeout> | undefined;
@@ -213,6 +231,7 @@ export class HoverCardComponent implements OnDestroy {
     if (!origin || !template) return;
 
     this.overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
       hasBackdrop: false,
       positionStrategy: this.overlay
         .position()
@@ -220,7 +239,7 @@ export class HoverCardComponent implements OnDestroy {
         .withFlexibleDimensions(false)
         .withPush(true)
         .withViewportMargin(GAP)
-        .withPositions(this.positionsFor(this.placement())),
+        .withPositions(overlayPositions(this.placement(), GAP, this.writingDirection())),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
       minWidth: this.minWidth(),
     });
@@ -232,80 +251,6 @@ export class HoverCardComponent implements OnDestroy {
   private detachOverlay(): void {
     this.overlayRef?.dispose();
     this.overlayRef = null;
-  }
-
-  private positionsFor(pl: PopoverPlacement): ConnectedPosition[] {
-    const map: Record<PopoverPlacement, ConnectedPosition> = {
-      'bottom-start': {
-        originX: 'start',
-        originY: 'bottom',
-        overlayX: 'start',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      'bottom-end': {
-        originX: 'end',
-        originY: 'bottom',
-        overlayX: 'end',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      bottom: {
-        originX: 'center',
-        originY: 'bottom',
-        overlayX: 'center',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      'top-start': {
-        originX: 'start',
-        originY: 'top',
-        overlayX: 'start',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      'top-end': {
-        originX: 'end',
-        originY: 'top',
-        overlayX: 'end',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      top: {
-        originX: 'center',
-        originY: 'top',
-        overlayX: 'center',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      left: {
-        originX: 'start',
-        originY: 'center',
-        overlayX: 'end',
-        overlayY: 'center',
-        offsetX: -GAP,
-      },
-      right: {
-        originX: 'end',
-        originY: 'center',
-        overlayX: 'start',
-        overlayY: 'center',
-        offsetX: GAP,
-      },
-    };
-    const flip: Record<PopoverPlacement, PopoverPlacement> = {
-      'bottom-start': 'top-start',
-      'bottom-end': 'top-end',
-      bottom: 'top',
-      'top-start': 'bottom-start',
-      'top-end': 'bottom-end',
-      top: 'bottom',
-      left: 'right',
-      right: 'left',
-    };
-    const preferred = map[pl] ?? map['bottom-start'];
-    const fallback = map[flip[pl] ?? 'top-start'];
-    return [preferred, fallback];
   }
 
   private onKeydown = (e: KeyboardEvent): void => {

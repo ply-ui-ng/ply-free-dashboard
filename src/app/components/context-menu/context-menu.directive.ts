@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Directive,
   ElementRef,
@@ -18,6 +14,7 @@ import { TemplatePortal } from '@angular/cdk/portal';
 import { merge, Subscription, fromEvent } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { outputToObservable } from '@angular/core/rxjs-interop';
+import { injectElementDirection } from '../direction/inject-direction';
 import { ContextMenuPanel } from './context-menu-panel';
 import { ContextMenuComponent } from './context-menu.component';
 
@@ -48,6 +45,7 @@ interface ContextMenuPoint {
   },
 })
 export class ContextMenuDirective<T> implements OnDestroy {
+  private readonly writingDirection = injectElementDirection();
   private readonly overlay = inject(Overlay);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly viewContainerRef = inject(ViewContainerRef);
@@ -137,6 +135,7 @@ export class ContextMenuDirective<T> implements OnDestroy {
     this.isOpen.set(true);
 
     this.overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
       hasBackdrop: true,
       backdropClass: 'bg-transparent',
       scrollStrategy: this.overlay.scrollStrategies.close(),
@@ -155,16 +154,20 @@ export class ContextMenuDirective<T> implements OnDestroy {
       panel.focusFirstItem();
     }
 
-    const itemClicks$ = fromEvent<MouseEvent>(this.overlayRef.overlayElement, 'click').pipe(
-      filter((e) => !!(e.target as HTMLElement | null)?.closest('[role="menuitem"]'))
-    );
+    // Capture so a menuitem can stop the click (button + routerLink returns false)
+    // and we still dismiss. Defer one turn so that handler navigates first.
+    const itemClicks$ = fromEvent<MouseEvent>(this.overlayRef.overlayElement, 'click', {
+      capture: true,
+    }).pipe(filter((e) => !!this.menuItemTarget(e)));
 
     this.closingSubscription = merge(
       this.overlayRef.backdropClick(),
       this.overlayRef.detachments(),
       outputToObservable(panel.closed),
-      itemClicks$
     ).subscribe(() => this.destroyMenu(true));
+    this.closingSubscription.add(
+      itemClicks$.subscribe(() => queueMicrotask(() => this.destroyMenu(true))),
+    );
   }
 
   private getPositions(): ConnectedPosition[] {
@@ -180,8 +183,15 @@ export class ContextMenuDirective<T> implements OnDestroy {
    * Close the menu. Overlay teardown is immediate; `aria-expanded` + focus restore
    * are deferred so they don't collide with the click CD that closed the menu (NG0100).
    */
+  private menuItemTarget(event: MouseEvent): HTMLElement | null {
+    const item = (event.target as HTMLElement | null)?.closest('[role^="menuitem"]');
+    if (!(item instanceof HTMLElement)) return null;
+    if (item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return null;
+    return item;
+  }
+
   private destroyMenu(restoreFocus = false): void {
-    if (!this.overlayRef && !this.isOpen()) {
+    if (!this.overlayRef) {
       return;
     }
 

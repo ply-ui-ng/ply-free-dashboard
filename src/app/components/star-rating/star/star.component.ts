@@ -1,10 +1,8 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { CommonModule } from '@angular/common';
 import { Component, input, output, model, computed,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
+
+let starIdCounter = 0;
 
 /**
  * A single star in the `StarRatingComponent`. Handles the SVG rendering for each star segment.
@@ -19,6 +17,9 @@ import { Component, input, output, model, computed,
     templateUrl: './star.component.html'
 })
 export class StarComponent {
+  /** Per-instance id prefix so multiple ratings on one page don't collide. */
+  readonly uid = `ply-star-${starIdCounter++}`;
+
   /**
      * The rating input property.
      * @example rating="value"

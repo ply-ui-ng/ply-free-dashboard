@@ -1,14 +1,9 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <div [class]="trackClass()" role="meter" [attr.aria-valuemin]="0" [attr.aria-valuemax]="total()"
   [attr.aria-valuenow]="used()" aria-label="Meter group">
   @for (segment of segments(); track segment.label + $index) {
     @if (segment.widthPercent > 0) {
       <div
-        [class]="'h-full min-w-0 transition-[width] duration-300 first:rounded-l-full last:rounded-r-full ' + fillClass(segment.color)"
+        [class]="'h-full min-w-0 transition-[width] duration-300 first:rounded-s-full last:rounded-e-full ' + fillClass(segment.color)"
         [style.width.%]="segment.widthPercent"
         [attr.title]="segment.label + ': ' + segment.value"
         role="presentation">

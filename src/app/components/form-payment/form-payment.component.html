@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card class="mb-8">
         <div class="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="font-bold text-sm text-slate-900 dark:text-white">Payment Info</h3>
@@ -15,13 +10,24 @@
           </div>
         </div>
         <ply-card-body class="p-6 flex flex-col flex-1">
+          <form class="contents" (submit)="onSubmit($event)">
           <div class="flex gap-4 mb-6">
-            <button
-              class="flex-1 py-4 rounded-xl border border-blue-500 dark:border-white flex items-center justify-center">
+            <button type="button" (click)="method = 'visa'"
+              class="flex-1 py-4 rounded-xl border flex items-center justify-center"
+              [class.border-blue-500]="method === 'visa'"
+              [class.dark:border-white]="method === 'visa'"
+              [class.border-slate-200]="method !== 'visa'"
+              [class.dark:border-slate-700]="method !== 'visa'"
+              [class.opacity-50]="method !== 'visa'">
               <span class="text-blue-600 font-bold italic text-lg">VISA</span>
             </button>
-            <button
-              class="flex-1 py-4 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center opacity-50">
+            <button type="button" (click)="method = 'paypal'"
+              class="flex-1 py-4 rounded-xl border flex items-center justify-center"
+              [class.border-blue-500]="method === 'paypal'"
+              [class.dark:border-white]="method === 'paypal'"
+              [class.border-slate-200]="method !== 'paypal'"
+              [class.dark:border-slate-700]="method !== 'paypal'"
+              [class.opacity-50]="method !== 'paypal'">
               <span class="text-blue-800 font-bold italic text-lg">PayPal</span>
             </button>
           </div>
@@ -32,35 +38,36 @@
           <ply-input-group class="mb-4">
             <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Cardholder
               Name</ply-label>
-            <input ply-input placeholder="Full name" />
+            <input ply-input name="cardholderName" placeholder="Full name" [(ngModel)]="cardholderName" />
           </ply-input-group>
 
           <ply-input-group class="mb-4">
             <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Card Number</ply-label>
-            <input ply-input placeholder="•••• •••• •••• ••••" />
+            <input ply-input name="cardNumber" placeholder="•••• •••• •••• ••••" [(ngModel)]="cardNumber" />
           </ply-input-group>
 
           <div class="flex gap-4 mb-8">
             <ply-input-group class="inline-block">
               <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Expiry Date</ply-label>
-              <input ply-input placeholder="MM / YY" />
+              <input ply-input name="expiry" placeholder="MM / YY" [(ngModel)]="expiry" />
             </ply-input-group>
             <ply-input-group class="inline-block">
               <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">CVV</ply-label>
-              <input ply-input placeholder="CVV" />
+              <input ply-input name="cvv" placeholder="CVV" [(ngModel)]="cvv" />
             </ply-input-group>
           </div>
 
           <div class="flex gap-4 mt-auto ">
             <div class="flex-1">
-              <button ply-stroked-button color="primary" class="py-3">
-                <ply-icon name="arrow-left" class="-ml-2"></ply-icon>
+              <button type="button" ply-stroked-button color="primary" class="py-3">
+                <ply-icon name="arrow-left" class="-ms-2"></ply-icon>
                 Back
               </button>
             </div>
             <div class="flex-1">
-              <button ply-button color="primary" class="py-3 w-full">Pay Now</button>
+              <button ply-button color="primary" type="submit" class="py-3 w-full">Pay Now</button>
             </div>
           </div>
+          </form>
         </ply-card-body>
       </ply-card>

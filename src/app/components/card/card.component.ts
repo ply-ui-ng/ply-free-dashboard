@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, computed, input ,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { cn } from '../tw-merge/tw-merge';
@@ -27,7 +23,7 @@ export class CardComponent {
 
   protected readonly hostCls = computed(() =>
     cn(
-      'block bg-white dark:bg-slate-800 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 not-prose',
+      'block bg-white dark:bg-slate-800 overflow-hidden rounded-[var(--ply-radius)] border border-slate-200 dark:border-slate-700 not-prose',
       this.extraClass()
     )
   );

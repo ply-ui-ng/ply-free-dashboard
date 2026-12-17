@@ -5,945 +5,982 @@
       "tier": "free",
       "installedAt": "2026-07-20T15:47:03.649Z",
       "files": {
-        "card-body/card-body.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "card-body/card-body.component.ts": "b817c1caa60a26634a1230a58f243353b73ce1c0aaa247d277638d29af216609",
-        "card-footer/card-footer.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "card-footer/card-footer.component.ts": "af36a86e4c70052706951545cec5246fcfc59f02b7fbeda9dae4c3bb0eb1c6a9",
-        "card-header/card-header.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "card-header/card-header.component.ts": "742418be7711635e5b7310a2f8678cec4d563d2c930c8cea291f99b0b55d7894",
-        "card.component.html": "05a8cae6c8a23632c23dc81758f48af407404dc29b170d1d45d66e65dc281c93",
-        "card.component.ts": "7fcfa9579b7c52caf6661c2e407ae6274f93507c22004ade70c818a6bba4fa44"
+        "card-body/card-body.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "card-body/card-body.component.ts": "2d23d58d49937a35c3c1e557b035c9ed71e5bc23e16d966a7e9d42c353bc85bf",
+        "card-footer/card-footer.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "card-footer/card-footer.component.ts": "0ad91ade4e54f89cd346a6009603d0c71c5b067d1aecd5778ed10f18f112a195",
+        "card-header/card-header.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "card-header/card-header.component.ts": "ad29b23dcc238777575c0ece1f92ed85b8bbf9743740a4b95f40a13e6c1de84d",
+        "card.component.html": "285ca863fe0a1dd5a551d578ecfd25f2e5961a1aed95506303c490046af7841f",
+        "card.component.ts": "4062e4cdeeac595aa12386064c99341c8be9dc00f9b064c90aba60059cfdb423"
       }
     },
     "button": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:03.798Z",
       "files": {
-        "ply-button.directive.ts": "bdc7e2454514339f862434c001a56d1033e735d6350a6973988e36b94baa45bc",
-        "ply-icon-button.directive.ts": "7c86397a077d64794a73511ad80581b7bc8c6a0905ba97d0fb662df4c070ac04",
-        "ply-icon-stroked-button.directive.ts": "8d39de9d845dcb833b950c0b50a1f72a50c829252bb182d3fe3e3b8b9bd3bf7f",
-        "ply-link.directive.ts": "acf1a20876ca7f37e6808b2d88cc03d3b07f68f8ea46c8d0faf46c07d89fba64",
-        "ply-stroked-button.directive.ts": "c06cef385687691c5fc9c2481cfb30634e51fe7165ef5c664b07a5609431348f"
+        "ply-button.directive.ts": "57eb9efe866be4a14f8e098c9e62145ce7efea22e18dee25ea6f113ddc916479",
+        "ply-icon-button.directive.ts": "d1dcd70c66d9ec3390ea5fec3a011421d766fcca84a3abfdd129a9934f9d1caa",
+        "ply-icon-stroked-button.directive.ts": "28f2abfc7c3a1922f9bd4349bd3020bdc85789375760c3824018780af32d7caf",
+        "ply-link.directive.ts": "090178c7ad9666e6c4ce3e2a6be1615013f35f05adbe31dd3087c5ec2fe8f3b4",
+        "ply-stroked-button.directive.ts": "ba81d42f96d56b7e9011a4b1f67723811ab5f843d320de0b1c7dd30903feb56b"
       }
     },
     "input-group": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:03.954Z",
       "files": {
-        "error/error.component.html": "b11c04ef4f71ceaebd6cf0f3549e60cbc5d0b78524d6bbce7b48beda1f7cc9c7",
-        "error/error.component.ts": "1ac7e6cda38c753d0313f47932b3b4efc8394747870c4f9320e4335ef750431d",
-        "info-text/info-text.component.html": "b11c04ef4f71ceaebd6cf0f3549e60cbc5d0b78524d6bbce7b48beda1f7cc9c7",
-        "info-text/info-text.component.ts": "78d2cc6555852e51759df214ca0f586b342d59365b31d7d20d3c64a356032728",
-        "input-group.component.html": "f70c722ddd70ca53d9ab14292321a06b1e40e0645d71d4e1ada635489dc659d6",
-        "input-group.component.ts": "5eeb0322a33f4be97a9a42372d5724dcaaf1ca3521be4849ee3d6f3f3c4905b7",
-        "label/label.component.html": "9dcbc78601aaf48216cd0b615bf8cfba0734f643dcc3223de0fbad2fca9d7acb",
-        "label/label.component.ts": "49f5d0690be259a6a2e1fee3eb5a98e8a8d4c72706c32269beaecf8e40dcdbf0",
-        "ply-addon-end.directive.ts": "eb781f9241c3d19904b3701ff3b5566a024feba3d61b2f4cf7ac59a20d021dd0",
-        "ply-addon-start.directive.ts": "026fc47a904e8db4ad1ed401304e4688758485dbdf70801611be8a963a2a3722",
-        "ply-input.directive.ts": "936d8071561751a9724ed154ed09ab5e6269040e7db777f45f3579b7652bd2a7",
-        "ply-textarea.directive.ts": "6f9628f68413da93c77aad5912bc3c2974e98c847572dd598a2fdaf9ed54dbea"
+        "error/error.component.html": "c29d5bc3c5618f18c4ba7efe770e929df7e9a808c11e0e28a0a188f515bc0b9e",
+        "error/error.component.ts": "bf351bc72fd7cced0d097e2a374e1c510e34e140c4c4e123feeb261811522ab7",
+        "info-text/info-text.component.html": "c29d5bc3c5618f18c4ba7efe770e929df7e9a808c11e0e28a0a188f515bc0b9e",
+        "info-text/info-text.component.ts": "8229839e495823138b687ebcf243fa7cf111e9f3a4195479d136f74dbabe51b6",
+        "input-group.component.html": "d68c8de0b1507b6d787bd6bc0977dc81d9389bc1fec9058e59a43a8af7fe3660",
+        "input-group.component.ts": "114d4c1d6f973949af3b53483ba0064b4f526a1b007f1e1d0dbcf433092581bc",
+        "label/label.component.html": "123f865380ef358c52be648e6173a02e1a91961ef7b7b9c5416f7364c8368916",
+        "label/label.component.ts": "5f68c48e0568aed4c9b38d9c26b8d24d7dfdf324042cdc4f39b5bd3a85c721d2",
+        "ply-addon-end.directive.ts": "1c3a51905f049265db52bb34be8d0f60a3a2d9186ef23f946aafe566014ac2c5",
+        "ply-addon-start.directive.ts": "82d6cce09e3b2ffebd82e543206a570563619bb2f3c81fe481ab762dd8227118",
+        "ply-input.directive.ts": "df68e6ffdb524f48ec896c7539a649b6b87b717ac5f408fa1148738d4e2b15fa",
+        "ply-textarea.directive.ts": "e68be617ecaf5a56c8a816962dc50252de18b9f215985af7ce88807d6d110914"
       }
     },
     "floating-input": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.136Z",
       "files": {
-        "floating-input.component.html": "70e4107f12c1e3335349c1ff5add724bcefa83ea0cbfacfddc1dff116d542c0e",
-        "floating-input.component.ts": "5049ae33ee5b1604ad0b55ae03715f23eb93c18df4828e6cca8be453918e288f"
+        "floating-input.component.html": "d646561e2d01b4752671cef1574915c0652d588a33ac7f4eaa94796dca432958",
+        "floating-input.component.ts": "a781c91eada179388716e2fec9f4af1cffd661d066e2075f886bbbbdf7fe1893"
       }
     },
     "dropdown-menu": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.307Z",
       "files": {
-        "dropdown-menu-item/dropdown-menu-item.component.html": "1885ea1ee255e078c2146b7f443b058dc555318c019084a7347d83c0c96b19a1",
-        "dropdown-menu-item/dropdown-menu-item.component.ts": "85da09f7086e90720c44894f4e792e6bb744665fe88175a38f57774272108095",
-        "dropdown-menu.component.html": "9b12041a521134c192e2f38eb7b75bd6a022692b5e37b5d87cec0a5760c31df3",
-        "dropdown-menu.component.ts": "82f222906f73be172372ddd73c3443d26821477ce4cf2e490a64ed3e5f9aebdb",
-        "dropdown-panel.ts": "63f1a1cebfdf74f39529ba555b5ef9c16fa14fc5e950ee86c7cede9090ceee25"
+        "dropdown-menu-item/dropdown-menu-item.component.html": "a405bf09a35621889b9adcfec4fe76565270ebdc8993df32e8f8934cfa070522",
+        "dropdown-menu-item/dropdown-menu-item.component.ts": "e8eb9c5c68e0cdd34dc4c38a74b25ee24b1da853046ca96559079db58bd9dbd2",
+        "dropdown-menu.component.html": "016f5aecb0c6d3a48ac830205b8c28e76f2bec5d2ec869058c9bca3dd97c80e2",
+        "dropdown-menu.component.ts": "0e8e5925bc1b793bd275f023e8bb156f70667b3e6ada184df901bb64b5760f5a",
+        "dropdown-panel.ts": "803877971853d0e4dea6cc6dfe06c7cc5f36a13d68230ae57af556a15af5d6fe"
       }
     },
     "avatar": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.445Z",
       "files": {
-        "avatar.component.html": "130228ac48deb84e6d47bd9564030304fad7d17fad4b4daebb7d21ff272ba36f",
-        "avatar.component.ts": "ca9b272941ecd1c722bcb8bc24569ce8665ec299cf47f0e1bfc34afe344a8e5f"
+        "avatar.component.html": "1e7f7991e2bd127e6a721276456c030ffd0d4b58742a1bddad27b0d1f676b5f2",
+        "avatar.component.ts": "818ec0b2875e13c3ed60c7e0ac5b784723475f26bae62f0b797279cb7b487fc4"
       }
     },
     "badge": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.647Z",
       "files": {
-        "badge.component.html": "c9ccf5b4058f33a17c564445adbc58c7624b876ec0e8b0520718cc01721f3f40",
-        "badge.component.ts": "51ab70dfbd0f18394487f4b51c2f5afb176ff639248955178cb2574e07fc9a2f",
-        "ply-badge-addon.directive.ts": "4e848360e2f084f17dadda1f54dc1212b7373265fe120fb0ff682bf501cf3453",
-        "ply-badge-icon.directive.ts": "718e4c5ae58c6dd64dbaabeb3fe0fd39bb6350dd1848c0ae9db5b5c1ee9ef5b4"
+        "badge.component.html": "4b21a7ffa4822acf6d586399fae4aaa0f2bfa0b21b9578fdc42c4f591dcffc60",
+        "badge.component.ts": "fdc55cf632ca1028d51f741a4e6d2d81e30e29d49fcc0fa790004adc1a132fbf",
+        "ply-badge-addon.directive.ts": "42376dc83de6f8d8e1f329f62ad0a02c681014a9bf47902f8d7c2a0731f4dcb4",
+        "ply-badge-icon.directive.ts": "eb90f849a02c1aa0503bb49c93eb7b77af525095165c417fff106802d005b3f0"
       }
     },
     "icon": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.795Z",
       "files": {
-        "icon.component.html": "ac752d1f07e587128a344c66f6e14d87d526ba93fb99e06ad6543e0c8e7afc29",
-        "icon.component.ts": "025a9012b6272c1fbb07ec5d71450fbc4e23b8d795b4c8d067530c3952acb0e8"
+        "icon.component.html": "d725557d392e3cfd9134cd5b6f670617ccffd865d99b84666f364ab9f59801d4",
+        "icon.component.ts": "76c29c9ffafbdef91e5c94f8a410b8eb63456ee28fe9f4ddd5f665ec5a33b85a"
       }
     },
     "dialog": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:04.943Z",
       "files": {
-        "dialog/dialog.component.html": "1c7c4d5c72d3426a1788521cc5b45e0385775c610d9dc9b16ab2d20d3bd6c6a1",
-        "dialog/dialog.component.ts": "876788c189d37c280fa1741888100c2450f0a5c0b4684935cdfeba08fd796e96",
-        "dialog-body/dialog-body.component.html": "e78d9c8f520286b3dc9792eeb19b5ca92bcaff4406bda30e1d4b77ccda103760",
-        "dialog-body/dialog-body.component.ts": "d7f3cc5cb4fa7b7e1b99aa7687c5ffff1333e40a4d01b9579e44ef6201032891",
-        "dialog-close.directive.ts": "2115f6240562bdfb9eef259c7450b04446f4e00e2bb5557826a6f6b334ace754",
-        "dialog-container/dialog-container.component.html": "f3b301638ea54bd44166aba6f28afe103aaab9d36a93691f33034340afe55dd0",
-        "dialog-container/dialog-container.component.ts": "942f48f5bd10f5208fc620d2dc396fa0eb75f0469134d150433a632dd2f5f5c8",
-        "dialog-container.ts": "7a93b94317ab6b4130298ede6d27554e3574e3ca3e8f5a59bbc641cb704eff79",
-        "dialog-context.ts": "a8aac1822b2f4f3eedbcbb9ac3bf51b9f7d62c376793688c55816b26ba99fb93",
-        "dialog-footer/dialog-footer.component.html": "5eb43adbeee73746ee7cba4daeb3d6556ad25ed342326c8db26da307efffe15a",
-        "dialog-footer/dialog-footer.component.ts": "7a326c0bf17d308b6af2983170551fcfe5d54c9e0de7ab41589942d4588356cf",
-        "dialog-header/dialog-header.component.html": "fc671992b8057fca1253a1a600d36b5bb99e9b74329e0e252b0e20df7018c177",
-        "dialog-header/dialog-header.component.ts": "f2cfa4451f0ad5946d89c81501f2f38ba33ebe46bd9b0d81bb4db50cf4d586fc",
-        "dialog.service.ts": "14258bf02d89a550dfab0ad22b094aa67e8228af6f9bc08001110ae37546ff9f"
+        "dialog/dialog.component.html": "b4937b4995edaa7d46d1207da85409fcd5ac2d47c9cf509c4c80b437f96eebbb",
+        "dialog/dialog.component.ts": "332d760f0353bcad36a411d3fb3bb474aabf022b7af70db4fc4389d47cff91b0",
+        "dialog-body/dialog-body.component.html": "4a336bd5ba6639e0efc792c0c6dae481b0ec9f97a394bea70c47c66df1d50541",
+        "dialog-body/dialog-body.component.ts": "d5a6e9aae21100f4a1b9071145e40546061652387eef4b70819e61a1e18a9f4a",
+        "dialog-close.directive.ts": "603be421a4ceabdf43b191142c0a793b42669d815c95f687eb7e828e396e5990",
+        "dialog-container/dialog-container.component.html": "389a9434c2b8c8c6f9588579d432dda916b7118c4a0f9dfada53ce8932db1cd4",
+        "dialog-container/dialog-container.component.ts": "f574646419fce12157bf2969d6c91891e1c2c532d1377e88d240d1edd93de032",
+        "dialog-container.ts": "a9b64867291fef9150c0090ea8753c8542171ca41df3c0b9cf851358199a4a93",
+        "dialog-context.ts": "405dfe9d42f1c74b82005a43c39bb6d473cdbc93b2585ad178f19056652686ca",
+        "dialog-footer/dialog-footer.component.html": "b919c699d3793856421a11f86c5a3c51f3d195a132ccdea53751ee1e0eecc12b",
+        "dialog-footer/dialog-footer.component.ts": "d573e2e5160d122a827caf032afacc3bac715176a7c8c35be9d5a7c33ca132d2",
+        "dialog-header/dialog-header.component.html": "a10c7f3f956921dfdf055b9c8365a6e6daa22825237b33c0e4256e9e7411e65a",
+        "dialog-header/dialog-header.component.ts": "1f5c841c399063fb79889504460690e7c4edfd7364498f0f3061d57a75934ee1",
+        "dialog.service.ts": "3351b6bc6d4b5294ef47342bf4e458965907726101ea73af7f354080168768b1",
+        "alert-dialog/alert-dialog.component.html": "a7fba4a2333d2ee70d20f340e318f0ae11b9328ad22468723c16f1751cc1245d",
+        "alert-dialog/alert-dialog.component.ts": "f4e6c1ec1688b8ae333c1c64f99eb469a3d4166ac2a38ee9bb894fe31cbe1878",
+        "alert-dialog/alert-dialog.types.ts": "f7e017351c876d3be03695d9697304646a352fbb86395356c1993d29336ea85f",
+        "dialog.harness.ts": "cf257e38d90c6a647c99cb2d047bb016b4f40cc1233980d5259c90b211be301c"
       }
     },
     "tabs": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:05.229Z",
       "files": {
-        "tab/tab.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "tab/tab.component.ts": "27b6cf08ac010110b4ee08a89f7af3a1d0069db71a2dde4da472bbfdc707987d",
-        "tab-body/tab-body.component.html": "adbf898d22921d4db4666519ffec731a3134c20fa347ee3e5562b5c1a5c115c4",
-        "tab-body/tab-body.component.ts": "4b85aa05e99061b051c479bbdfdc38db10d95a383baa8778848e0cf876551f55",
-        "tab-label/tab-label.component.html": "b74c273fc6071747ecf8efe03f9c0b5f473a96c0925fd0cfa5bb958413fe799b",
-        "tab-label/tab-label.component.ts": "e86ee6fa345b065f1c803e2ab74a50f8c723994ad499849f9b0c9ed3d0fe2354",
-        "tabs.component.html": "ff3a5dbdca9ec203382bd52ae02e4c7aa03d81013d0d57415b1593bb486fb0e6",
-        "tabs.component.ts": "cabbf3d0aa944a12c6ff59c491890280446f9348b65380b7351b02fb71865714"
+        "tab/tab.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "tab/tab.component.ts": "9a57a07da70c7127594e830d837732e85415df8b400aa47f076720d627807da8",
+        "tab-body/tab-body.component.html": "dbd7fc5a66401850c2d72260d55834c5da4019836d87c296e92e7cc15ffb1bea",
+        "tab-body/tab-body.component.ts": "8fab0d51e307f1740e862adbbfa9c3dc6a7a457e6941c9feace2784e9157c303",
+        "tab-label/tab-label.component.html": "f01dbea23e16445c80d3b6250d68b01373b71242146cfe3482a753aa80f2609f",
+        "tab-label/tab-label.component.ts": "f6be93c02dee68be8c2924444a89d72a4b01c7a36b69c7fff9bcef7247d49b49",
+        "tabs.component.html": "784fb928cd8e6b0dcf5fe09c891d9633a9a4ea89a4dd388c6598e3c99360d269",
+        "tabs.component.ts": "bbbc4f02f9b65f508ffb750342df7ee13670928742dbc27da2c99bc02d0f5f3c"
       }
     },
     "toggle": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:05.372Z",
       "files": {
-        "toggle.component.html": "3c8cae0a3ec735764d712929b67fcd16bd9bbc98f9496d17e4aefeb7d5a7065d",
-        "toggle.component.ts": "4f05954f900d936f4702c3ec960f7b4f04f0a86d3e3e1fc400185e5953046479"
+        "toggle.component.html": "42d796e4ea8ad1f299882d4315ae64c4c125bac9e648d03a1e665b844723bee2",
+        "toggle.component.ts": "da25798c4a84e848c00d28e9d4254e44e7074f7cfe541aef4dfac43a01c3997e"
       }
     },
     "checkbox": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:05.693Z",
       "files": {
-        "checkbox.component.html": "dae14611a612bff47f2e2a67c7e5760b244effab1061c363beef8a6512c52d71",
-        "checkbox.component.ts": "547e9ed415f8caf9cccc2335f6a25c9123fdc9baad6c3fb6eb2d97f17bab7444"
+        "checkbox.component.html": "67e44c8f990fdc7210d1d63761bc74d57f7acea6e2832b31178e3e8730318c10",
+        "checkbox.component.ts": "91b4e0ff54da2af0b7b00f9f1f6c1b2c3dbe7651b5d1464de9066271b83109e2"
       }
     },
     "timeline": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:05.851Z",
       "files": {
-        "timeline-item/timeline-item.component.html": "609425228c0bfb42b3e8207c50f2c451a7bebca82a39b4989eb6e18ee3ba1994",
-        "timeline-item/timeline-item.component.ts": "00d42538928d3fc2363b1bf2b10b6b7346515fc4182729782ca1dd748ed3e54d",
-        "timeline.component.ts": "fbcb541c0f7bcc820e56d4fa2268d60e6e18f1c6139cf982a03e73591f8a97d1"
+        "timeline-item/timeline-item.component.html": "018ef8776e6de63738942c72a97bfbfe8012b5322ab84eb3b1fbfaf17b47062b",
+        "timeline-item/timeline-item.component.ts": "a6346437b8ab4798c6b38c5e502254ac200011a52a4e9716100cac36a8d4ea17",
+        "timeline.component.ts": "fcce85fd87853c4225d052ee294271e1faab738f32c8ae2258c26c7db1cbc192"
       }
     },
     "stat-card": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:05.991Z",
       "files": {
-        "stat-card.component.html": "a3f5c1e5a88413c8de9ed99d4ca54ec4a26dbd69e3bbd612a40f0bf80e52a4a5",
-        "stat-card.component.ts": "2cd0c67fe7fcc7d660429eed246b24ad3f3b2f896c3b9f3c786d1f70785d1f0e"
+        "stat-card.component.html": "2d35a1872e2a3aa2845c7718482d28ccab5eaf2d75658255b6014b452ee7c041",
+        "stat-card.component.ts": "da931ed537dcabb0ec2fa07c3f50cc44a365c16d7935cf6976dd5e2cfdd046b9"
       }
     },
     "sidenav": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:06.130Z",
       "files": {
-        "sidenav-body/sidenav-body.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "sidenav-body/sidenav-body.component.ts": "a1fb0a87906ccb8053ce2b10b20bfe77e8953263deb97dab18f6691d02b793e5",
-        "sidenav-nav/sidenav-nav.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "sidenav-nav/sidenav-nav.component.ts": "7bcf6f42742c1edbf2fa9d24df83f509e73a429f14edbb20cdaf3d3960c257bb",
-        "sidenav.component.html": "8ba763d51b2133d7b72b9678fe8e66346ed162eaf99b67292d6e1c4d182dcbb1",
-        "sidenav.component.ts": "1450cd6f38554352de9e9c72988ca5e362c57839ff8e94dc685ec119cca02c3a"
+        "sidenav-body/sidenav-body.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "sidenav-body/sidenav-body.component.ts": "a7eefe388b338ed27001f6fa073ed70bff456b44993bef70cc3b5d83c7d6676b",
+        "sidenav-nav/sidenav-nav.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "sidenav-nav/sidenav-nav.component.ts": "88f6b0f4915fbd4cbf8eb9cac7da84e928c5385e009c69942ec1caf607459f2a",
+        "sidenav.component.html": "e6a2032ea436dd28abd510ee0369104c5ebc24e1cc24dfd2beee5f126ebcd291",
+        "sidenav.component.ts": "110998269614ad7bcfc5b5df2d23802194dc5ba84d9cdf6e84682b7ebd182f8e"
       }
     },
     "sidebar": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:06.355Z",
       "files": {
-        "sidebar.service.ts": "f0216bf4e4aa81bd710e060b62708ad8982ddf618c432cd3981e84080cb67e2c"
+        "sidebar.service.ts": "01cab75bf4f2c74f028a5d93e32a4ac7f1ca331ec3ac2fa459f7f47dcd9e1d2f"
       }
     },
     "page-main": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:06.635Z",
       "files": {
-        "page-main-body/page-main-body.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "page-main-body/page-main-body.component.ts": "df4f6a49f45a94a7855a51506006270d37301cdc78691d81c732e830edb3a82a",
-        "page-main-footer/page-main-footer.component.html": "acab7580e8a99ac2dfd196d95db7ccd68c0f8bd945c1096d0baabd7fc0f1b13d",
-        "page-main-footer/page-main-footer.component.ts": "e868b566fe6ba1c94aeb988ef44cf6a49edf28d40d40902a7fe8566d470da327",
-        "page-main-header/page-main-header.component.html": "3b171c4ed6d108017b0e0cf95fbc5e965e71430b9b4415b3af6dcc6e1dd6e665",
-        "page-main-header/page-main-header.component.ts": "6c21bc073d27ccb43fe55ad30643ae1c7d2cf88623cc39b308ee4a6d89623f52",
-        "page-main.component.html": "b11c04ef4f71ceaebd6cf0f3549e60cbc5d0b78524d6bbce7b48beda1f7cc9c7",
-        "page-main.component.ts": "d4d2d856d79f96ab99cb9ef6872ef2e2f03c9992dea7b349ffdfd18d01085bf3"
+        "page-main-body/page-main-body.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "page-main-body/page-main-body.component.ts": "f2e9caac2ed4252e327b7a54705c69ea6daf9d41a0170ba06946864e52b6a4a0",
+        "page-main-footer/page-main-footer.component.html": "47f95d9ed355c4461685e606c24c66de7e36a127466b16c9df8e5b31650da868",
+        "page-main-footer/page-main-footer.component.ts": "a593fc8c189880660cd6081c0c6ccbeeea45a5a247973cff93bec39aea65f136",
+        "page-main-header/page-main-header.component.html": "5af5b634701c9a30a0fe0df33e49e6c879d875dcabd3e333bc01da80bff17cef",
+        "page-main-header/page-main-header.component.ts": "6e7bb4d181ac31aaafc4776c5bb6d745e4b05bcae2a26c1a6880797baab8cb4e",
+        "page-main.component.html": "c29d5bc3c5618f18c4ba7efe770e929df7e9a808c11e0e28a0a188f515bc0b9e",
+        "page-main.component.ts": "a79099700456fef03321a683a5a933134321184f6235dfc2a4ac9e73fbcd9fa3"
       }
     },
     "tw-merge": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:06.785Z",
       "files": {
-        "tw-merge.ts": "f792cfa3a379b904d6784eeb2f19ae9a652ae5fc4bb100f83b8c6134270f0a25"
+        "tw-merge.ts": "49734cc45f63dd62a888be6eafb383f71067540158223e8ead4a9d2bbd14fc2a"
       }
     },
     "types": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:06.936Z",
       "files": {
-        "index.ts": "5717327b554fcfd64fde255beb9969cf8a94a77b2eca9a2e6854ec846e58b54a"
+        "index.ts": "794b2812c4ae744630783b70786ac9cc685ad6ea69e2ee0136748a180f661dd9"
       }
     },
     "a11y-keyboard": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:07.103Z",
       "files": {
-        "a11y-keyboard.ts": "d4ea4bb1411ba841226799a05378cbf1bcdf8b6510026a14a2d1bc625d8cad77"
+        "a11y-keyboard.ts": "d33ddf19266122ff0736cbfb77536cb3f27ba5f1c4263cf017288ff941c16ef8"
       }
     },
     "breadcrumb": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:07.266Z",
       "files": {
-        "breadcrumb-item/breadcrumb-item.component.html": "6d7b642f26dad27de0ace9c3bdfe399f40cd70d34d6ceb30bd249eaec75c0dbd",
-        "breadcrumb-item/breadcrumb-item.component.ts": "5a4891544c101f15a0f128b54fa7136f937d4bb97697598a5a9becc71b9c32c2",
-        "breadcrumb.component.html": "64bac7709be2f6ae75d8d465b5990e6473d61131c96d28f69dcd1d663603469d",
-        "breadcrumb.component.ts": "96f176777b2a3f187466597c1e37ea2c2a74e2d4a3296b9214f033285c39230f"
+        "breadcrumb-item/breadcrumb-item.component.html": "a18cb01656c6e0ab829e400cf93276f621a6c4f063c87481d27035051891afe7",
+        "breadcrumb-item/breadcrumb-item.component.ts": "3a2d2f4bc2cfe1812d3751edb3f5b6a13577a49074f256d4ad3b10b6c6546e3c",
+        "breadcrumb.component.html": "e2b735930fd75ffc5e8f34e9771fa05cc4836740db522e0c58e8b35857f26ada",
+        "breadcrumb.component.ts": "06064cf332c916f8880211ac51d7ee418f76a90c27e3a5c305c8a21846ce73aa"
       }
     },
     "scroll-container": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:07.543Z",
       "files": {
-        "scroll-container.ts": "a9ec07180af1d46462a7c4be36278a52cabc2beb6a9f86fa8943977beda966b5"
+        "scroll-container.ts": "43daf30e2454dcad2bac1188b78b3b1a347b3c439c47bf3c22097a8cdcfee146"
       }
     },
     "form-login": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:11.514Z",
       "files": {
-        "form-login.component.html": "c6c57320ee3f32037574b668abd3572ad5399e0bd13a660387334d1ae785b558",
-        "form-login.component.ts": "ce6e62594504ad5658ddc7ad7252681c7246fc99614259dea6719eaa147b424d"
+        "form-login.component.html": "5d388789451a5ccbb854a4a2fa084b4fd83d197b9376f5cfd77e4dd1f9fe6353",
+        "form-login.component.ts": "6c82364491e4310342ad1a1e93e4cb579704bb03947dc7c7fc172228c62b564e"
       }
     },
     "form-signup": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:11.816Z",
       "files": {
-        "form-signup.component.html": "6e86620ac017bf774f46fc5ab85f8a3b87d5ac6e5b293b1a44739db2aa11c766",
-        "form-signup.component.ts": "4453ad98ab0b8a59134331996722794c0e08e0d31a51578140fca46720098a6d"
+        "form-signup.component.html": "e9257419db6fbef5afed3b4f89ab9a5875a2cd36cb82dccfa674157dd0821a8e",
+        "form-signup.component.ts": "3d0c5831cb8ac84009373fd4f550c87d423086916248cade2f634df4bed2d293"
       }
     },
     "form-billing": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:11.987Z",
       "files": {
-        "form-billing.component.html": "cb04e15a815be6e1ffee42d7b0e88b40338614ee686116094dc22a397b7be588",
-        "form-billing.component.ts": "ebcd2549d4030c12cbaa145a68d6197b7e89bd4263b07f2140152226f50b84c8"
+        "form-billing.component.html": "e92f398ba34acb94373f92968a425d1fe07146211f365fae7b122223f6f4f307",
+        "form-billing.component.ts": "9441152295fa7f71d16b1b58510bf4b4f37eef58012a836249d274c44c162ca4"
       }
     },
     "form-profile-settings": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:12.136Z",
       "files": {
-        "form-profile-settings.component.html": "264e555d2ce7035f9df9e291ff299ac43df75f6a31b669deaa27a50b59182b83",
-        "form-profile-settings.component.ts": "2d55ea9ce241f2695713bcabf2f8a29e7f6f5f4f957a30dfe4ff5610920a3142"
+        "form-profile-settings.component.html": "f3cba1f15ef02ceb31bf79bdb03682cb170f0a7ba557f650f92ba4c9519c019d",
+        "form-profile-settings.component.ts": "757a222682cee8b42e23b1d66427d8559b5fe3afed39e144242c52769c050e38"
       }
     },
     "form-notifications": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:12.279Z",
       "files": {
-        "form-notifications.component.html": "881981b90f926e4364d0cb2ed52cbebccef14ee4fdf78f8e75afb4421040f2ac",
-        "form-notifications.component.ts": "323f300bebfeb01ba58fa29d8d68055b2dd0bb95cba9b8c8b018e56ad547d3b3"
+        "form-notifications.component.html": "091e4db86e65f52ccb63009cf256a8584e947177968ceb1b3f2382e4e0ce75a4",
+        "form-notifications.component.ts": "9fa12d5d6814fbe4cc71e68825170df8b4fdfb378f3ed326c96aa045129e5de2"
       }
     },
     "theme": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:49.540Z",
       "files": {
-        "theme.service.ts": "67d89d611946fb968628b3a729cde3c59ecf7d7cd94d24e3bc388bf3174037c2"
+        "theme.service.ts": "13c61d7d0b6722f71bef1081949184f85151061d9ab50b30841a5aa819f3e852"
       }
     },
     "nav-list": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:49.735Z",
       "files": {
-        "nav-list.component.html": "7c95343b9c4972fac1510adc903d61f35138627858c8ed245fd7aeac430c55a7",
-        "nav-list.component.ts": "55328d10d7c742e557d66e9ce48d5eb7961dbc23d5684a9334b19eaf3588e5e6"
+        "nav-list.component.html": "44b691f82e5b839031e406979786f5f998371d9798060acea6d6b39fa2f7f7e6",
+        "nav-list.component.ts": "fcec1d40bd089ed834f402e5396d0bd95e6cfdb8f67a66db7626799c3040ee85"
       }
     },
     "ply-list-item": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:49.891Z",
       "files": {
-        "ply-list-item.directive.ts": "d3d304a19009578faf3d315f56bd1be49373b91ee3db1b88de0f204e3cd1586c"
+        "ply-list-item.directive.ts": "1a77f585535549b1168ece2881459a297369582b296426f1ee7f5203c8243ddd"
       }
     },
     "typography": {
       "tier": "free",
       "installedAt": "2026-07-20T15:47:50.165Z",
       "files": {
-        "ply-heading.directive.ts": "54d6a19a4adfd45cbaf83753d17549a5eefbf66b14487f1aa064115845f2a40d"
+        "ply-heading.directive.ts": "46264fcb7a85ef8f5fd275b655c5ed587849cd4562619d111cf61ce48eaae590"
       }
     },
     "dropdown": {
       "tier": "free",
       "installedAt": "2026-07-20T15:48:54.480Z",
       "files": {
-        "dropdown.directive.ts": "9c6a1ec9b01209fea7c7ff1dce29d64ca379b02bc1ab977ae723bd2dd2624101"
+        "dropdown.directive.ts": "5096b7a8dc97ed17358d23978a4677d5d856bd8be7df23e55dfa6098b4749c2f"
       }
     },
     "alert": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:21.276Z",
       "files": {
-        "alert-actions/alert-actions.component.html": "825d0d9f776b453566bd87c2113847153f894847021853a3aaf67838d9d88aff",
-        "alert-actions/alert-actions.component.ts": "719e76c137dcc4e7100ced8fe4aa3dd293902788302c69f8feede62b7f28b611",
-        "alert-dismiss.directive.ts": "93ff3beb0f273e10d2f3d32d4a9c1fb9aaf19197172a181b4c7965c9de6fd942",
-        "alert.component.html": "3c0aaed685ddbf2a20952e1210c28b8634d02352ae34ff43c7e178ac5dfa4d44",
-        "alert.component.ts": "e53705853a61e517e238b68043d08c2ea329db09a554cf94df82438d57b89398"
+        "alert-actions/alert-actions.component.html": "711521f1c02bbff3c8510144c19f976bf40b9506cb2bdb5f746652ddabcffe07",
+        "alert-actions/alert-actions.component.ts": "cd716050e34323df9ee20c10d8f9ba4adee9ea554f689638ee9fe9c55cb50e8b",
+        "alert-dismiss.directive.ts": "96af85a8a6973614e5ee9be570cefd8e060abcd595f448e73ea298d79e61faf0",
+        "alert.component.html": "c6de5707d4dcf8713691cd04164f2c8c575762eff6170c49578d19296ca6f8cc",
+        "alert.component.ts": "2311ce46e8e36151f55cb463ab61e514cab1daae2af1a599e7e63fe590287d3e"
       }
     },
     "accordion": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:21.463Z",
       "files": {
-        "accordion-item/accordion-item-body/accordion-item-body.component.html": "1885ea1ee255e078c2146b7f443b058dc555318c019084a7347d83c0c96b19a1",
-        "accordion-item/accordion-item-body/accordion-item-body.component.ts": "0a66bfb42c75ad44734b40f28132709f7e12500dd3415b0d34aa2b552ac96d82",
-        "accordion-item/accordion-item-header/accordion-item-header.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "accordion-item/accordion-item-header/accordion-item-header.component.ts": "ec6bf0d451dfaa2883e6bb67b528da8eb95c386dc47a6ac7e98175a7bab59338",
-        "accordion-item/accordion-item.component.html": "f6754254aff96cd9c0b5ff1bbe17a4eefe4fbf1a7787cc1dcb5f001c24543323",
-        "accordion-item/accordion-item.component.ts": "b854c68093667287bc6844719d8448372d88429c1ec38a1c2c5dea68f56f2483",
-        "accordion.component.html": "5f5b944dd8fcc2123271217d87d35c80478d3dac205d4f879ea97ecebd09eba1",
-        "accordion.component.ts": "3143712c5e535b3920474e399d955dbe9404174daf25b89e8b39272540afeaf2"
+        "accordion-item/accordion-item-body/accordion-item-body.component.html": "690d120c9e53da33cc3cdc95af9e6b013fcfb6caf1b99f12d754db045820ff08",
+        "accordion-item/accordion-item-body/accordion-item-body.component.ts": "0d61e3881c0259de68eb2a50ccb8bf4100f011be325d5b4e014ecbc8287974f5",
+        "accordion-item/accordion-item-header/accordion-item-header.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "accordion-item/accordion-item-header/accordion-item-header.component.ts": "801707b9d34fbe8f8429bfd862734e35342cebd02af325319f0023102494d560",
+        "accordion-item/accordion-item.component.html": "5c07ae6f52ea021377a865877ee87d899571c614ea27318466f16cae55cdfab1",
+        "accordion-item/accordion-item.component.ts": "70917683a793a61d718f14f40220384517de8c0efdc9c9038e54bfd72b4e62ac",
+        "accordion.component.html": "8acf3b3ea99a8c221aa3b8860ec7687d1cb438ed25c8f602f0b38b4a1a47198f",
+        "accordion.component.ts": "ddf9a9cbcbb58bc03c8eae8023b44b2c7a589913f1f1c16038aa2482ac4d0940"
       }
     },
     "progress": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:21.615Z",
       "files": {
-        "progress.component.html": "a344fc403711602b9946b0d8291be3fc20711a5d8a3dff865644980a81b7f8e9",
-        "progress.component.ts": "c03c75ceb47b8e207ef16c1c260438df1df61127d257f643d67b8a8c4c56e584"
+        "progress.component.html": "c4fad9e508ff9d3eb1749ebafb3e7c5e5a5a61a7874503199eb7f03ce7f41b71",
+        "progress.component.ts": "00992aab8a1a70f134b69949ae216e2c8bb625468f9e3ad558e3a0d21cf76675"
       }
     },
     "skeleton": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:21.787Z",
       "files": {
-        "skeleton.component.html": "82a3a5e3bbf973ba61325290c5c17eb1a73c2b9d9483b5c1517cf2f8bfc618a9",
-        "skeleton.component.ts": "d373cc8e7b288f299e30c5d0c695b65ad10211a10d9cce435279f80f03648722"
+        "skeleton.component.html": "e99c733b5b37a7ac060bd0680b5ed6098067d668fa98f33eb6f542f731273d91",
+        "skeleton.component.ts": "7e56b4953af1851c9bca5ab1fa29ee5cc3f58980d64db1c8d9ed772812c2a8c0"
       }
     },
     "spinner": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:21.985Z",
       "files": {
-        "spinner-wrapper/spinner-wrapper.component.html": "76603ca6039184727c5fc302313b6fb5b237ed4390b7baa7b49136611e96a8fb",
-        "spinner-wrapper/spinner-wrapper.component.ts": "94a8379d8d6ac86978cc4ea61ba2ebffc895a1675c1d084a65d4dfe7205e07a1",
-        "spinner.component.html": "f47bd499565ba2cc1554af3ac597eaaff76e4d1dc1ef0429899473103bbc0ea3",
-        "spinner.component.ts": "79a1fb4104cada60a29ea8ba1ba7853e5726f9cd107fb7cb8c1e1a8b7bf1e690"
+        "spinner-wrapper/spinner-wrapper.component.html": "5cd9120e6b16c073e31b07eb5ac49a899e75144d4b9fb5fb58e0a334fc6190eb",
+        "spinner-wrapper/spinner-wrapper.component.ts": "7049e4eb201ca334c34496b509c3009aae4067091d9c24b57168d69a85d5e394",
+        "spinner.component.html": "16a866a5b7f5dc61d152397021a52b04bcb054a6565126d3703d63914ea4a8e0",
+        "spinner.component.ts": "15fc71037a2dd2b5e03d52423d3cb14b30dc29f33b7eb0e46c6da08e1d9bda84"
       }
     },
     "empty-state": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:22.147Z",
       "files": {
-        "empty-state.component.html": "abe5ccff38e8e518055e6b71fe5bf5947d86e8b8f736324dee49131439be11dd",
-        "empty-state.component.ts": "55068c5b225b6c0ab945a8c4151a811e3f0117fed507069a0bab20d15097a022"
+        "empty-state.component.html": "e2af55459ba380945c590ee890d302a89f9a0b3b5d68276d221a03d6736f81ce",
+        "empty-state.component.ts": "58aec45b3d49f2b7e0c4f9ed2e9bb3eb4123c70ee52402add93fa9c1ce182532"
       }
     },
     "toast": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:22.299Z",
       "files": {
-        "toast.component.html": "a436e6113e5ce227c597ffffd1f55478fd5935c87128cef9bbc81225eea16b6d",
-        "toast.component.ts": "533f8e3ec065e7d70d5651499e51989446bd2ab47e1940f8edeefb1fa880cacc",
-        "toast.service.ts": "f2ba55ed0f2fcfefdeb33800ec40e886a54ecfe1ce26693c4508fd9d86a5b52a"
+        "toast.component.html": "9216ac533c2525809ceee741bd3a5f7515bf72260e9254b2a2a2974545d18b75",
+        "toast.component.ts": "2ef348eb01a38b1e2fda03bda262fae280a884f92f9c7206c1a760ca3e78d824",
+        "toast.service.ts": "e74d2061aa304e237af8c9d35be8557302137adad20678a049d1d5edfd636d67"
       }
     },
     "tooltip": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:22.513Z",
       "files": {
-        "tooltip.directive.ts": "a96a66d67a45bc4a0a107852cbe21dafc086aa0ece0d9b90682af06b19fbc700"
+        "tooltip.directive.ts": "c366b5f442ffbc06ccfc2fe3a172b9da4689c83e82c26f3696d77e7ebb573187"
       }
     },
     "popover": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:22.655Z",
       "files": {
-        "popover-trigger.directive.ts": "8e8b08376aef49b2df126c557edbf089f710869ad569955a1909d755983477e0",
-        "popover.component.html": "92e0aa270d1a47590d07cfc28efa711c8f713a8496f0ca096704b4ae7c0e9b6b",
-        "popover.component.ts": "95051be336565b8eeba564089b79f3e3ed033a6313457cab72f209e17c769ed9"
+        "popover-trigger.directive.ts": "ebd0c316b0005aac55b515e22100214535ef46f60728479a14b9d7573d42122b",
+        "popover.component.html": "50401f8c0efe85f609c3363505b76b813c288e967672eed2c02ebddc709745f5",
+        "popover.component.ts": "100863776a7cd4b36118df5ad888eba2b40acf915256c549ca87bedc939a40c9"
       }
     },
     "drawer": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:22.820Z",
       "files": {
-        "drawer-panel.ts": "8ad9f33a22071addf6ce3110af0181ae0e64b36b9a3cd40ca50c77ae8a96e572",
-        "drawer.component.html": "4e29242524b0da15aea2f7e32dc7abce9906b837a0ed57ed27d1ac578f213b86",
-        "drawer.component.ts": "f556fb37905c7fd73051198dcc9c2780cb7e9ec150f277710f7a5e5641979054",
-        "drawer.directive.ts": "f630710ddddf2d81512512468749a14cb37044567d915fa4908dca048fbd90ce"
+        "drawer-panel.ts": "20ae8b7226027b565226c26840827f8ae41df4be1bd7a99f918971f2e4543c58",
+        "drawer.component.html": "27f37f33b250ef095037d333f2a05bc0ca12402e3df2a074b2be2a62c4ecd499",
+        "drawer.component.ts": "5e99ba7f1bd2919b6d05976785f17e0fbb0be12209da61d3855a9d98e39246a2",
+        "drawer.directive.ts": "fc667c657d81afca45764c0d18694177efc2d5b3fdd9d72ecf3d2adfbd938969"
       }
     },
     "bottom-sheet": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.035Z",
       "files": {
-        "bottom-sheet.component.html": "19a6578b1d40f4d674187451e9e8bf4c374ef583e3eddb35bc2c3de02ed58a49",
-        "bottom-sheet.component.ts": "8ddf50b1035f48ab15363885ab9ae2c9a61ad5c487eea1047a4ac337c0f3eccd"
+        "bottom-sheet.component.html": "0fa9a15f41d6edbd52d1079ba476751abf24d74904c0feeb3d7836117d9df386",
+        "bottom-sheet.component.ts": "7a7f6ed3d6f4f1fff56595839f9a07028573a8e48d7837da4eef3a55fbd5ea77"
       }
     },
     "chips": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.186Z",
       "files": {
-        "chip.component.html": "42080d4096684bc99fd6e7f768a212e76d4cab8796a4b89b290ba08980253f86",
-        "chip.component.ts": "02644a9fa245f679b5fb9e642a0c907ff4aab17f3b9e871a9b1d83cd63a5eb04"
+        "chip.component.html": "eefdaaccbddd2fe2a4de3e1a4042dc8e00dc7d14aeeb71a2961b8e855a8eeeca",
+        "chip.component.ts": "9ecb2f6f509848d6178746444c1f6765cd0f989b2b4685651ffe2b1df8794677"
       }
     },
     "divider": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.325Z",
       "files": {
-        "divider.component.html": "9c831e7f6be574c31690bfb0cea1db4796c3e2b779cd5c22962553a809e7cc60",
-        "divider.component.ts": "c4742cf5836bad00ac93ee50adc609903ae0f2c22e2cd5476559797ae9d37707"
+        "divider.component.html": "a3de73bc92d0ae481acd165938014d6cfad53f9905efdb09a6bdb94a83d62f66",
+        "divider.component.ts": "4e75e2e37a9a8dfeda37c659658c6ae55ac872ffa9e85257b05b8beec7ccb0bf"
       }
     },
     "radio-group": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.466Z",
       "files": {
-        "radio-button/radio-button.component.html": "8344b63b253ee8737d9cdaaf0367bb0199df5e9695a16263e301095365c54905",
-        "radio-button/radio-button.component.ts": "bd54d14d323a09c5ccd1d33ba55ccfd4c0b40dca9b631caa22983e1503ee6477",
-        "radio-group.component.html": "739e84f3c792f9f9c625ac5dca6dc77bdbeee76a46b7dafdfe94ff9b755c444f",
-        "radio-group.component.ts": "4bafe640fced31af1e45a2b1eb2eeff6d4ddaf629a9ab6dfb43a7b8119421545"
+        "radio-button/radio-button.component.html": "039a2c9d070986e4d5e1ee224b29e55c06b01df955e11d54c24566381ef2a351",
+        "radio-button/radio-button.component.ts": "40f282e5be784f6fcaa700eef17981a487c73ddd4dccb3ef67550ae904086fb2",
+        "radio-group.component.html": "4f986614d47340422db5e0837f1754fee5fa725f44557956c9aad6443584fea6",
+        "radio-group.component.ts": "2c6f035a4e9cee2d5b20b9e27171ee297ebf9016c2b561f0b2e0cb9a0695d80c"
       }
     },
     "select": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.802Z",
       "files": {
-        "select.component.html": "920963a4fb93fbfc80fa75c6897d39f7ad106c2e24c4291d9bb6fbcff6994816",
-        "select.component.ts": "0eaf6d2a352b649277e4a19710f1694238b9cf3c9166f91a8a0784f9c1fe92fa"
+        "select.component.html": "37eaad614f4d8bfbfba85ae0b4c82b88e25ea45b0e0b58b3acfb20a49b8cf028",
+        "select.component.ts": "146844c19158578bfeff62ee281c1ea3e0a51f1eb8dc988294c7b66197c15408"
       }
     },
     "slider": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:23.950Z",
       "files": {
-        "carousel-caption/carousel-caption.component.ts": "655414d2c227b92ba3373d47a09cdb80d309bc5046d20b59f6a4fe9e3cd87f14",
-        "carousel-item/carousel-item.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "carousel-item/carousel-item.component.ts": "471a731cec115b26baa509712f12e264ff31afcaa7b63d2223d81640c78fa16a",
-        "gallery-slider.component.html": "179d3a6484094d20ca2aa0dc3176522fbe35a6e20d97003aca5a9f3493c5226c",
-        "gallery-slider.component.ts": "e514d412673582c3c3b8c0525b551c809e10e0beb3955acdf149811b1db5bc43",
-        "slider.directive.ts": "f6fe728f97a4ea60af475786de599d276608cab46f7533551d65dec563628d2e",
-        "slider.tokens.ts": "cd57ce84e7355b19d8e1db657c65dfcfd4770261d1ede7549f2cd1bbed23eb67"
+        "carousel-caption/carousel-caption.component.ts": "bbcd6fc8f0a54e653e6c953a5ce826d90ebcfc8cbdb9f856710331a1715f2231",
+        "carousel-item/carousel-item.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "carousel-item/carousel-item.component.ts": "a85e702953289641c39272a7ad27bcac930ba6d6a6422fdc49a1501696b68e3b",
+        "gallery-slider.component.html": "8be816a09a7aff48c087c2cea048ab78698157c161133d47d0ed661a6d92b7d5",
+        "gallery-slider.component.ts": "7a5f8e3b00a3aad45d399d86583a754111142995f06a3d4732f8dc435eeb3cd6",
+        "slider.directive.ts": "26b2d4d696391380ed97ca6205ce89e3d381ecd401e1c6aaa1643df20892bd93",
+        "slider.tokens.ts": "671a1f653aa8d68183a912a1f0aaed35a70279358436ac54ab1f9d4226433bf5"
       }
     },
     "stepper": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:24.111Z",
       "files": {
-        "step/step.component.html": "67fa7f78aef116da4909518babd742bf37c14a0a04670cd42b2e3eacd9a3e241",
-        "step/step.component.ts": "007a3038d52db985941d9e52bc616f709db472ad4392c877a18f07b61f3ddb9f",
-        "stepper.component.html": "3f02a5c1cdaad390a78b5e4e4c2ab0188e93031a7366e68a1346f7f22fe0934f",
-        "stepper.component.ts": "f6abb95282200602566d41afcb8588f2d04b90b28a791db75ee1d3b5ccf22a08"
+        "step/step.component.html": "5cd547182f3dc03f5392ed0ccfa70d781884b59e3cb3b2f9a9e7c8ddab45377c",
+        "step/step.component.ts": "d498bda88942c6ca7fe818f1ef3fa1fbd50c60ae7c65ee71e525493da5aee197",
+        "stepper.component.html": "47869f6e04488e7286053c831bb104c533139c1a834a1276b886be2fec7c7890",
+        "stepper.component.ts": "d1cd7169356a8edcbbe869d46919dc35ef481173a1c94759d464306d8a0423d2"
       }
     },
     "quote": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:24.257Z",
       "files": {
-        "quote.component.html": "b658c8d9cd6bba21cfdf5ad09db9a2c0aa1fcda2a37f4f1a3e86270e2bb5fa69",
-        "quote.component.ts": "4401f3f74e9f103657c27632e5cd3ba4d9131026918953f6df6a9171245c99d5"
+        "quote.component.html": "c01ffec3da4a470d782912c156b11cadb6dda6c4f4a84baac246d63cd6dfb33f",
+        "quote.component.ts": "4e2ebfeebf0f7542d9150398d349827bfdacb822b76b8316fc3cfab01314e04d"
       }
     },
     "avatar-group": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:24.396Z",
       "files": {
-        "avatar-group.component.html": "001ae60fa4be65bd08deb25f072f7725ef69a4d9750484874642588bb3a08ed6",
-        "avatar-group.component.ts": "8e907206ac9ba7d4d6d627bc2e23d2d98a480d34277e46e1da028d2549210453"
+        "avatar-group.component.html": "aa319bd86c42193e2794761bc387836c5a353f6d1455fff04f8817603e78c878",
+        "avatar-group.component.ts": "3ca45a374d5dea3c685e7cdf5f10f89e576288dcd28c708471f7a1150fab88f9"
       }
     },
     "button-group": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:24.609Z",
       "files": {
-        "button-group.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "button-group.component.ts": "e923e7726bc65588aefe06db63765b0080f9cb9b5bda3c8d7ef7a53a32ccd11b",
-        "group-button/group-button.component.html": "d65808cf18b06545e5aead00e6afc9ff7f5b8d21dfe1b6d33d8516af1a187b2a",
-        "group-button/group-button.component.ts": "d6a1dd16901ee8da0594eb883e6b6a94a225d6eef502ee69f2fd7522d696dcf6",
-        "toggle-button.service.ts": "df597075ba63d51b6a6b0b27ed571240bcda1d31dcae975941e6643b3a26ec48",
-        "button-group.token.ts": "c38bee6613bb6558a6c67ba3e3162427c8ceae3222fa2e93d1cad23e59502c46"
+        "button-group.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "button-group.component.ts": "ff516c2424e547f657f6eba2f62ad38cfad76684e5f29d7dc38030367f8ce90f",
+        "group-button/group-button.component.html": "526f875ef5e0c98e75f9c1b5c01b09e5cc2336c9df0fc9cad9ddb900ad5e5125",
+        "group-button/group-button.component.ts": "b88e870688669d82e641136ae41460147099af4cec3d72a6aeaf5c6cf7cbee40",
+        "toggle-button.service.ts": "c4cfc82a505228c970353eec40a0ee933c7ad55feea2ece0798aebb2a5869970",
+        "button-group.token.ts": "72db0414b909046a321647f1d0878e66454747d6c5c81f9ecf95273440afab15"
       }
     },
     "animations": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:24.751Z",
       "files": {
-        "animations.ts": "0ce574b7e67b6d3858711f7a85cd736bed83b02974577292b6446e5f37b84847"
+        "animations.ts": "64899379c2a42d1b502e671dd2d6bea529cffa349c86da631124560a62fc0efc"
       }
     },
     "range-slider": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:45.096Z",
       "files": {
-        "range-slider.component.html": "42a94394a7f05fb2fc19ec7689ada7a893404f15c908ead91a3a43f2a4c091b2",
-        "range-slider.component.ts": "8d99fa5ad40fac428c3ccba4ad4be29c82b8fcfe991118ef7410c48e8638d9cf"
+        "range-slider.component.html": "10b8a75649515d1e4ce92052f0db22cb8594bb39fe24d2134fc4fdfef3ecfd69",
+        "range-slider.component.ts": "f5df161737e12ffae85c92bbdb78197b2eac75ce6478bd582726b53f8cd9749b"
       }
     },
     "form-feedback": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:46.313Z",
       "files": {
-        "form-feedback.component.html": "580aadf3ff425cd336cb7bebe54be5ae553252a3408a4ea06488b7e031da54d7",
-        "form-feedback.component.ts": "12bc59150356dedff7963b79ea82c8776297d80c485da38517d698964847ec24"
+        "form-feedback.component.html": "979dbafd6b385dac70d5ae52a1e6b99baa6a8ff26b2ed02299f69554f189f8fe",
+        "form-feedback.component.ts": "344695bf8a7bf9fbb40dcd1bd0e6028c4cf41337df349c09b93d03aca60aaea9"
       }
     },
     "form-wizard": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:46.461Z",
       "files": {
-        "form-wizard.component.html": "8659eb8f4f1a580ed48e64fcd1a3f8fad87da0eda6e5fd74a07207da0ae198e7",
-        "form-wizard.component.ts": "b6e1516bc748dc6f1a8ef9729c5ec7fefc06ed7b0d560c90b9097c55d8002eca"
+        "form-wizard.component.html": "bcdd422ca01a46dda3d18216c8b9d20bc59ee806a4f205ea46b1b570b5366e5d",
+        "form-wizard.component.ts": "5d0abb760f42bbedeb62c0b3fb201714e7add5b624033ac84a086e50840b097e"
       }
     },
     "form-team-invite": {
       "tier": "free",
       "installedAt": "2026-07-21T10:34:46.628Z",
       "files": {
-        "form-team-invite.component.html": "2fff0e957fc4aeba0497637ef822dabdfcbbcb5cc79585da558822c96d1d3d3e",
-        "form-team-invite.component.ts": "6fa2149de009a4ca0313595a49509dbc7bec28f92c5e33df0100d7d0c1bbbce4"
+        "form-team-invite.component.html": "8ce5d909db4785bc5764a77bb8b3fd488b6a03dd0bf3f5052abbc4bfc605e889",
+        "form-team-invite.component.ts": "3eeae68f675e53957cee1b38e408e5a8def50c4da5b046cda2f5b6f08989a791"
       }
     },
     "scroll-nav": {
       "tier": "free",
       "installedAt": "2026-07-21T10:47:25.331Z",
       "files": {
-        "scroll-nav-content/scroll-nav-content.component.html": "f82533909e0427f1472610693f47a5fb1f01008020479eadc857f58480e9952a",
-        "scroll-nav-content/scroll-nav-content.component.ts": "4c2d5621041f875d37659d74a4dc2861e99fa0c185ed56738c32a9c8a62a213c",
-        "scroll-nav-item/scroll-nav-item.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "scroll-nav-item/scroll-nav-item.component.ts": "27c672474cf2fc3b0b3f34e370dbeb718050e0d6ed59610eb091990ea48c73dc",
-        "scroll-nav-sidebar/scroll-nav-sidebar.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "scroll-nav-sidebar/scroll-nav-sidebar.component.ts": "80a7a8366bfd287614b5079f0e576872434c689b59dc03f3bbb99ff19d68ee3c",
-        "scroll-nav.component.html": "b11c04ef4f71ceaebd6cf0f3549e60cbc5d0b78524d6bbce7b48beda1f7cc9c7",
-        "scroll-nav.component.ts": "088bd71c007b34d41fe22fd8612757026ff7e82ecf03d90b10c995e8d8ec5b0a",
-        "scroll-nav-item.directive.ts": "a673790b0bdfb580a08f769fb0c271f3d63d341fb28be819f981959ee03d3bd9"
+        "scroll-nav-content/scroll-nav-content.component.html": "8e3f50de22410bc7859f02bce33b24aad40a8d8091007cc7eec8ff87622b28ea",
+        "scroll-nav-content/scroll-nav-content.component.ts": "580b3641194f299371a5d35e83c035060742bbd6c84276bc1cca24ee1e6b2405",
+        "scroll-nav-item/scroll-nav-item.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "scroll-nav-item/scroll-nav-item.component.ts": "072f9ca64440d17d62dbf908ac2ba6676b717868ed0b99f127fc671b586f7340",
+        "scroll-nav-sidebar/scroll-nav-sidebar.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "scroll-nav-sidebar/scroll-nav-sidebar.component.ts": "7d76c0ffadc811e48decd02fc4e9556b5ff9c9db05a012c7af41387b33972282",
+        "scroll-nav.component.html": "c29d5bc3c5618f18c4ba7efe770e929df7e9a808c11e0e28a0a188f515bc0b9e",
+        "scroll-nav.component.ts": "db0a091f920fe8fb77a96105ec4ed5ccefde142b3888dabd0a610dbe08c4cb3d",
+        "scroll-nav-item.directive.ts": "a61814e3d0742b2599ee822b652fa2c7b5ebe6cf65dc15a97aa8319602a28dfe"
       }
     },
     "animated-counter": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:11.770Z",
       "files": {
-        "animated-counter.component.html": "9385220652d888801588045343f66bab6efda5f1e1bf36ad8ac30fd94b69927e",
-        "animated-counter.component.ts": "4fa9717afc3c2f02e30c39230748422770ecef6d0986b8388b97cce38f2057ce"
+        "animated-counter.component.html": "5df53c26f1d4a0d449b6f132f0d97a37f1f12ff408f077d49596b6e47138ff5b",
+        "animated-counter.component.ts": "222faebda91a17fd1e7f1ba87fdff08ba9a30b2d4f2c294a001b97b2876d270a"
       }
     },
     "calendar": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:11.926Z",
       "files": {
-        "calendar.component.html": "8ff458c1275a6c6700d87ba9bb519572e0f344a26da3536bdd34976f2f5b1939",
-        "calendar.component.ts": "8802ae3062188323f92dea5b9cd8f59ef9e62e1911fcd02b0bfe3271262ae561"
+        "calendar.component.html": "f29c6c07c7506925baa522eca14647f08bf36cba782b2a2fa8c83ee8223f3bba",
+        "calendar.component.ts": "d07980ab766107233fb79949001950fc11c597b94599c5a8dcd38f66616060f4"
       }
     },
     "carousel": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.099Z",
       "files": {
-        "carousel.component.html": "e25608bf719df1622d51a8e436ec78b12ec1ac2d0d9356873d4077b253b501a5",
-        "carousel.component.ts": "5eece85cabcd953958bca5bde6399640b38f24a5e839ff53abcfbcb72b92a3bd"
+        "carousel.component.html": "e9772e338ca224d47c4b071858d29ef4d5f6855b78a109235a5903a41e823b4d",
+        "carousel.component.ts": "178bb66024e960c17f7aa78e769640839ce32ab536044f99928b9e356a2ea5f2"
       }
     },
     "code": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.348Z",
       "files": {
-        "code.component.html": "4856b97dceccb68b4c41796d6dfc38439762587f73d4fdf07588a03ad006a483",
-        "code.component.ts": "d120130b6bb9b99ae655066906c04e9b7ca4e94e5b8ba80886c47319b5fc822c",
-        "code.directive.ts": "1c8da4cef2db0e92d04ce439e26706a1079445a88ed3cf1e399ee2675b1732d1"
+        "code.component.html": "dbec84c89daa61fe9332d5644999d6f7931d1017e1dab2b19c465d3c85d21e97",
+        "code.component.ts": "0567fb131bd8807e1a1922bc3243c17669d6676ba06599ef6a68f77e0f55d904",
+        "code.directive.ts": "5d7bf8fc6be149af2d4173f8a3554a8af53b5fbaf191d5d6e04bddfebb8925e1"
       }
     },
     "color-picker": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.500Z",
       "files": {
-        "color-picker.component.html": "90a1251db9414c3e95dc87fcfe2b73be8073c21044eb4f0fe06b71113ce3b4a8",
-        "color-picker.component.ts": "c60d3585d9812aac1de5cec049a9ad0f0f2463bca830ac9ad743b1900e168d61"
+        "color-picker.component.html": "4416e4ba6c62fab8e968aa72f662047b7ff663923639a61ed38132798eec6d4a",
+        "color-picker.component.ts": "0fe4286db189a89a9d13cf0d17ce811f6ce6619ff69d49dcb16ee2ae2bdc3131"
       }
     },
     "coming-soon": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.656Z",
       "files": {
-        "coming-soon.component.html": "02c38ec1141572566f608dc14cbe1a8f01ac55249de99ef4ffe0d29b6d2030f0",
-        "coming-soon.component.ts": "bfd5103895ddb92026acb0607351a9da28c79027e6281816dbb56faf7b1ae0bd"
+        "coming-soon.component.html": "99aff6849b4e68764ad800d374b65f63683d9cfad1eaa5428d94b9d9e205c5e2",
+        "coming-soon.component.ts": "1075682290b7cdf96b1560c8c16256a3e005fb8ddb1346d48b303f76e7222c90"
       }
     },
     "container": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.807Z",
       "files": {
-        "container.directive.ts": "65bf4efd398d71eefc93adc2217f19db64d368d6e3abaa76047809ec71e861fd"
+        "container.directive.ts": "d8b31f4df56de49ac738fe1d09a01c1e86472981ae2d0fa2dd2344db5f17e991"
       }
     },
     "context-menu": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:12.948Z",
       "files": {
-        "context-menu-panel.ts": "9d43646b2fe3bf69860eb81f4391b51c483bf1408d698a3f25fdf00a104498bb",
-        "context-menu.component.html": "76671c63066c3bc55fd910112af56576c176a9386f56c7d0699036bbee24292a",
-        "context-menu.component.ts": "c0dd5778249cc456b360c5e26406ae9dce48f3b7bfdf2fa2c9158e974cf96344",
-        "context-menu.directive.ts": "fc94fcf3a9918bb71b43d7f0689c152e32e0cf2d18ce917759a0037ed1f12d10"
+        "context-menu-panel.ts": "276718de460dcf018075a7be05fd61f6fa31aed999778b01bd0c2a03066156ea",
+        "context-menu.component.html": "0042b72d618f4191af87f2bb28e0ceb4729de52c91ba76be806a361e1832d4b4",
+        "context-menu.component.ts": "ab238789813a3f77b0d2a1d9c61bbc7eb85629fa9af4bc449a79270e5c431f27",
+        "context-menu.directive.ts": "06872b1e69db0cda6671791623f9635743649e176aa27c14cd3daffff46c3925"
       }
     },
     "countdown": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.148Z",
       "files": {
-        "countdown.component.html": "1f196cecc962171e9c1c86d27744723a356e55aa0232f45bbd7a157e354e9528",
-        "countdown.component.ts": "af94f53b79429dbb9a99b03fc09dc8e080de029b61c9561a0d84340fd973c84d"
+        "countdown.component.html": "794e1dfdfffbde7d44f76c6f683d6b155e94ccb5a25fe445fcd3e60597982e65",
+        "countdown.component.ts": "d947ac5161dc5825bc1225f477fb314af4c7cc6993ae88d1f71953ca81d6fdf1"
       }
     },
     "current-screen-size": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.298Z",
       "files": {
-        "current-screen-size.service.ts": "ed65224a69a3a43af35353bb65cd0b0449022ca266b6a56ad85bb45d93d2d5ed"
+        "current-screen-size.service.ts": "cfbccb7b58f0e77546ee969c9e49f1671beaab0947cb5c01cf6dda3f59962af3"
       }
     },
     "custom-select": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.436Z",
       "files": {
-        "custom-select.component.html": "52d814c4f8d06a0920e3a3235942e0c6d73390d308e9a38fdfb0a7388ca01099",
-        "custom-select.component.ts": "e7ac7e2ad2adf7dabb4f7660ecd3f8ed47e5230a1c5294e9c47401cbf35de8e7"
+        "custom-select.component.html": "6877919d5becdadc1abd16f837075b2b615bcee80db02cac2efdb6f4b04f172c",
+        "custom-select.component.ts": "554566a017ab103eb5eef486114c7c53605cd60facc33430fc0fff7002818ba5",
+        "custom-select-option.directive.ts": "eb263fc45903308e5be69a5b5e2b41d12712441e8901ae4c08d02b957e4fe5ea",
+        "custom-select.harness.ts": "3f9b0193b66b25b96fa94ddae7272ff6816e51b6823343c1f6a324dd9170871b"
       }
     },
     "dual-range-slider": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.575Z",
       "files": {
-        "dual-range-slider.component.html": "e8f1b8e7214c511c3d030f520ef8b2a95e8003e9e6e9920c5ac2bf2c3ef7cb11",
-        "dual-range-slider.component.ts": "100cdd967f24adc6b41d2afbfb989fb88c4c577bd0589539aac244f98fe4fd42"
+        "dual-range-slider.component.html": "14ece032d08c45f57ad7d63e73179b30ff3e8af8debf8aa289f45e61272052f6",
+        "dual-range-slider.component.ts": "237e5982ab438e6d033787c61b4a8d1b14ebdb859bbf87eaf2c7411cbbfe09ad"
       }
     },
     "filter": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.718Z",
       "files": {
-        "filter.pipe.ts": "99f75a3b50e199f3b48ede55f55af88245f3ba9c62fd2dea0920c7b095edb6b7"
+        "filter.pipe.ts": "e972edf23401cae4aafa84c885b1cb74083e3120d1cad89681616e645578f41f"
       }
     },
     "input-autocomplete": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:13.858Z",
       "files": {
-        "input-autocomplete.component.html": "81605835902d35524aa88e0e04d99a7af4aefb541563d09b4ff60c306e50d0d4",
-        "input-autocomplete.component.ts": "dec9a6b04ace700344e1932a5ae9de93aa2eff27bd1122a9327fd2b4cf32ad6a"
+        "input-autocomplete.component.html": "d3bece19e9e60ebed8255aac3da8f69ca0f2ee2cc62abbee00cda3136b48054d",
+        "input-autocomplete.component.ts": "9cfb8493a4148078e613727e39fdf325a1cfd74f12f156b081b7630e9e8e96d9"
       }
     },
     "input-mask": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.011Z",
       "files": {
-        "input-mask.directive.ts": "317dab52e16c1a04f4ae4ae0bc3c6d0fc773adf368e504781aad3eeac787a409"
+        "input-mask.directive.ts": "73a549eb41f365189149771d4a6e96bf6a6339fb036936479af9017d31ca7eec"
       }
     },
     "input-spinner": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.196Z",
       "files": {
-        "input-spinner.component.html": "141b86777370946fd6275657c83e85ab68a7f5c3ea8d4681163ff0144928cf80",
-        "input-spinner.component.ts": "e28d249badcce4b360d3286847392e372466a00430545169e5349a68bb3df7fa"
+        "input-spinner.component.html": "83b92821098f182a039a603e884fcb7244d928e01f805bc4975ec71acaef9a1c",
+        "input-spinner.component.ts": "607b909b15e40f1c59924b051973b5ecfa2f79e7bba07753511435b88d2cbfa6"
       }
     },
     "meter-group": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.333Z",
       "files": {
-        "meter-group.component.html": "d4fec74f0479f69bef789f57976f5dc7bce3c3b3607418a756ec0487f2cb7af1",
-        "meter-group.component.ts": "8bcd5dbaca20a730cb0bde3eca024e4fed13573ab158a239b61189defd73081d"
+        "meter-group.component.html": "c624f34e3ed0a75ae7157e9376c996e7b83b26d3583c304b8c776669a11375be",
+        "meter-group.component.ts": "33691d58b7a43709f2dd24b24abeb16ce35edcd3539fa95d61a7d2c83e9c3742"
       }
     },
     "otp-input": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.476Z",
       "files": {
-        "otp-input.component.html": "da9fb1ebd30b7e756d3a4a5eb3b72b9d873262ad31afb71a65e26cedd94dc33b",
-        "otp-input.component.ts": "64343c38f4f333d63520829dd24f470f1520197b0c26c55e9eaefe6167e8cdce"
+        "otp-input.component.html": "1297d6c94fb6121967489a49a4cb26462d6d070601882d5de88498d0732b8a73",
+        "otp-input.component.ts": "9b0ea674fc6087bcfeeb5f9fda5d8a4747ed5e2e86e17e2e95a273f2e5025e62"
       }
     },
     "paginator": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.627Z",
       "files": {
-        "p-page/p-page.component.html": "e211a8fcad1d2015c17f3e2a2cfe3bf0bf2d4d314c02b2b2ebdfe5a6bfa795b4",
-        "p-page/p-page.component.ts": "a761ece6feb556a769511a82c301890bbe0cf80fd134b644b8f368e2591dff6e",
-        "paginator.component.html": "f3aeb95af373dbfe7a606e63d550ca71aa30cc3f77f6df0a3cb641145d5c2de2",
-        "paginator.component.ts": "7d80749c8bc8aff7a3a84dc84419178ddd2bc506691fbf4efe9fe89e69583b0c"
+        "p-page/p-page.component.html": "abb70a0edfe215b08dc2ba10877a61aab98193acdb8276ba8ed21183119dec6d",
+        "p-page/p-page.component.ts": "5f82b4edef9c9272bfa6559a6a6b49622d591a4b5987fe46f389f547736d517b",
+        "paginator.component.html": "b08a6df789af28df8aa7ce487b34fa897e0bc722419f56852faa0cf3b1a64e6f",
+        "paginator.component.ts": "87f5bf723afaefdfc1da68623e442e49a819e6b13c91f27728d9625d0904f8a0"
       }
     },
     "password-strength": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:14.870Z",
       "files": {
-        "password-strength.component.html": "5953ef91c1f2ac8245c420482594a16aa184b18baa4decb71427377eb9879921",
-        "password-strength.component.ts": "76a91d52d914b673d071138683485a1297a50c6f1697dae523f1eae575bc5bed"
+        "password-strength.component.html": "55b2e2f2859af13ccd49ae86547e1040268d531422ec477ae91b5dd07a1dd660",
+        "password-strength.component.ts": "cc64acc81371c558a7a37cd250967dc5f84af6b80daac9615175f052566245c8"
       }
     },
     "phone-input": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.005Z",
       "files": {
-        "phone-input.component.html": "03bab583346184ac3ab7c282d3d866952a0eb47351a5ab07cf91967a689809ce",
-        "phone-input.component.ts": "cb9996dbee9a9dc988a3e0bf36abb19da169bfb2a5f6d55cff56edadd67e32e3"
+        "phone-input.component.html": "9509caff8bbdf47bafa0a50f021098183c92e8290ecaa181160dcd5c6713e09c",
+        "phone-input.component.ts": "5a64c53295be55aa837ff922a9bf69f66eaf711ef0c0771c42a0981378d776eb"
       }
     },
     "reveal": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.143Z",
       "files": {
-        "ply-reveal.directive.ts": "f2fdaeec3cf0d2f1a9d159f751def31d67196ff2b762fc041635bf4947ba9a50"
+        "ply-reveal.directive.ts": "0a7e3cb5a84943e9b309d38bcc41b62a44330a9a10d1e16f1be045773e9539a3"
       }
     },
     "ripple": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.293Z",
       "files": {
-        "ripple.directive.ts": "2cb687c55142e95148b6d7c7b545ef8efa4b05a9c68c6d7645132aaa38664f3e"
+        "ripple.directive.ts": "b27d94ce21464e69f4e719aa4882397f8297134dd38c6011d6f3913efb7af58b"
       }
     },
     "scroll-buttons": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.434Z",
       "files": {
-        "scroll-bottom.component.html": "6f0670b5fe4499c0c85e8b39acbda3e88e058cc572166a0aba91a6399f75c0f0",
-        "scroll-bottom.component.ts": "40fa19b4f7c1d400392706c5d8a91961aa50be6453d0f6ce6ae4b4b661dd548f",
-        "scroll-button.base.ts": "5cfe50b133d257bcf3c52f54b429ae65b07118d959aff8998f7982da3c56e6c6",
-        "scroll-top.component.html": "baa8a001ae6104bb9962191f8c503df2a60e2c04e1b90a23e2294b5834d93ae8",
-        "scroll-top.component.ts": "7d910c110e59d8fb813d0c6bbf65ee536bbb82d074d7ba4b9b7737e3b96b6666"
+        "scroll-bottom.component.html": "acb27d2624f5b021c89624f5418843af0d7283aaed77775a214eb5889e1cd606",
+        "scroll-bottom.component.ts": "303442134a7f39eb441f4bc5dc8c5b494c050246b7065f304b904b1d01efdc4b",
+        "scroll-button.base.ts": "41350130275818441ae7004ae5eb39d69f696c10a0d8bdf40d54b94dd631c6a6",
+        "scroll-top.component.html": "14103f0f8da59d6736556313fdabe0058eac760b492e65c3a1e939e3957ffe48",
+        "scroll-top.component.ts": "fcbe444096857f40591fbac8ed6cf672bfc72838a6103006462767b51962ed52"
       }
     },
     "scroll-to": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.571Z",
       "files": {
-        "scroll-to.directive.ts": "92fe57f8ad43f6de8198590e2b6f27daf8020c61a3c5d9a819f009d25311496f"
+        "scroll-to.directive.ts": "c588e3fa63bef3101b71b5154523dec64facc5a8728a239db8ee3ad5d35d02d1"
       }
     },
     "speed-dial": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.769Z",
       "files": {
-        "speed-dial.component.html": "3937308d0bbfcb1f2021a0d1a1d756c7c69b0019db3073d2394106054c479a5f",
-        "speed-dial.component.ts": "cf670eaa63203cc804b17f9a6118a00f2e46f0955e40adbfb79f078c970910e9"
+        "speed-dial.component.html": "79dd2a3ec9027c412579af77cc0421bbc485f3edc654aa660c42a3bb87640ed0",
+        "speed-dial.component.ts": "51a2ef6351f6ce45e5b41b54f3b7c04f0a14bfdba8fbbb6fa552cc4ebb7b0fa3"
       }
     },
     "star-rating": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:15.909Z",
       "files": {
-        "star/star.component.html": "ab24b359cfab058926b4e9733b3c6786cf22489d68b4ac4d217ee0ae7dad5593",
-        "star/star.component.ts": "9687c18174a6c0caa8a6c94a3a72171437cf9de7082573fe51500df7dd84caeb",
-        "star-rating.component.html": "c0307c8a432c0d4fa4c604de4e5b113b5cf8414406123306c961010cbfddbd9d",
-        "star-rating.component.ts": "a4704cd5e9da0fc778836c3e35340fb9a3eae99206eda4c83df2b31cfa89689d"
+        "star/star.component.html": "1a117f5a9c4f01207850d6556e9143484b5f90b1b2757b1bb6633ad46c62917f",
+        "star/star.component.ts": "0f7fcc4c0dcdae1a025c1bcecbae7536c6f03c3cbcec8f06e438d0b8214c969d",
+        "star-rating.component.html": "baf4c420267cdd359e175cc8e999b227f4a92a57fdc201b299e9fe960f267fd4",
+        "star-rating.component.ts": "149cb14643b14accdceda74bf0d2de127b5983f10cc100ca55ab4a273152b166"
       }
     },
     "tri-state-checkbox": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.055Z",
       "files": {
-        "tri-state-checkbox.component.html": "e56297df858ba811067a9de6db3f0f96bf8e26ffa19d3045570e3a7597c9f4d1",
-        "tri-state-checkbox.component.ts": "e9a869618f1d66d916500abcba7571f9713b77824c8e45b546765c0a37ae7fab"
+        "tri-state-checkbox.component.html": "da6ebc16c7c6d066de79bad956422795e3fe02031885f599abc5700fcc91d4ee",
+        "tri-state-checkbox.component.ts": "f9ac07eb38653cae80102fe72ee8328b081b9a6f6be84ef66e0460362c32d47f"
       }
     },
     "form-cart": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.204Z",
       "files": {
-        "form-cart.component.html": "2e2091a2d550be129917d069c1528d53a7434e11cfa875466f3dbe877bd8b720",
-        "form-cart.component.ts": "eff47dcd0d5bf9316c4a2f71f14578ed40236868381cad7d63963716caf3a23d"
+        "form-cart.component.html": "58964686e89d48d8264c4cc6edd1241cdf208d3ecf616686a19f849a9385dd81",
+        "form-cart.component.ts": "76d3c1eb58ccdd743959cc61b240a767cfa89f39b78a3651d4ee59e83683b35a"
       }
     },
     "form-checkout-summary": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.423Z",
       "files": {
-        "form-checkout-summary.component.html": "6f1fba9b01d6df3f9173ea3f4f66dd6451804b5b14eb7a21cc748d212cfb7d65",
-        "form-checkout-summary.component.ts": "2b7535f68a657597adab72e95976b2baf2346b762571efd3888d8517a47c92b5"
+        "form-checkout-summary.component.html": "1a02c3add23b3383882dedb7f3cb662ec57434de95da535e9bf59a3b9bcca067",
+        "form-checkout-summary.component.ts": "16ff3fd324b4f7c5c8b5dc14ac9530bf3c24c9f6c9bf280efae3404f91fcfd6f"
       }
     },
     "form-delete-account": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.567Z",
       "files": {
-        "form-delete-account.component.html": "22ba5f1b44d63997e5b42932baa06118b5d6f34d1fef7c1ee18ad54d8a10afaa",
-        "form-delete-account.component.ts": "e734033b5f1ce02030eeee405d45b9a1524b9eee1c47a57937f879fe56bdac90"
+        "form-delete-account.component.html": "5cdb6d4d053ac65fbc0ab150253c32b8ebbde472e72d9a3480fb94a5ddf2a3d6",
+        "form-delete-account.component.ts": "c816bb1aeb6fbe83937f85778d7aea6be6ca4e32c66c20d7d84f3d3b69047a3d"
       }
     },
     "form-filter": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.704Z",
       "files": {
-        "form-filter.component.html": "138faa92ef6c7eea5babba33b25bb4f2ebdba9187846ecf672a588655f44df96",
-        "form-filter.component.ts": "4a9f221e909f65d267b8ea36bf8739362a8a81828a3041c88dd97fdfc8020f97"
+        "form-filter.component.html": "226c5ded3754758d189b78590eb5c933a53c95afe7875b9a55484e46cb5c844b",
+        "form-filter.component.ts": "ff68075fa7b9dc67a2209a11ecac458bdf0bbaec7dce25859998625f9c697509"
       }
     },
     "form-login-tabs": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:16.850Z",
       "files": {
-        "form-login-tabs.component.html": "a17750d8cdc817fa3fde7a8ea6a894209b790bc0d85b8380559e7bc3a0398496",
-        "form-login-tabs.component.ts": "210090532f4d9c01c45099e402fd2beed949ae0312a79ea73879bf932408ecc1"
+        "form-login-tabs.component.html": "e190d872c896bead365e649687ab7ed03df66ca669976355a13b4b5163753927",
+        "form-login-tabs.component.ts": "f04819e48a353701b37bf9a9d71d08b95f28d589287fc1511f74c038536aa022"
       }
     },
     "form-newsletter": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.004Z",
       "files": {
-        "form-newsletter.component.html": "e91a17eb9864b701e98205f3f79bac4f2b2a632baa2d3d25afcd9b2c31ece347",
-        "form-newsletter.component.ts": "3469516eadf08bbb5946b56fcb997e9096ab211ad20397ae2f4e704ddb323bc0"
+        "form-newsletter.component.html": "6cb5e5e5f8794a2655e4b9cd8891ea8949bb5a997b1630ebe31f568d50550c50",
+        "form-newsletter.component.ts": "b6ceaeef5a8df9ef65292328f65221dcfb776e4018b10af527bb5a88634bd4f5"
       }
     },
     "form-payment": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.156Z",
       "files": {
-        "form-payment.component.html": "7b43fbafe81ecd6c0ac0508a71cc647ad45528396b65a63e01bf982ae74a0124",
-        "form-payment.component.ts": "3f6733a334472ac8dfa4810f408cff32bbb915984cf8a78942ec098feb4241f1"
+        "form-payment.component.html": "e2c0c41fc607a97fa487fe60258e14d5d222b707b95802ca4727160bda8d4b19",
+        "form-payment.component.ts": "0c6d6746170f72a9466984ad6aa21ce529d953c040aaeadbda6cc350b487ac2f"
       }
     },
     "form-review": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.345Z",
       "files": {
-        "form-review.component.html": "dda1cded31ee4eda6019caa36f3be2577c5554e114d118589417587e068ce308",
-        "form-review.component.ts": "a0a5247880143f4c743cb01f00105495cb26c53e171242645865ac928a86c39b"
+        "form-review.component.html": "b2ce72fa823c06fadb19a48476a0fef03a70601bc064995a3570e39ab2cc4dd4",
+        "form-review.component.ts": "ebbca04259f6075f603aab5e1db486ce38a9071fd9a054eec5e80a2092d1b777"
       }
     },
     "form-shipping": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.494Z",
       "files": {
-        "form-shipping.component.html": "66e7dff489b5a31792e51967cd6083f96d4c406d6958b1c4dff15cc94cab48db",
-        "form-shipping.component.ts": "cd0144422bc656f248fec7f58a0122a149707cd6256dbb18adce9c98209de275"
+        "form-shipping.component.html": "1b850f05ded105fddaeea6d7df3e18b37428588657969fb505d469b36bffe87c",
+        "form-shipping.component.ts": "ae62d534bac25ff32d052180240200d9a925d3d19bdfe616cc6152e7b27970e8"
       }
     },
     "form-signup-tabs": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.641Z",
       "files": {
-        "form-signup-tabs.component.html": "92c923731dcf703555621b096ea5d056184555001a88253143cd7b10b536cd21",
-        "form-signup-tabs.component.ts": "590d4663223aa693c3c27f7d3c89769459991b44205eb2db378854d8196a1e03"
+        "form-signup-tabs.component.html": "e75456ab15dba710e08f715617c8f24ae36576b47bc3139479d9490eb6f6a6e1",
+        "form-signup-tabs.component.ts": "836d10cfa62e147dec56e1085e7c810da8d427baf291393f39a162db8f0e57db"
       }
     },
     "form-success-message": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:17.864Z",
       "files": {
-        "form-success-message.component.html": "f2316b4824eab379a768b244aabb6a87387250f41297e6bcb7bf391ede5f5e54",
-        "form-success-message.component.ts": "cf9ed9e5ba250ec4959151404c130591e07f56760316d03f57ddf3033bed3663"
+        "form-success-message.component.html": "ebd815db12fc2779bdf1257966c872096c5bc22fab276a2c28f57aa291c16fb1",
+        "form-success-message.component.ts": "631efa95248bac0a4f4fe1596b14af7f9cddafaeb2ec4db471d61a485ebcf9a6"
       }
     },
     "ply-context-menu-item": {
       "tier": "free",
       "installedAt": "2026-07-22T11:47:58.244Z",
       "files": {
-        "ply-context-menu-item.directive.ts": "254f3d344f1ed28bcd6db2c95572cc0c3049dd708a8654a035f432d8557e2d44"
+        "ply-context-menu-item.directive.ts": "2e199e4c79d17418fb4e054dcf53de7fcba8502998d88258c7f279975f1a0752"
       }
     },
     "hover-card": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.664Z",
       "files": {
-        "hover-card.component.html": "e92083cfd4772b64a88142b41dd4e831e0644433da8ecc8dee714537d2aa0378",
-        "hover-card.component.ts": "11b8cf90151b43501bf989c0adb5ccdade3ee632db50739322e67897e76fd405"
+        "hover-card.component.html": "500254dd9cd2ff2ec63085eb6124059d18f20f27af043aa06a108bea754e3db0",
+        "hover-card.component.ts": "f4cee90ac1cefca09a76c8583ef95123815c81dee47c5a605bf9e10ac3d9d8d1"
       }
     },
     "menubar": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.670Z",
       "files": {
-        "menubar-menu.component.html": "18c54cb84828a77ec2a40c2c636bffa08483763a1dff9646b0a922cd5cb8af1c",
-        "menubar-menu.component.ts": "79f47b839531f224e68078682a011b5f7a3bc57e3dc7a9ebb651a642e664e322",
-        "menubar.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "menubar.component.ts": "bda6469c3926592b7a56ee12e9f4e46382d7e27daa5f61f3ecba79e28d64e396"
+        "menubar-menu.component.html": "0c3dbe009dd51449b2511d19d6436b9800e801b1d7af6039fd0d09af16b4c605",
+        "menubar-menu.component.ts": "3541e88ac1ca224f670c3a6770243450cf2be2fc31e8abf7bcdc5d9f2157f2d9",
+        "menubar.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "menubar.component.ts": "8cf170523e16438a803efa3ef58e4b23e5e534057a53cf1ef0207721e58e4dbf"
       }
     },
     "loading-overlay": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.671Z",
       "files": {
-        "loading-overlay.component.html": "286601e6ea00e8a4367458c3ca7a3da970b4a0c3b96fac28e27dd35e99c75865",
-        "loading-overlay.component.ts": "faa5017d014b3faf2d983f0921104557b9da13011ca8a466642fd12fe129c770"
+        "loading-overlay.component.html": "884f9a5cd1dcb3e4d53fc941ebd7d571c59940eb9590325568170c4e14eaeeeb",
+        "loading-overlay.component.ts": "25083abd9b26ad7d7e8602f3b8b23cf2c5cee020a1d74bf9e45f9c16e1f16681"
       }
     },
     "currency-input": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.672Z",
       "files": {
-        "currency-input.component.html": "63c1a1c3bfa9e965a59236d256b3da741db034ba6351c977cce2eb624b3b8706",
-        "currency-input.component.ts": "68707b63efe75f50db14af5cde5ce6b456d39cc7023b2353b475eebc184f651a"
+        "currency-input.component.html": "53cb888d8c1451169073b3fc89c2f5ea5377bf0818f1f1c1b73aa5a0edf0356d",
+        "currency-input.component.ts": "40849d11ea12345165f9c14c191cbbd288556549bae0e81fa46b1f1f6a4dab2e"
       }
     },
     "kbd": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.674Z",
       "files": {
-        "kbd.component.html": "7a3db611c613dfd61b68f782641ca0aee1aca603ac3f1b35ea9720682f53241c",
-        "kbd.component.ts": "4397a55100b5de40f668b00f1e15744c50d306ef9427d6c57ebf35167912d409"
+        "kbd.component.html": "c983c4390d91b3351d5860d777340bf4535d07944d0afe9babb6ff4c18a96d9b",
+        "kbd.component.ts": "d829709646c34bc0fc3b71d5a7ecfaf1f0e01e4f13e496cba5d4ce075356a67d"
       }
     },
     "aspect-ratio": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.676Z",
       "files": {
-        "aspect-ratio.component.html": "d3a32ee210f867f4533ecb5bad4031483cc10290703cca06af856940b5438547",
-        "aspect-ratio.component.ts": "5ae24255336bc65d9fb044b1c254e4193615ffee5203a4b281393b8a787e68b4"
+        "aspect-ratio.component.html": "3c630cee2ac6e1ae4e5dbad3a64dcb3a7bc3d323ad0fc234091cc2764268237e",
+        "aspect-ratio.component.ts": "c1db3b92891f475829172d7bfe062b8950b369e172133b83436fa69028014ace"
       }
     },
     "scroll-area": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.677Z",
       "files": {
-        "scroll-area.component.html": "fcae0ac6b68ea3433f016d9a57901c9a3b4766021523f8af625ccf6b6a4270f8",
-        "scroll-area.component.ts": "a00ad4069ae7f743c5d3354ef2f947c1f123d4dd258367a629cb06614942902a"
+        "scroll-area.component.html": "d9ee89fd402fee4bd76b89604a20131ac47d54f0eb98fc3d2cca50603b9481f4",
+        "scroll-area.component.ts": "1d86bb72ee3a0ded4db1c4cad3a135736d4fdee85cc04916360022b71f459d31"
       }
     },
     "cookie-banner": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.678Z",
       "files": {
-        "cookie-banner.component.html": "fad54c025ae236c5d23ecdb35f59403c26bbde63640a7ed6d869ab2577610791",
-        "cookie-banner.component.ts": "143d96df61825fccb5ea3013dfa098f596fe447580f7ae6e6f3153edf54f0578"
+        "cookie-banner.component.html": "9ee941837dd07be60ea3892b8dc893eba89dac3406990f7f8fd112f3395005f1",
+        "cookie-banner.component.ts": "85275b7035cc68b045cf5c749549218763710481d418a0ec0c17052180e5660c"
       }
     },
     "safe-timer": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.680Z",
       "files": {
-        "safe-timer.ts": "b5cef5622dcae319e5621d74e316298d7c5c3a3ad9d12efde79f879b1a176787"
+        "safe-timer.ts": "875dc1d541996fbd2f4d42a33d502b8ccea3826bae7f47f95c9c59760d057e6f"
       }
     },
     "dropdown-menu-stack": {
       "tier": "free",
       "installedAt": "2026-08-19T16:19:20.681Z",
       "files": {
-        "dropdown-menu-stack.service.ts": "9cb100eada399ca70e929c9073564d1e000adefdddd0438fcc639e6010766363"
+        "dropdown-menu-stack.service.ts": "8ada1dc94fedd6c22c2a1dfc6511511fad7b9c174b29898752a6551e029938a3"
+      }
+    },
+    "config": {
+      "tier": "free",
+      "installedAt": "2026-12-17T15:57:19.595Z",
+      "files": {
+        "config.ts": "992f8cb4d205bbe695f2c136d93c47119b274c48c8c3d07620017e5721a77863"
+      }
+    },
+    "direction": {
+      "tier": "free",
+      "installedAt": "2026-12-17T15:57:19.703Z",
+      "files": {
+        "direction.service.ts": "1316a4403c742e55cc603ee6ca5e281016ec92780f8dc36c134d3508f75988ed",
+        "direction.ts": "ecb9a7263db3085cb8c9c7138761f3611e88ea43069584bed22f198f382d39a0",
+        "inject-direction.ts": "c002673252dc453c52815c75a2de872bd0ebab025fee837273500e20022185d7",
+        "ply-dir.directive.ts": "e76c55a528d4d3610e5a4683d850ed412e83d7ba2ab432448ffb432950cbf913"
+      }
+    },
+    "i18n": {
+      "tier": "free",
+      "installedAt": "2026-12-17T15:57:20.015Z",
+      "files": {
+        "i18n.ts": "a69f6f1e20d14fca3e412119656fb7128f1bc057f160c6b3d86ba56f2d209681"
+      }
+    },
+    "overlay-position": {
+      "tier": "free",
+      "installedAt": "2026-12-17T15:57:20.236Z",
+      "files": {
+        "overlay-position.ts": "3a1ba0f046182d07cac47f4be6221a5af228b6fac476feaff5447b8e2c22277c"
       }
     }
   }

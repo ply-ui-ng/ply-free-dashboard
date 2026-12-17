@@ -1,10 +1,12 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Component, computed, input, viewChild, ElementRef ,
-  ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
+import { Component, computed, input, inject, ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
+import { isDirectionalIcon } from '../direction/direction';
 import { cn } from '../tw-merge/tw-merge';
+import { BASE_UI_CONFIG } from '../config/config';
+
+function cssSize(value: string | number | undefined | null): string | null {
+  if (value == null || value === '') return null;
+  return typeof value === 'number' || !isNaN(Number(value)) ? `${value}px` : String(value);
+}
 
 /**
  * A highly optimized SVG icon component.
@@ -15,6 +17,9 @@ import { cn } from '../tw-merge/tw-merge';
  * class can never visually "fill" them. Use the `filled` input to switch to the
  * companion solid sprite (`assets/icons-filled.svg`) instead, e.g. for a toggled
  * favorite/wishlist heart or a filled star rating.
+ *
+ * Override sprite paths once with `provideBaseUI({ iconPath, filledIconPath })`.
+ * Per-instance `[path]` / `[filledPath]` still win.
  *
  * @example
  * <ply-icon name="home" size="32" class="stroke-blue-500"></ply-icon>
@@ -28,34 +33,68 @@ import { cn } from '../tw-merge/tw-merge';
   host: {
     '[class]': 'hostCls()',
     '[style.width]':  'sizeWithUnit()',
-    '[style.height]': 'sizeWithUnit()'
-},
-  styles: [`
-    :host:not([class*=" w-"]):not([class^="w-"]):not([style*="width"]) { width: 24px; }
-    :host:not([class*=" h-"]):not([class^="h-"]):not([style*="height"]) { height: 24px; }
-    :host:not([class*=" stroke-"]):not([class^="stroke-"]):not([class*=" text-"]):not([class^="text-"]):not([class*=" fill-"]):not([class^="fill-"]) { stroke: currentColor; }
-  `]
+    '[style.height]': 'sizeWithUnit()',
+  },
 })
 export class IconComponent {
+  private readonly config = inject(BASE_UI_CONFIG);
+
   readonly extraClass = input('', { alias: 'class' });
   readonly name  = input<string | undefined>('');
-  readonly path  = input('assets/icons.svg');
+  /**
+   * Outline sprite URL. Empty uses `provideBaseUI().iconPath`
+   * (default `assets/icons.svg`).
+   */
+  readonly path  = input('');
   readonly color = input('');
+  /**
+   * Explicit size. Empty uses `provideBaseUI().defaultSize` unless the host
+   * already has a `w-*` / `h-*` class (those keep class-based sizing).
+   */
   readonly size  = input<string | number>('');
 
   /** Renders the solid variant from `filledPath` instead of the outline sprite. */
   readonly filled = input(false, { transform: booleanAttribute });
 
-  /** Sprite used when `filled` is true. Its symbols must use `fill="currentColor"`, not `fill="none"`. */
-  readonly filledPath = input('assets/icons-filled.svg');
+  /**
+   * Solid sprite URL when `filled` is true. Empty uses
+   * `provideBaseUI().filledIconPath` (default `assets/icons-filled.svg`).
+   */
+  readonly filledPath = input('');
 
-  protected readonly hostCls = computed(() => cn('inline-flex align-middle', this.extraClass()));
+  /**
+   * `auto` mirrors icons that point left or right when an ancestor has `dir="rtl"`.
+   * `on` always mirrors. `off` keeps the glyph pointing the same way.
+   */
+  readonly mirror = input<'auto' | 'on' | 'off'>('auto');
 
-  protected readonly resolvedPath = computed(() => (this.filled() ? this.filledPath() : this.path()));
+  protected readonly hostCls = computed(() => {
+    const extra = this.extraClass();
+    const sized = this.sizeWithUnit() != null;
+    const mode = this.mirror();
+    const mirror = mode === 'on' || (mode === 'auto' && isDirectionalIcon(this.name()));
+    return cn(
+      'inline-flex align-middle',
+      !sized && !/(?:^|\s)w-/.test(extra) && 'w-6',
+      !sized && !/(?:^|\s)h-/.test(extra) && 'h-6',
+      !this.filled() && !/(?:^|\s)(?:stroke-|fill-)/.test(extra) && 'stroke-current',
+      mirror && 'rtl:-scale-x-100',
+      extra,
+    );
+  });
+
+  protected readonly resolvedPath = computed(() => {
+    if (this.filled()) {
+      return this.filledPath() || this.config.filledIconPath;
+    }
+    return this.path() || this.config.iconPath;
+  });
 
   readonly sizeWithUnit = computed(() => {
-    const s = this.size();
-    if (!s) return null;
-    return typeof s === 'number' || !isNaN(Number(s)) ? `${s}px` : s;
+    const explicit = cssSize(this.size());
+    if (explicit) return explicit;
+    const extra = this.extraClass();
+    if (/(?:^|\s)w-/.test(extra) || /(?:^|\s)h-/.test(extra)) return null;
+    return cssSize(this.config.defaultSize);
   });
 }

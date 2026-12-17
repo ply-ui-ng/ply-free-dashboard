@@ -1,25 +1,29 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Directive, ElementRef, inject, OnInit } from '@angular/core';
+import { Directive, computed, input } from '@angular/core';
+import { cn } from '../tw-merge/tw-merge';
 
 /**
- * A standard textarea directive that applies consistent Lussos theme styling.
- * 
+ * A standard textarea directive that applies consistent Ply styling.
+ * Extra `class` values are merged with `cn()`. Focus chrome lives on `ply-input-group`.
+ *
  * @example
  * <textarea ply-textarea rows="4" placeholder="Enter your message"></textarea>
  */
 @Directive({
   selector: '[ply-textarea]',
   host: {
-    class: 'w-full outline-0 px-1 py-0.5 text-sm text-slate-700 dark:text-slate-300 dark:bg-slate-800 disabled:cursor-not-allowed disabled:text-slate-400 read-only:pointer-events-none read-only:cursor-not-allowed read-only:bg-slate-50 dark:read-only:bg-slate-700 transition-colors duration-200 focus:border-blue-500 border border-slate-300 dark:border-slate-700 rounded-md min-h-14 block',
+    '[class]': 'classes()',
   },
 })
-export class BaseTextareaDirective implements OnInit {
-  private el = inject(ElementRef);
+export class BaseTextareaDirective {
+  /** Extra classes merged via `cn()`. */
+  readonly extraClass = input('', { alias: 'class' });
 
-  ngOnInit() {
-    // Basic initialization if needed
-  }
+  readonly classes = computed(() =>
+    cn(
+      'w-full min-h-14 block px-1 py-0.5 text-sm text-slate-700 dark:text-slate-300 bg-transparent border-0 rounded-[var(--ply-radius)] transition-colors duration-200',
+      'outline-none focus:ring-0 focus:outline-none',
+      'disabled:cursor-not-allowed disabled:text-slate-400 read-only:pointer-events-none read-only:cursor-not-allowed read-only:bg-slate-50 dark:read-only:bg-slate-700',
+      this.extraClass(),
+    ),
+  );
 }

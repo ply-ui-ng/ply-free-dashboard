@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   ChangeDetectionStrategy,
@@ -100,8 +96,8 @@ export class CurrencyInputComponent implements ControlValueAccessor {
   readonly disabled = signal(false);
   private numericValue: number | null = null;
 
-  private onChange: (value: number | null) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: number | null) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   protected readonly hostCls = computed(() => cn('block w-full', this.extraClass()));
 
@@ -248,16 +244,13 @@ export class CurrencyInputComponent implements ControlValueAccessor {
   private format(n: number | null): string {
     if (n === null) return '';
     try {
-      if (this.showSymbol()) {
-        const digits = this.fractionDigits();
-        return new Intl.NumberFormat(this.locale(), {
-          style: 'decimal',
-          ...digits,
-        }).format(n);
-      }
+      // Always format as a plain decimal: the symbol prefix is rendered by the
+      // template's `symbol()` span when `showSymbol()` is true. Embedding the
+      // currency here would show the symbol even when the prefix is hidden.
+      const digits = this.fractionDigits();
       return new Intl.NumberFormat(this.locale(), {
-        style: 'currency',
-        currency: this.currency(),
+        style: 'decimal',
+        ...digits,
       }).format(n);
     } catch {
       return String(n);

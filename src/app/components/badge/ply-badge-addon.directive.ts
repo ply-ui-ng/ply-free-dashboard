@@ -1,8 +1,4 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Directive, ElementRef, Renderer2, OnInit, AfterViewInit, inject, input } from '@angular/core';
+import { Directive, ElementRef, Renderer2, AfterViewInit, inject, input } from '@angular/core';
 
 /**
  * An addon element for a badge, typically used for small icons or indicators inside the badge.
@@ -15,7 +11,7 @@ import { Directive, ElementRef, Renderer2, OnInit, AfterViewInit, inject, input 
 @Directive({
   selector: '[ply-badge-addon]',
 })
-export class BaseBadgeAddon implements OnInit, AfterViewInit {
+export class BaseBadgeAddon implements AfterViewInit {
     private renderer = inject(Renderer2);
     private el = inject(ElementRef);
 
@@ -23,7 +19,7 @@ export class BaseBadgeAddon implements OnInit, AfterViewInit {
      * The color input property.
      * @example color="value"
      */
-    readonly color = input('primary');
+    readonly color = input<string | null>('primary');
   /**
      * The size input property.
      * @example size="value"
@@ -35,16 +31,11 @@ export class BaseBadgeAddon implements OnInit, AfterViewInit {
      */
     readonly width = input('');
 
-  ngOnInit() {
-    // Basic initialization if needed
-  }
-
   ngAfterViewInit() {
     this.applyStyles();
   }
 
   private applyStyles() {
-    let iconClasses = '';
     let buttonClasses = 'w-4 h-4 rounded-md flex justify-center items-center ';
 
     const colorMap: Record<string, { button: string; icon: string }> = {
@@ -60,9 +51,9 @@ export class BaseBadgeAddon implements OnInit, AfterViewInit {
       'accent-light': { button: 'hover:bg-purple-200 active:bg-purple-300', icon: 'stroke-purple-800' },
     };
 
-    const config = colorMap[this.color()] || colorMap['primary'];
+    const config = colorMap[this.color() ?? 'primary'] || colorMap['primary'];
     buttonClasses += config.button;
-    iconClasses = config.icon;
+    let iconClasses = config.icon;
 
     switch (this.size()) {
       case 'sm':

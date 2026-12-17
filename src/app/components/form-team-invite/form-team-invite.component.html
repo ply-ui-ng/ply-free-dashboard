@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card>
   <div class="p-8 flex flex-col gap-6">
     <div>
@@ -10,23 +5,25 @@
       <p class="text-[11px] text-slate-400 uppercase tracking-widest">Add people to your workspace</p>
     </div>
 
+    <form class="contents" (submit)="onSubmit($event)">
     <div class="flex gap-3">
       <ply-input-group class="flex-1">
         <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Email Address</ply-label>
-        <input ply-input placeholder="colleague@company.com" />
+        <input ply-input type="email" name="email" placeholder="colleague@company.com" [(ngModel)]="email" />
       </ply-input-group>
       <ply-input-group class="w-34">
         <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Role</ply-label>
-        <select ply-input class="appearance-none pr-8">
+        <select ply-input class="appearance-none pe-8" name="role" [(ngModel)]="role">
           <option>Admin</option>
-          <option selected>Member</option>
+          <option>Member</option>
           <option>Viewer</option>
         </select>
-        <ply-icon ply-addon-end name="chevron-down" class="w-3.5 h-3.5 stroke-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"></ply-icon>
+        <ply-icon ply-addon-end name="chevron-down" class="w-3.5 h-3.5 stroke-slate-400 pointer-events-none absolute end-3 top-1/2 -translate-y-1/2"></ply-icon>
       </ply-input-group>
     </div>
 
-    <button ply-button color="primary" class="w-full">Send Invitation</button>
+    <button ply-button color="primary" type="submit" class="w-full">Send Invitation</button>
+    </form>
 
     <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
       <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-4">Pending Invitations</p>

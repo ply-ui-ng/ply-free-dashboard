@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ng-content select="ply-label"></ng-content>
 <div [class]="getWrapperClasses()">
   <div class="flex items-center empty:hidden">
@@ -20,6 +15,8 @@
   </div>
 </div>
 @if (showErrors()) {
-<ng-content select="ply-error"></ng-content>
+<div [id]="errorId">
+  <ng-content select="ply-error"></ng-content>
+</div>
 }
 <ng-content select="ply-info-text"></ng-content>

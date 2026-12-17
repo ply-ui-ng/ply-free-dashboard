@@ -1,9 +1,6 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { CommonModule } from '@angular/common';
 import { Component, forwardRef, input, model, computed ,
+  signal,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
@@ -34,7 +31,18 @@ export class CheckboxComponent implements ControlValueAccessor {
   readonly color = input<CheckboxColor>('primary');
   
   /** Disables the checkbox. Can also be set via Angular Forms. */
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
   
   /** The checked state of the checkbox. Bound via ngModel. */
   readonly checked = model(false);
@@ -60,12 +68,12 @@ export class CheckboxComponent implements ControlValueAccessor {
    */
   readonly ariaLabel = input<string | undefined>(undefined);
 
-  private onChange: (value: boolean) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: boolean) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   readonly checkboxClasses = computed(() => {
     return cn(
-      'w-4 min-w-4 max-w-4 h-4 appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 disabled:hover:border-slate-300 dark:disabled:hover:border-slate-600 disabled:opacity-50 mr-2 rounded cursor-pointer peer mt-1 disabled:hover:cursor-default disabled:checked:cursor-default',
+      'w-4 min-w-4 max-w-4 h-4 appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 disabled:hover:border-slate-300 dark:disabled:hover:border-slate-600 disabled:opacity-50 me-2 rounded cursor-pointer peer mt-1 disabled:hover:cursor-default disabled:checked:cursor-default',
       {
         'checked:bg-blue-500 checked:border-blue-500 checked:hover:border-blue-600 indeterminate:bg-blue-500 indeterminate:border-blue-500 indeterminate:hover:border-blue-600': this.color() === 'primary',
         'checked:bg-red-500 checked:border-red-500 checked:hover:border-red-600 indeterminate:bg-red-500 indeterminate:border-red-500 indeterminate:hover:border-red-600': this.color() === 'danger',
@@ -96,6 +104,6 @@ export class CheckboxComponent implements ControlValueAccessor {
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 }

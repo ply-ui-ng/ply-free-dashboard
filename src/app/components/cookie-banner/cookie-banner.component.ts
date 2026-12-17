@@ -1,11 +1,8 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   PLATFORM_ID,
   afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   computed,
   inject,
@@ -19,10 +16,13 @@ import { StrokedButtonDirective } from '../button/ply-stroked-button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { CookieConsent } from '../types';
 import { cn } from '../tw-merge/tw-merge';
+import { BASE_UI_I18N } from '../i18n/i18n';
 
 /**
- * Fixed consent banner. Hidden until the client confirms `localStorage` has no
- * stored choice (SSR-safe). Accept / Reject persist that choice and emit.
+ * Consent banner. Fixed to the viewport by default; pass `inline` to render
+ * in document flow (docs/demo surfaces). Hidden until the client confirms
+ * `localStorage` has no stored choice (SSR-safe). Accept / Reject persist
+ * that choice and emit.
  *
  * @example
  * <ply-cookie-banner (accepted)="enableAnalytics()" (rejected)="disableAnalytics()"></ply-cookie-banner>
@@ -35,12 +35,13 @@ import { cn } from '../tw-merge/tw-merge';
   host: { '[class]': 'hostCls()' },
 })
 export class CookieBannerComponent {
+  protected readonly i18n = inject(BASE_UI_I18N);
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /**
    * Extra host classes merged via `cn()`.
    * @example
-   * <ply-cookie-banner class="md:left-8"></ply-cookie-banner>
+   * <ply-cookie-banner class="md:start-8"></ply-cookie-banner>
    */
   readonly extraClass = input('', { alias: 'class' });
 
@@ -96,6 +97,15 @@ export class CookieBannerComponent {
   readonly policyLabel = input('Privacy policy');
 
   /**
+   * Renders the banner in normal document flow instead of pinned to the
+   * viewport. Intended for docs/demo surfaces, where the fixed position would
+   * float over unrelated page chrome (sidebars, nav).
+   * @example
+   * <ply-cookie-banner inline></ply-cookie-banner>
+   */
+  readonly inline = input(false, { transform: booleanAttribute });
+
+  /**
    * Emitted after the user accepts (and the choice is stored).
    * @example
    * <ply-cookie-banner (accepted)="onAccept()"></ply-cookie-banner>
@@ -121,7 +131,12 @@ export class CookieBannerComponent {
   protected readonly hostCls = computed(() =>
     cn(
       this.visible()
-        ? 'pointer-events-none fixed inset-x-0 bottom-0 z-[10000] p-4 md:inset-x-auto md:left-4 md:max-w-md'
+        ? cn(
+            'pointer-events-none p-4',
+            this.inline()
+              ? 'relative block max-w-md'
+              : 'fixed inset-x-0 bottom-0 z-[10000] md:inset-x-auto md:start-4 md:max-w-md',
+          )
         : 'hidden',
       this.extraClass(),
     ),

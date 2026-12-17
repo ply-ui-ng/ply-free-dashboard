@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   AfterViewInit,
   Directive,
@@ -42,12 +38,10 @@ export function applyInputMask(value: string, pattern: string): string {
   let result = '';
   let inputIndex = 0;
 
-  for (let i = 0; i < pattern.length; i++) {
+  for (const maskChar of pattern) {
     if (inputIndex >= value.length) {
       break;
     }
-
-    const maskChar = pattern[i];
 
     if (maskChar === '0') {
       while (inputIndex < value.length && !/\d/.test(value[inputIndex])) {

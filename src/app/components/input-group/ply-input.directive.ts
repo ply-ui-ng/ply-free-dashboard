@@ -1,27 +1,30 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { style } from '@angular/animations';
-import { Directive, ElementRef, inject, OnInit } from '@angular/core';
+import { Directive, computed, input } from '@angular/core';
+import { cn } from '../tw-merge/tw-merge';
 
 /**
- * A standard input directive that applies consistent Lussos theme styling to native text inputs.
- * Supports disabled and readonly states out of the box.
- * 
+ * A standard input directive that applies consistent Ply styling to native text inputs.
+ * Extra `class` values are merged with `cn()`. Supports disabled and readonly states.
+ * Focus chrome lives on `ply-input-group` (`FOCUS_RING_WITHIN`) so addons stay inside the ring.
+ *
  * @example
  * <input type="text" ply-input placeholder="Enter your name" />
  */
 @Directive({
   selector: '[ply-input]',
   host: {
-    class: 'w-full outline-0 rounded-lg h-9 px-4 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800! disabled:cursor-not-allowed disabled:text-slate-400 read-only:pointer-events-none read-only:cursor-not-allowed read-only:bg-slate-50 dark:read-only:bg-slate-700 transition-all duration-200 focus:ring-0 focus:outline-none'
+    '[class]': 'classes()',
   },
 })
-export class BaseInputDirective implements OnInit {
-  private el = inject(ElementRef);
+export class BaseInputDirective {
+  /** Extra classes merged via `cn()`. */
+  readonly extraClass = input('', { alias: 'class' });
 
-  ngOnInit() {
-    // Basic initialization if needed, host binding handles classes mostly
-  }
+  readonly classes = computed(() =>
+    cn(
+      'w-full h-9 px-4 text-sm text-slate-700 dark:text-slate-200 bg-transparent rounded-[var(--ply-radius)] transition-all duration-200',
+      'outline-none focus:ring-0 focus:outline-none',
+      'disabled:cursor-not-allowed disabled:text-slate-400 read-only:pointer-events-none read-only:cursor-not-allowed read-only:bg-slate-50 dark:read-only:bg-slate-700',
+      this.extraClass(),
+    ),
+  );
 }

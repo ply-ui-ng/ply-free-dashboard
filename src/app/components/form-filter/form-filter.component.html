@@ -1,10 +1,5 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card>
-  <div class="p-8 flex flex-col gap-6">
+  <form class="p-8 flex flex-col gap-6" (submit)="onSubmit($event)">
 
     <div class="flex items-start justify-between">
       <div>
@@ -25,7 +20,7 @@
     <ply-input-group>
       <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Search</ply-label>
       <ply-icon ply-addon-start name="search" class="w-3.5 h-3.5 stroke-slate-400"></ply-icon>
-      <input ply-input placeholder="Search by name, tag, or ID…" />
+      <input ply-input name="search" placeholder="Search by name, tag, or ID…" [(ngModel)]="search" />
     </ply-input-group>
 
     <!-- Status Chips -->
@@ -49,18 +44,18 @@
     <div class="flex gap-3">
       <ply-input-group class="flex-1">
         <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">From</ply-label>
-        <input ply-input type="date" />
+        <input ply-input type="date" name="from" [(ngModel)]="from" />
       </ply-input-group>
       <ply-input-group class="flex-1">
         <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">To</ply-label>
-        <input ply-input type="date" />
+        <input ply-input type="date" name="to" [(ngModel)]="to" />
       </ply-input-group>
     </div>
 
     <!-- Sort -->
     <ply-input-group>
       <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Sort By</ply-label>
-      <select ply-input class="appearance-none pr-8">
+      <select ply-input class="appearance-none pe-8" name="sort" [(ngModel)]="sort">
         <option>Newest first</option>
         <option>Oldest first</option>
         <option>Name A–Z</option>
@@ -68,7 +63,7 @@
         <option>Most active</option>
       </select>
       <ply-icon ply-addon-end name="chevron-down"
-        class="w-3.5 h-3.5 stroke-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"></ply-icon>
+        class="w-3.5 h-3.5 stroke-slate-400 pointer-events-none absolute end-3 top-1/2 -translate-y-1/2"></ply-icon>
     </ply-input-group>
 
     <!-- Tags -->
@@ -91,12 +86,12 @@
 
     <!-- Actions -->
     <div class="flex gap-2.5 pt-1">
-      <button ply-button color="primary" class="flex-1">Apply Filters</button>
+      <button ply-button color="primary" type="submit" class="flex-1">Apply Filters</button>
       <button type="button" (click)="clearAll()"
         class="px-5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-600 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors uppercase tracking-widest">
         Reset
       </button>
     </div>
 
-  </div>
+  </form>
 </ply-card>

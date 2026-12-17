@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, computed, input ,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 
@@ -37,7 +33,7 @@ export class SkeletonComponent {
       'table-row': 'h-8 rounded w-full' };
     return cn(
       'bg-slate-200 dark:bg-slate-700',
-      this.animated() && 'animate-pulse',
+      this.animated() && 'animate-pulse motion-reduce:animate-none',
       variantClasses[this.variant()]
     );
   });

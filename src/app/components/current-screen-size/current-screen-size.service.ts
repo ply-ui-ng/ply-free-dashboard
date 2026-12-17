@@ -1,13 +1,10 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Injectable, inject, signal } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 /**
- * A service that monitors viewport resizing and provides the current Tailwind breakpoint (sm, md, lg, xl, 2xl).
+ * A service that monitors viewport resizing and provides the current CDK breakpoint
+ * name (XSmall, Small, Medium, Large, XLarge).
  *
  * @example
  * screen = inject(CurrentScreenSizeService);

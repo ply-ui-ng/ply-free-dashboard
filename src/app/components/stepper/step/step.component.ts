@@ -1,9 +1,5 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, TemplateRef, input, viewChild ,
-  ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
+  ChangeDetectionStrategy, booleanAttribute, signal } from '@angular/core';
 
 
 /**
@@ -34,9 +30,12 @@ export class StepComponent {
   /** If false, prevents advancing past this step if the stepper uses internal navigation. */
   readonly isValid = input(true, { transform: booleanAttribute });
 
-  readonly content = viewChild.required<TemplateRef<any>>('content');
+  readonly content = viewChild.required<TemplateRef<unknown>>('content');
 
   
-  isActive = false;
-  isCompleted = false;
+  /** Whether this step is the currently active one (managed by `ply-stepper`). */
+  readonly isActive = signal(false);
+
+  /** Whether this step has been completed (managed by `ply-stepper`). */
+  readonly isCompleted = signal(false);
 }

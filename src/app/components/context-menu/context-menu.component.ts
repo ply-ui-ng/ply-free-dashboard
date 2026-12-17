@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   TemplateRef,
@@ -11,9 +7,12 @@ import {
   computed,
   ChangeDetectionStrategy,
   ElementRef,
+  inject,
+  PLATFORM_ID,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ContextMenuPanel } from './context-menu-panel';
-import { focusMenuItem, focusMenuItemEdge, getMenuItems } from '../a11y-keyboard/a11y-keyboard';
+import { focusMenuItem, focusMenuItemEdge, focusMenuItemTypeahead } from '../a11y-keyboard/a11y-keyboard';
 import { injectTimers } from '../safe-timer/safe-timer';
 
 let contextMenuIdCounter = 0;
@@ -36,6 +35,7 @@ let contextMenuIdCounter = 0;
 export class ContextMenuComponent<T> implements ContextMenuPanel<T> {
   /** Timers cancelled automatically on destroy — see utils/safe-timer. */
   private readonly timers = injectTimers();
+  private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   /**
    * Optional custom width for the context menu container.
    *
@@ -58,12 +58,10 @@ export class ContextMenuComponent<T> implements ContextMenuPanel<T> {
   /** Stable id referenced by the trigger's aria-controls. */
   readonly menuId = `ply-context-menu-${contextMenuIdCounter++}`;
 
-  readonly menuClasses = computed(() => {
-    const base =
-      'bg-white dark:bg-slate-800 rounded-md shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-40 outline-none py-1';
-    const size = this.size();
-    return size ? `${base} w-[${size}]` : base;
-  });
+  readonly menuClasses = computed(
+    () =>
+      'bg-white dark:bg-slate-800 rounded-[var(--ply-radius)] shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-40 outline-none py-1',
+  );
 
   /** Focus the first menu item after the overlay opens. */
   focusFirstItem(): void {
@@ -76,11 +74,11 @@ export class ContextMenuComponent<T> implements ContextMenuPanel<T> {
   }
 
   onMenuKeydown(event: KeyboardEvent): void {
+    if (!this.isSsrSafeBrowser) return;
     const root = this.menuRoot()?.nativeElement;
     if (!root) return;
 
     const active = document.activeElement as HTMLElement | null;
-    const items = getMenuItems(root);
 
     switch (event.key) {
       case 'ArrowDown':
@@ -103,23 +101,35 @@ export class ContextMenuComponent<T> implements ContextMenuPanel<T> {
         event.preventDefault();
         this.closed.emit();
         break;
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        this.activateHighlighted(root, active);
+        break;
       case 'Tab':
         this.closed.emit();
         break;
       default:
         if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          const char = event.key.toLowerCase();
-          const start = items.indexOf(active!) + 1;
-          for (let i = 0; i < items.length; i++) {
-            const item = items[(start + i) % items.length];
-            if (item.textContent?.trim().toLowerCase().startsWith(char)) {
-              event.preventDefault();
-              item.focus();
-              break;
-            }
+          if (focusMenuItemTypeahead(root, event.key, active)) {
+            event.preventDefault();
           }
         }
         break;
     }
+  }
+
+  /** Enter/Space runs the focused item, or the hovered one when focus is still on the menu. */
+  private activateHighlighted(root: HTMLElement, active: HTMLElement | null): void {
+    const focused = active?.closest('[role^="menuitem"]');
+    const item =
+      focused instanceof HTMLElement && root.contains(focused)
+        ? focused
+        : root.querySelector<HTMLElement>('[role^="menuitem"]:hover');
+    if (!item || item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return;
+    item.click();
+    // RouterLink on a button stops the click, so the overlay never sees it.
+    // Close here after the item's own handler has run.
+    this.closed.emit();
   }
 }

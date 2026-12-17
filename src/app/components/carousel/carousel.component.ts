@@ -1,13 +1,12 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { AfterViewInit, Component, OnDestroy, ViewEncapsulation, computed, input, viewChild, ElementRef, ChangeDetectorRef, inject ,
+import { AfterViewInit, Component, OnDestroy, computed, inject, input, viewChild, ElementRef, signal,
   ChangeDetectionStrategy
 } from '@angular/core';
+import { inlineScrollState, scrollByInline } from '../direction/direction';
+import { injectElementDirection } from '../direction/inject-direction';
 import { IconComponent } from '../icon/icon.component';
 import { IconButtonDirective } from '../button/ply-icon-button.directive';
 import { cn } from '../tw-merge/tw-merge';
+import { BASE_UI_I18N } from '../i18n/i18n';
 
 /**
  * A horizontally scrollable carousel with drag-to-scroll and touch swipe.
@@ -22,17 +21,11 @@ import { cn } from '../tw-merge/tw-merge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IconComponent, IconButtonDirective],
   templateUrl: './carousel.component.html',
-  encapsulation: ViewEncapsulation.Emulated,
-  styles: [`
-    :host ::ng-deep .carousel-track > * { scroll-snap-align: start; }
-    .carousel-track::-webkit-scrollbar { display: none; }
-    .carousel-track { -ms-overflow-style: none; scrollbar-width: none; }
-  `],
-  host: { '[class]': 'hostCls()' }
+  host: { '[class]': 'hostCls()' },
 })
 export class HorizontalCarouselComponent implements AfterViewInit, OnDestroy {
-  private cdr = inject(ChangeDetectorRef);
-
+  protected readonly i18n = inject(BASE_UI_I18N);
+  private readonly writingDirection = injectElementDirection();
   readonly extraClass = input('', { alias: 'class' });
   readonly title      = input('');
 
@@ -40,9 +33,18 @@ export class HorizontalCarouselComponent implements AfterViewInit, OnDestroy {
 
   readonly track = viewChild<ElementRef<HTMLDivElement>>('track');
 
-  canScrollPrev = false;
-  canScrollNext = true;
-  isDragging    = false;
+  // Signals: written from the ResizeObserver/scroll callbacks outside template
+  // event handlers, so they must be signals under zoneless change detection.
+  readonly canScrollPrev = signal(false);
+  readonly canScrollNext = signal(true);
+  readonly isDragging = signal(false);
+
+  protected readonly trackCls = computed(() =>
+    cn(
+      'grid grid-flow-col auto-cols-[calc((100%-16px)/2)] sm:auto-cols-[calc((100%-32px)/3)] md:auto-cols-[calc((100%-48px)/4)] lg:auto-cols-[calc((100%-64px)/5)] gap-4 overflow-x-auto pb-2 *:snap-start [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
+      !this.isDragging() && 'snap-x snap-mandatory',
+    ),
+  );
   private startX = 0;
   private scrollLeftPos = 0;
   private touchStartX = 0;
@@ -65,48 +67,52 @@ export class HorizontalCarouselComponent implements AfterViewInit, OnDestroy {
   checkScroll() {
     const el = this.track()?.nativeElement;
     if (!el) return;
-    this.canScrollPrev = el.scrollLeft > 2;
-    this.canScrollNext = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
-    this.cdr.detectChanges();
+    const edges = inlineScrollState(el, this.writingDirection());
+    this.canScrollPrev.set(!edges.atStart);
+    this.canScrollNext.set(!edges.atEnd);
   }
 
   scrollNext() {
+    if (!this.canScrollNext()) return;
     const el = this.track()?.nativeElement;
     const child = el?.firstElementChild as HTMLElement;
-    if (el && child) el.scrollBy({ left: child.offsetWidth + 16, behavior: 'smooth' });
+    if (el && child) scrollByInline(el, child.offsetWidth + 16, this.writingDirection());
   }
 
   scrollPrev() {
+    if (!this.canScrollPrev()) return;
     const el = this.track()?.nativeElement;
     const child = el?.firstElementChild as HTMLElement;
-    if (el && child) el.scrollBy({ left: -(child.offsetWidth + 16), behavior: 'smooth' });
+    if (el && child) scrollByInline(el, -(child.offsetWidth + 16), this.writingDirection());
   }
 
   onMouseDown(e: MouseEvent) {
     const el = this.track()?.nativeElement;
     if (!el) return;
-    this.isDragging = true;
+    this.isDragging.set(true);
     el.classList.add('cursor-grabbing');
     this.startX = e.pageX - el.offsetLeft;
     this.scrollLeftPos = el.scrollLeft;
   }
 
   onMouseLeave() {
-    this.isDragging = false;
+    this.isDragging.set(false);
     this.track()?.nativeElement.classList.remove('cursor-grabbing');
   }
 
   onMouseUp() {
-    this.isDragging = false;
+    this.isDragging.set(false);
     this.track()?.nativeElement.classList.remove('cursor-grabbing');
   }
 
   onMouseMove(e: MouseEvent) {
-    if (!this.isDragging) return;
+    if (!this.isDragging()) return;
     const el = this.track()?.nativeElement;
     if (!el) return;
     e.preventDefault();
-    el.scrollLeft = this.scrollLeftPos - (e.pageX - el.offsetLeft - this.startX) * 1.5;
+    const delta = (e.pageX - el.offsetLeft - this.startX) * 1.5;
+    const sign = this.writingDirection() === 'rtl' ? 1 : -1;
+    el.scrollLeft = this.scrollLeftPos + sign * delta;
   }
 
   onTouchStart(e: TouchEvent) {
@@ -117,7 +123,10 @@ export class HorizontalCarouselComponent implements AfterViewInit, OnDestroy {
     if (e.changedTouches.length > 0) {
       this.touchEndX = e.changedTouches[0].screenX;
       const diff = this.touchStartX - this.touchEndX;
-      if (Math.abs(diff) > 50) { diff > 0 ? this.scrollNext() : this.scrollPrev(); }
+      if (Math.abs(diff) > 50) {
+        const towardEnd = this.writingDirection() === 'rtl' ? diff < 0 : diff > 0;
+        towardEnd ? this.scrollNext() : this.scrollPrev();
+      }
     }
   }
 }

@@ -1,10 +1,5 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ng-template>
-  <div #menuRoot [id]="menuId" [class]="menuClasses()" role="menu" tabindex="-1"
+  <div #menuRoot [id]="menuId" [class]="menuClasses()" [style.width]="size()" role="menu" tabindex="-1"
     (keydown)="onMenuKeydown($event)"
     (click)="onMenuClick($event)"
     (pointerover)="onMenuPointerOver($event)">

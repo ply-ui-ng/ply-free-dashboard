@@ -1,9 +1,5 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, input, output, contentChildren, model ,
-  ChangeDetectionStrategy, effect, booleanAttribute } from '@angular/core';
+  ChangeDetectionStrategy, effect, booleanAttribute, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { StepComponent } from './step/step.component';
 import { IconComponent } from '../icon/icon.component';
@@ -53,7 +49,7 @@ export class StepperComponent {
   readonly successMessage = input('Your request has been successfully submitted.');
 
   /** Tracks whether the stepper has been successfully submitted. */
-  isSubmitted = false;
+  readonly isSubmitted = signal(false);
 
   constructor() {
     effect(() => {
@@ -63,7 +59,7 @@ export class StepperComponent {
 
   next() {
     if (this.activeStepIndex() < this.steps().length - 1) {
-      this.steps()[this.activeStepIndex()].isCompleted = true;
+      this.steps()[this.activeStepIndex()].isCompleted.set(true);
       this.activeStepIndex.update(v => v + 1);
       this.updateSteps();
       this.stepChange.emit(this.activeStepIndex());
@@ -82,9 +78,8 @@ export class StepperComponent {
     const steps = this.steps();
     const activeStepIndex = this.activeStepIndex();
     if (activeStepIndex === steps.length - 1) {
-      steps[activeStepIndex].isCompleted = true;
-      this.isSubmitted = true;
-      // TODO: The 'emit' function requires a mandatory void argument
+      steps[activeStepIndex].isCompleted.set(true);
+      this.isSubmitted.set(true);
       this.stepperSubmit.emit();
     }
   }
@@ -94,7 +89,7 @@ export class StepperComponent {
       // In linear mode, can only go to already completed steps or the next one
       const stepsArray = this.steps();
       const activeStepIndex = this.activeStepIndex();
-      if (index <= activeStepIndex || (index === activeStepIndex + 1 && stepsArray[activeStepIndex].isCompleted)) {
+      if (index <= activeStepIndex || (index === activeStepIndex + 1 && stepsArray[activeStepIndex].isCompleted())) {
         this.activeStepIndex.set(index);
         this.updateSteps();
         this.stepChange.emit(index);
@@ -110,8 +105,9 @@ export class StepperComponent {
     const steps = this.steps();
     if (steps) {
       steps.forEach((step, index) => {
+        step.isActive.set(index === this.activeStepIndex());
         if (index < this.activeStepIndex()) {
-          step.isCompleted = true;
+          step.isCompleted.set(true);
         }
       });
     }
@@ -119,10 +115,10 @@ export class StepperComponent {
 
   getStepIndicatorClass(step: StepComponent, isActive: boolean, last: boolean) {
     return cn(
-      'relative flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 mr-3',
-      isActive && !(last && step.isCompleted) && 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30',
-      step.isCompleted && (!isActive || last) && 'bg-green-500 border-green-500 text-white',
-      !isActive && !step.isCompleted && 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400'
+      'relative flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 me-3',
+      isActive && !(last && step.isCompleted()) && 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30',
+      step.isCompleted() && (!isActive || last) && 'bg-green-500 border-green-500 text-white',
+      !isActive && !step.isCompleted() && 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400'
     );
   }
 
@@ -143,7 +139,7 @@ export class StepperComponent {
   getStepConnectorClass(step: StepComponent) {
     return cn(
       'h-px w-12 mx-3 rounded-full hidden md:block',
-      step.isCompleted ? 'bg-green-500' : 'bg-slate-100 dark:bg-slate-800'
+      step.isCompleted() ? 'bg-green-500' : 'bg-slate-100 dark:bg-slate-800'
     );
   }
 }

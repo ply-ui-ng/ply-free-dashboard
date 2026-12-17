@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Directive,
   ElementRef,
@@ -13,8 +9,10 @@ import {
   booleanAttribute,
   effect,
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TooltipPlacement } from '../types';
+import { injectElementDirection } from '../direction/inject-direction';
+import { OverlayPlacement, overlayPositions } from '../overlay-position/overlay-position';
 
 let tooltipIdCounter = 0;
 
@@ -22,7 +20,7 @@ let tooltipIdCounter = 0;
  * An attribute directive that attaches a floating tooltip to any element.
  * Hides on mouse leave, blur, Escape, or scroll (including nested overflow containers).
  * Position via `tooltipPlacement` — not bare `placement`, which collides with
- * dropdown / popover / drawer on the same host.
+ * dropdown / popover / drawer on the same host. The panel is a CDK Overlay.
  *
  * @example
  * <button ply-tooltip="This is a helpful tip" tooltipPlacement="right" type="light">Hover Me</button>
@@ -40,9 +38,10 @@ let tooltipIdCounter = 0;
   selector: '[ply-tooltip]',
 })
 export class TooltipDirective implements OnDestroy {
-  private readonly ssrDocument = inject(DOCUMENT);
+  private readonly writingDirection = injectElementDirection();
   private el = inject(ElementRef);
   private renderer = inject(Renderer2);
+  private overlay = inject(Overlay);
 
   /** The text content to display inside the tooltip. */
   readonly tooltipTitle = input('', { alias: 'ply-tooltip' });
@@ -69,15 +68,11 @@ export class TooltipDirective implements OnDestroy {
   /** Whether the tooltip is permitted to show at all. Defaults to true. */
   readonly canShow = input(true, { transform: booleanAttribute });
 
+  private overlayRef: OverlayRef | null = null;
   private tooltip: HTMLElement | null = null;
-  private offset = 10;
   private showTimeout?: ReturnType<typeof setTimeout>;
   private animateInTimeout?: ReturnType<typeof setTimeout>;
-  private scrollListening = false;
   private readonly tooltipId = `ply-tooltip-${tooltipIdCounter++}`;
-
-  /** Capture-phase so nested overflow containers also dismiss the tooltip. */
-  private readonly onScroll = (): void => this.hide();
 
   constructor() {
     effect(() => {
@@ -116,11 +111,9 @@ export class TooltipDirective implements OnDestroy {
   }
 
   private show(): void {
-    if (!this.canShow() || this.tooltip || !this.tooltipTitle()) return;
+    if (!this.canShow() || this.overlayRef || !this.tooltipTitle()) return;
 
-    this.create();
-    this.setPosition();
-    this.attachScrollListener();
+    this.attachOverlay();
     this.renderer.setAttribute(this.el.nativeElement, 'aria-describedby', this.tooltipId);
 
     clearTimeout(this.animateInTimeout);
@@ -144,24 +137,10 @@ export class TooltipDirective implements OnDestroy {
   private hide(): void {
     clearTimeout(this.showTimeout);
     clearTimeout(this.animateInTimeout);
-    this.detachScrollListener();
     this.renderer.removeAttribute(this.el.nativeElement, 'aria-describedby');
-    if (this.tooltip) {
-      this.renderer.removeChild(this.ssrDocument.body, this.tooltip);
-      this.tooltip = null;
-    }
-  }
-
-  private attachScrollListener(): void {
-    if (this.scrollListening) return;
-    this.ssrDocument.addEventListener?.('scroll', this.onScroll, true);
-    this.scrollListening = true;
-  }
-
-  private detachScrollListener(): void {
-    if (!this.scrollListening) return;
-    this.ssrDocument.removeEventListener?.('scroll', this.onScroll, true);
-    this.scrollListening = false;
+    this.overlayRef?.dispose();
+    this.overlayRef = null;
+    this.tooltip = null;
   }
 
   /** Keep an already-open tooltip in sync when `ply-tooltip` text changes. */
@@ -171,24 +150,41 @@ export class TooltipDirective implements OnDestroy {
     const textNode = tooltip.childNodes[0];
     if (textNode?.nodeType === Node.TEXT_NODE) {
       textNode.textContent = title;
-      this.setPosition();
+      this.overlayRef?.updatePosition();
     }
   }
 
-  private create(): void {
+  private attachOverlay(): void {
+    const placement = this.placement() as OverlayPlacement;
+    this.overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
+      hasBackdrop: false,
+      positionStrategy: this.overlay
+        .position()
+        .flexibleConnectedTo(this.el)
+        .withFlexibleDimensions(false)
+        .withPush(true)
+        .withPositions(overlayPositions(placement, 10, this.writingDirection())),
+      scrollStrategy: this.overlay.scrollStrategies.close(),
+      panelClass: 'ply-tooltip-overlay-pane',
+    });
+    this.overlayRef.detachments().subscribe(() => {
+      this.renderer.removeAttribute(this.el.nativeElement, 'aria-describedby');
+      this.overlayRef = null;
+      this.tooltip = null;
+    });
+
     const tooltip = this.renderer.createElement('span') as HTMLElement;
     this.renderer.setAttribute(tooltip, 'id', this.tooltipId);
     this.renderer.setAttribute(tooltip, 'role', 'tooltip');
     const text = this.renderer.createText(this.tooltipTitle());
     this.renderer.appendChild(tooltip, text);
-    this.renderer.appendChild(this.ssrDocument.body, tooltip);
 
     const baseClasses = [
-      'text-sm', 'rounded-md', 'text-center', 'px-2', 'py-1', 'max-w-xs', 'z-[9999]',
-      'pointer-events-none', 'absolute', 'opacity-0', 'transition-all', 'duration-300',
-      'transform', 'shadow-lg',
+      'text-sm', 'rounded-md', 'text-center', 'px-2', 'py-1', 'max-w-xs',
+      'pointer-events-none', 'opacity-0', 'transition-all', 'duration-300',
+      'transform', 'shadow-lg', 'block',
     ];
-
     baseClasses.forEach((cls) => this.renderer.addClass(tooltip, cls));
 
     const type = this.type();
@@ -215,8 +211,8 @@ export class TooltipDirective implements OnDestroy {
         this.renderer.addClass(arrow, 'left-1/2');
         this.renderer.addClass(arrow, '-translate-x-1/2');
         this.renderer.addClass(arrow, 'border-t-slate-900');
-        this.renderer.addClass(arrow, 'border-l-transparent');
-        this.renderer.addClass(arrow, 'border-r-transparent');
+        this.renderer.addClass(arrow, 'border-s-transparent');
+        this.renderer.addClass(arrow, 'border-e-transparent');
         this.renderer.addClass(arrow, 'border-b-transparent');
         if (type === 'light') this.renderer.addClass(arrow, 'border-t-white');
         break;
@@ -226,8 +222,8 @@ export class TooltipDirective implements OnDestroy {
         this.renderer.addClass(arrow, 'left-1/2');
         this.renderer.addClass(arrow, '-translate-x-1/2');
         this.renderer.addClass(arrow, 'border-b-slate-900');
-        this.renderer.addClass(arrow, 'border-l-transparent');
-        this.renderer.addClass(arrow, 'border-r-transparent');
+        this.renderer.addClass(arrow, 'border-s-transparent');
+        this.renderer.addClass(arrow, 'border-e-transparent');
         this.renderer.addClass(arrow, 'border-t-transparent');
         if (type === 'light') this.renderer.addClass(arrow, 'border-b-white');
         break;
@@ -236,22 +232,22 @@ export class TooltipDirective implements OnDestroy {
         this.renderer.addClass(arrow, 'left-full');
         this.renderer.addClass(arrow, 'top-1/2');
         this.renderer.addClass(arrow, '-translate-y-1/2');
-        this.renderer.addClass(arrow, 'border-l-slate-900');
+        this.renderer.addClass(arrow, 'border-s-slate-900');
         this.renderer.addClass(arrow, 'border-t-transparent');
         this.renderer.addClass(arrow, 'border-b-transparent');
-        this.renderer.addClass(arrow, 'border-r-transparent');
-        if (type === 'light') this.renderer.addClass(arrow, 'border-l-white');
+        this.renderer.addClass(arrow, 'border-e-transparent');
+        if (type === 'light') this.renderer.addClass(arrow, 'border-s-white');
         break;
       case 'right':
         this.renderer.addClass(tooltip, '-translate-x-2');
         this.renderer.addClass(arrow, 'right-full');
         this.renderer.addClass(arrow, 'top-1/2');
         this.renderer.addClass(arrow, '-translate-y-1/2');
-        this.renderer.addClass(arrow, 'border-r-slate-900');
+        this.renderer.addClass(arrow, 'border-e-slate-900');
         this.renderer.addClass(arrow, 'border-t-transparent');
         this.renderer.addClass(arrow, 'border-b-transparent');
-        this.renderer.addClass(arrow, 'border-l-transparent');
-        if (type === 'light') this.renderer.addClass(arrow, 'border-r-white');
+        this.renderer.addClass(arrow, 'border-s-transparent');
+        if (type === 'light') this.renderer.addClass(arrow, 'border-e-white');
         break;
     }
 
@@ -264,43 +260,9 @@ export class TooltipDirective implements OnDestroy {
       });
     }
 
+    this.renderer.addClass(tooltip, 'relative');
+    this.overlayRef.overlayElement.style.overflow = 'visible';
+    this.overlayRef.overlayElement.appendChild(tooltip);
     this.tooltip = tooltip;
-  }
-
-  private setPosition(): void {
-    if (!this.tooltip) return;
-
-    const hostPos = this.el.nativeElement.getBoundingClientRect();
-    const tooltipPos = this.tooltip.getBoundingClientRect();
-    const scrollPos =
-      window.pageYOffset ||
-      document.documentElement.scrollTop ||
-      document.body.scrollTop ||
-      0;
-
-    let top = 0;
-    let left = 0;
-
-    switch (this.placement()) {
-      case 'top':
-        top = hostPos.top - tooltipPos.height - this.offset;
-        left = hostPos.left + (hostPos.width - tooltipPos.width) / 2;
-        break;
-      case 'bottom':
-        top = hostPos.bottom + this.offset;
-        left = hostPos.left + (hostPos.width - tooltipPos.width) / 2;
-        break;
-      case 'left':
-        top = hostPos.top + (hostPos.height - tooltipPos.height) / 2;
-        left = hostPos.left - tooltipPos.width - this.offset;
-        break;
-      case 'right':
-        top = hostPos.top + (hostPos.height - tooltipPos.height) / 2;
-        left = hostPos.right + this.offset;
-        break;
-    }
-
-    this.renderer.setStyle(this.tooltip, 'top', `${top + scrollPos}px`);
-    this.renderer.setStyle(this.tooltip, 'left', `${left}px`);
   }
 }

@@ -1,12 +1,11 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Component, OnInit, input, output, model, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, input, output, model, computed, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { inlineArrowDelta } from '../direction/direction';
+import { injectElementDirection } from '../direction/inject-direction';
 import { IconComponent } from '../icon/icon.component';
 import { IconButtonDirective } from '../button/ply-icon-button.directive';
-import { cn } from '../tw-merge/tw-merge';
+import { cn, FOCUS_RING_INSET } from '../tw-merge/tw-merge';
+import { BASE_UI_I18N } from '../i18n/i18n';
 
 let calendarIdCounter = 0;
 
@@ -38,11 +37,15 @@ export interface CalendarDate {
   host: { '[class]': 'hostClass()' }
 })
 export class CalendarComponent implements OnInit {
+  protected readonly i18n = inject(BASE_UI_I18N);
+  private readonly writingDirection = injectElementDirection();
   /** Additional CSS classes to merge into the host element. */
   readonly extraClass = input('', { alias: "class" });
 
   /** ID for the calendar grid, used by combobox aria-controls on date pickers. */
   readonly panelId = input(`ply-calendar-grid-${++calendarIdCounter}`);
+  /** Per-instance id for the month heading, referenced by the grid's aria-labelledby. */
+  readonly monthLabelId = `ply-calendar-month-label-${calendarIdCounter}`;
 
   readonly hostClass = computed(() => {
     return cn(
@@ -74,6 +77,16 @@ export class CalendarComponent implements OnInit {
 
   readonly viewDate = signal(new Date());
   readonly days = signal<CalendarDate[]>([]);
+
+  /** Week rows. The grid's children must be `role="row"`. */
+  readonly weeks = computed(() => {
+    const days = this.days();
+    const rows: CalendarDate[][] = [];
+    for (let i = 0; i < days.length; i += 7) {
+      rows.push(days.slice(i, i + 7));
+    }
+    return rows;
+  });
   readonly focusedDate = signal<Date | null>(null);
   weekDays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
   months = [
@@ -179,7 +192,8 @@ export class CalendarComponent implements OnInit {
       calDate.isInRange || calDate.isRangeStart || calDate.isRangeEnd;
 
     return cn(
-      'h-10 flex items-center justify-center cursor-pointer relative group',
+      'h-10 flex items-center justify-center cursor-pointer relative group rounded-lg',
+      FOCUS_RING_INSET,
       {
         'text-slate-900 dark:text-slate-200': calDate.isCurrentMonth,
         'text-slate-300 dark:text-slate-600': !calDate.isCurrentMonth,
@@ -202,9 +216,9 @@ export class CalendarComponent implements OnInit {
       {
         'rounded-full bg-blue-600 text-white font-bold':
           calDate.isSelected || isSingleDayRange,
-        'rounded-l-full rounded-r-0 bg-blue-600 text-white font-bold':
+        'rounded-s-full rounded-e-0 bg-blue-600 text-white font-bold':
           isRangeEndpoint && calDate.isRangeStart,
-        'rounded-l-0 rounded-r-full bg-blue-600 text-white font-bold':
+        'rounded-s-0 rounded-e-full bg-blue-600 text-white font-bold':
           isRangeEndpoint && calDate.isRangeEnd,
         'rounded-full border border-blue-500 text-blue-600 font-bold':
           calDate.isToday &&
@@ -278,12 +292,12 @@ export class CalendarComponent implements OnInit {
   onGridKeydown(event: KeyboardEvent): void {
     const focused = this.focusedDate();
     if (!focused) return;
+    const horizontal = inlineArrowDelta(event.key, this.writingDirection());
     const delta: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowRight: 1,
       ArrowUp: -7,
       ArrowDown: 7,
     };
+    if (horizontal) delta[event.key] = horizontal;
 
     if (event.key in delta) {
       event.preventDefault();
@@ -329,4 +343,10 @@ export class CalendarComponent implements OnInit {
       if (match) this.selectDate(match);
     }
   }
+}
+
+/** Focus the roving day cell (or the grid) inside an attached calendar overlay. */
+export function focusCalendarGrid(host: ParentNode): void {
+  const cell = host.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]');
+  (cell ?? host.querySelector<HTMLElement>('[role="grid"]'))?.focus();
 }

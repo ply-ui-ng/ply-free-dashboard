@@ -1,20 +1,18 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   OnChanges,
   computed,
-  effect,
   forwardRef,
   input,
-  model,
+
   output,
+  signal,
   viewChildren,
   ElementRef,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
+import { inlineArrowDelta } from '../direction/direction';
+import { injectElementDirection } from '../direction/inject-direction';
 import { cn } from '../tw-merge/tw-merge';
 
 /**
@@ -34,6 +32,7 @@ import { cn } from '../tw-merge/tw-merge';
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OtpInputComponent), multi: true }]
 })
 export class OtpInputComponent implements ControlValueAccessor, OnChanges {
+  private readonly writingDirection = injectElementDirection();
   readonly extraClass   = input('', { alias: 'class' });
   readonly length       = input(6);
   readonly mask = input(false, { transform: booleanAttribute });
@@ -46,14 +45,31 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
 
   protected readonly hostCls = computed(() => cn('flex gap-2', this.extraClass()));
 
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
 
-  digits: string[] = [];
-  private onChange: (v: string) => void = () => {};
-  private onTouched: () => void = () => {};
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+
+  private readonly formDisabled = signal(false);
+
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
+
+  /** One entry per digit box; template-read, so it must be a signal. */
+  readonly digits = signal<string[]>([]);
+  private onChange: (v: string) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   ngOnChanges() {
-    this.digits = Array.from({ length: this.length() }, () => '');
+    this.digits.set(Array.from({ length: this.length() }, () => ''));
   }
 
   readonly boxArray = computed<number[]>(() => {
@@ -65,7 +81,7 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
     let val = input.value;
     if (this.numbersOnly()) val = val.replace(/\D/g, '');
     val = val.slice(-1);
-    this.digits[index] = val;
+    this.setDigit(index, val);
     input.value = val;
     if (val && index < this.length() - 1) this.focusBox(index + 1);
     this.emit();
@@ -74,8 +90,8 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
   onKeydown(event: KeyboardEvent, index: number) {
     if (event.key === 'Backspace') {
       event.preventDefault();
-      if (this.digits[index]) {
-        this.digits[index] = '';
+      if (this.digits()[index]) {
+        this.setDigit(index, '');
         const el = this.boxes()[index]?.nativeElement;
         if (el) el.value = '';
         this.emit();
@@ -83,8 +99,8 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
       if (index > 0) this.focusBox(index - 1);
       return;
     }
-    if (event.key === 'ArrowLeft'  && index > 0)                this.focusBox(index - 1);
-    if (event.key === 'ArrowRight' && index < this.length() - 1) this.focusBox(index + 1);
+    const step = inlineArrowDelta(event.key, this.writingDirection());
+    if (step) this.focusBox(Math.min(this.length() - 1, Math.max(0, index + step)));
   }
 
   onPaste(event: ClipboardEvent) {
@@ -92,9 +108,18 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
     let paste = event.clipboardData?.getData('text') ?? '';
     if (this.numbersOnly()) paste = paste.replace(/\D/g, '');
     paste = paste.slice(0, this.length());
-    this.digits = Array.from({ length: this.length() }, (_, i) => paste[i] ?? '');
+    this.digits.set(Array.from({ length: this.length() }, (_, i) => paste[i] ?? ''));
     this.emit();
     this.focusBox(Math.min(paste.length, this.length() - 1));
+  }
+
+  /** Replace one digit immutably so the signal notifies the template. */
+  private setDigit(index: number, value: string) {
+    this.digits.update((digits) => {
+      const next = [...digits];
+      next[index] = value;
+      return next;
+    });
   }
 
   private focusBox(index: number) {
@@ -105,20 +130,20 @@ export class OtpInputComponent implements ControlValueAccessor, OnChanges {
   }
 
   private emit() {
-    const value = this.digits.join('');
+    const value = this.digits().join('');
     this.onChange(value);
     this.onTouched();
-    if (value.length === this.length() && this.digits.every(d => d !== '')) {
+    if (value.length === this.length() && this.digits().every(d => d !== '')) {
       this.completed.emit(value);
     }
   }
 
   writeValue(val: string): void {
     const chars = (val ?? '').split('').slice(0, this.length());
-    this.digits = Array.from({ length: this.length() }, (_, i) => chars[i] ?? '');
+    this.digits.set(Array.from({ length: this.length() }, (_, i) => chars[i] ?? ''));
   }
 
   registerOnChange(fn: (v: string) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void) { this.onTouched = fn; }
-  setDisabledState(d: boolean) { this.disabled.set(d); }
+  setDisabledState(d: boolean) { this.formDisabled.set(d); }
 }

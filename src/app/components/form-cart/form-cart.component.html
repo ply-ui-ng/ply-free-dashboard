@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card class="mb-8">
         <div class="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-widest">Cart</h3>
@@ -14,6 +9,7 @@
           </div>
         </div>
         <ply-card-body class="p-6 flex flex-col flex-1">
+          <form class="contents" (submit)="onSubmit($event)">
           <div class="flex items-center gap-4 mb-6">
             <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
               <img src="assets/images/products/backpack.png" alt="" class="w-full h-full object-cover">
@@ -21,11 +17,11 @@
             <div class="grow">
               <p class="text-sm font-bold text-slate-900 dark:text-white mb-1">Curved Worktable Bamboo</p>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] uppercase font-light text-slate-400">Qty: 1</span>
+                <span class="text-[10px] uppercase font-light text-slate-400">Qty: {{ tableQty }}</span>
                 <div class="flex gap-1">
-                  <button
+                  <button type="button" (click)="adjustTable(-1)"
                     class="w-5 h-5 flex items-center justify-center rounded border border-slate-200 text-slate-500 text-xs">-</button>
-                  <button
+                  <button type="button" (click)="adjustTable(1)"
                     class="w-5 h-5 flex items-center justify-center rounded border border-slate-200 text-slate-500 text-xs">+</button>
                 </div>
               </div>
@@ -40,11 +36,11 @@
             <div class="grow">
               <p class="text-sm font-bold text-slate-900 dark:text-white mb-1">Wood Desk Chair White</p>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] uppercase font-light text-slate-400">Qty: 1</span>
+                <span class="text-[10px] uppercase font-light text-slate-400">Qty: {{ chairQty }}</span>
                 <div class="flex gap-1">
-                  <button
+                  <button type="button" (click)="adjustChair(-1)"
                     class="w-5 h-5 flex items-center justify-center rounded border border-slate-200 text-slate-500 text-xs">-</button>
-                  <button
+                  <button type="button" (click)="adjustChair(1)"
                     class="w-5 h-5 flex items-center justify-center rounded border border-slate-200 text-slate-500 text-xs">+</button>
                 </div>
               </div>
@@ -72,8 +68,9 @@
           </div>
 
           <div class="flex gap-4">
-            <button ply-stroked-button color="primary" class="flex-1 py-3">Pay with Card</button>
-            <button ply-button color="primary" class="flex-1 py-3">Checkout</button>
+            <button type="button" (click)="payWithCard()" ply-stroked-button color="primary" class="flex-1 py-3">Pay with Card</button>
+            <button ply-button color="primary" type="submit" class="flex-1 py-3">Checkout</button>
           </div>
+          </form>
         </ply-card-body>
       </ply-card>

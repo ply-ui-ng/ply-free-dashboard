@@ -1,12 +1,9 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   computed,
   forwardRef,
   input,
-  model,
+
+  signal,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
@@ -38,18 +35,35 @@ export class InputSpinnerComponent implements ControlValueAccessor {
 
   protected readonly hostCls = computed(() => cn('block', this.extraClass()));
 
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
 
-  value = 0;
-  private onChange: (v: number) => void = () => {};
-  private onTouched: () => void = () => {};
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+
+  private readonly formDisabled = signal(false);
+
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
+
+  /** Current numeric value; template-read, so it must be a signal. */
+  readonly value = signal(0);
+  private onChange: (v: number) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   updateValue(add: boolean) {
-    if (this.disabled()) return;
-    const next = this.value + (add ? this.step() : -this.step());
+    if (this.isDisabled()) return;
+    const next = this.value() + (add ? this.step() : -this.step());
     if (next >= this.min() && next <= this.max()) {
-      this.value = next;
-      this.onChange(this.value);
+      this.value.set(next);
+      this.onChange(next);
       this.onTouched();
     }
   }
@@ -58,16 +72,16 @@ export class InputSpinnerComponent implements ControlValueAccessor {
     let n = Number((e.target as HTMLInputElement).value);
     if (!isNaN(n)) {
       n = Math.max(this.min(), Math.min(this.max(), n));
-      this.value = n;
+      this.value.set(n);
       this.onChange(n);
       this.onTouched();
     } else {
-      (e.target as HTMLInputElement).value = String(this.value);
+      (e.target as HTMLInputElement).value = String(this.value());
     }
   }
 
-  writeValue(v: unknown) { this.value = typeof v === 'number' ? v : 0; }
+  writeValue(v: unknown) { this.value.set(typeof v === 'number' ? v : 0); }
   registerOnChange(fn: (v: number) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void)         { this.onTouched = fn; }
-  setDisabledState(d: boolean)              { this.disabled.set(d); }
+  setDisabledState(d: boolean)              { this.formDisabled.set(d); }
 }

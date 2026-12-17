@@ -1,29 +1,29 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
-  ApplicationRef,
   ComponentRef,
-  EmbeddedViewRef,
   Injectable,
   Injector,
   Type,
   inject,
-  createComponent,
-  EnvironmentInjector,
   PLATFORM_ID,
 } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
+import { ComponentPortal } from '@angular/cdk/portal';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { Observable, Subject, of } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { DialogContainer } from './dialog-container';
 import { DialogContainerComponent } from './dialog-container/dialog-container.component';
 import { DialogContext } from './dialog-context';
+import { AlertDialogComponent } from './alert-dialog/alert-dialog.component';
+import { AlertDialogData } from './alert-dialog/alert-dialog.types';
+import { injectDocumentDirection } from '../direction/inject-direction';
+import { BASE_UI_I18N } from '../i18n/i18n';
 
 /**
  * A service for dynamically rendering and managing dialogs/modals.
  * SSR-safe: `open()` is a no-op on the server and returns `of(undefined)`.
- * Overlay hosts are appended via injected `DOCUMENT`.
+ * Hosts attach through CDK Overlay (`.cdk-overlay-container`). Unit tests: `DialogHarness` with
+ * `TestbedHarnessEnvironment.documentRootLoader(fixture)` (the overlay is outside the fixture).
  *
  * @example
  * private readonly dialog = inject(DialogService);
@@ -39,13 +39,11 @@ import { DialogContext } from './dialog-context';
   providedIn: 'root',
 })
 export class DialogService {
-  dialogBehaviour: Subject<unknown> = new Subject();
-  
-  private appRef = inject(ApplicationRef);
+  private readonly writingDirection = injectDocumentDirection();
+  private overlay = inject(Overlay);
   private injector = inject(Injector);
-  private environmentInjector = inject(EnvironmentInjector);
-  private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly i18n = inject(BASE_UI_I18N);
 
   /**
    * Opens a component dynamically inside a dialog container.
@@ -76,50 +74,86 @@ export class DialogService {
       ...options
     };
 
-    const containerRef = this.createContainer(finalOptions.containerType);
+    const { containerRef, overlayRef } = this.createContainer(finalOptions.containerType);
     containerRef.instance.className = className || '';
     containerRef.changeDetectorRef.detectChanges();
 
-    this.appRef.tick();
-
-    const dialogContext = new DialogContext<TData, TResult>(containerRef);
+    const dialogContext = new DialogContext<TData, TResult>();
     dialogContext.data = data;
-    
-    if (finalOptions.hideOnBackdropClick !== false) {
-      containerRef.instance.context = dialogContext as DialogContext<unknown, unknown>;
-      containerRef.changeDetectorRef.detectChanges();
-    }
+
+    containerRef.instance.context = dialogContext as DialogContext<unknown, unknown>;
+    containerRef.instance.hideOnBackdropClick = finalOptions.hideOnBackdropClick !== false;
+    containerRef.changeDetectorRef.detectChanges();
 
     const dialogInjector = Injector.create({
       providers: [{ provide: DialogContext, useValue: dialogContext }],
       parent: containerRef.instance.container().injector
     });
 
-    const componentRef = containerRef.instance.container().createComponent(type, {
+    containerRef.instance.container().createComponent(type, {
       index: 0,
       injector: dialogInjector
     });
 
-    dialogContext.promise(containerRef, this.appRef).then(result => {
+    dialogContext.promise(containerRef, overlayRef).then(result => {
       dialogResult.next(result);
       dialogResult.complete();
     });
-    
+
     containerRef.changeDetectorRef.detectChanges();
+    containerRef.instance.applyDialogLabelling?.();
 
     return dialogResult.asObservable();
   }
 
-  private createContainer(containerType: Type<DialogContainer>): ComponentRef<DialogContainer> {
-    const componentRef = createComponent(containerType, {
-      environmentInjector: this.environmentInjector,
-      elementInjector: this.injector
-    });
+  /**
+   * Opens a confirm / alert dialog and emits `true` only when the user
+   * confirms. Backdrop, Escape, and Cancel emit `false`. SSR-safe: emits
+   * `false` on the server and does not touch the DOM.
+   *
+   * @example
+   * this.dialog.confirm({ title: 'Delete file?', destructive: true })
+   *   .subscribe((ok) => { if (ok) remove(); });
+   */
+  confirm(options: {
+    title: string;
+    description?: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    destructive?: boolean;
+  }): Observable<boolean> {
+    if (!this.isBrowser) {
+      return of(false);
+    }
 
-    this.appRef.attachView(componentRef.hostView);
-    const domElem = (componentRef.hostView as EmbeddedViewRef<unknown>).rootNodes[0] as HTMLElement;
-    this.document.body.appendChild(domElem);
-    
-    return componentRef;
+    const data: AlertDialogData = {
+      title: options.title,
+      description: options.description,
+      confirmLabel: options.confirmLabel ?? this.i18n.confirm,
+      cancelLabel: options.cancelLabel ?? this.i18n.cancel,
+      destructive: options.destructive ?? false,
+    };
+
+    return this.open<AlertDialogData, boolean>(AlertDialogComponent, data).pipe(
+      map((result) => result === true),
+    );
+  }
+
+  private createContainer(
+    containerType: Type<DialogContainer>,
+  ): { containerRef: ComponentRef<DialogContainer>; overlayRef: OverlayRef } {
+    const overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
+      hasBackdrop: false,
+      positionStrategy: this.overlay.position().global().top('0').left('0'),
+      width: '100%',
+      height: '100%',
+      scrollStrategy: this.overlay.scrollStrategies.block(),
+      panelClass: 'ply-dialog-overlay-pane',
+      disposeOnNavigation: true,
+    });
+    overlayRef.overlayElement.style.overflow = 'visible';
+    const containerRef = overlayRef.attach(new ComponentPortal(containerType, null, this.injector));
+    return { containerRef, overlayRef };
   }
 }

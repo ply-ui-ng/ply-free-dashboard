@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   TemplateRef,
@@ -12,10 +8,13 @@ import {
   ChangeDetectionStrategy,
   ElementRef,
   inject,
+  PLATFORM_ID,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { DropdownPanel } from './dropdown-panel';
-import { focusMenuItem, focusMenuItemEdge, getMenuItems } from '../a11y-keyboard/a11y-keyboard';
+import { isInlineBackwardKey, isInlineForwardKey } from '../direction/direction';
+import { injectElementDirection } from '../direction/inject-direction';
+import { focusMenuItem, focusMenuItemEdge, focusMenuItemTypeahead } from '../a11y-keyboard/a11y-keyboard';
 import { injectTimers } from '../safe-timer/safe-timer';
 import { DropdownMenuStack } from '../dropdown-menu-stack/dropdown-menu-stack.service';
 
@@ -40,6 +39,8 @@ let dropdownMenuIdCounter = 0;
 export class DropdownMenuComponent<T> implements DropdownPanel<T> {
   /** Timers cancelled automatically on destroy — see utils/safe-timer. */
   private readonly timers = injectTimers();
+  private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly writingDirection = injectElementDirection();
   private readonly menuStack = inject(DropdownMenuStack);
 
   /** Optional custom width size for the dropdown container. */
@@ -54,12 +55,10 @@ export class DropdownMenuComponent<T> implements DropdownPanel<T> {
   /** Stable id referenced by the trigger's aria-controls. */
   readonly menuId = `ply-dropdown-menu-${dropdownMenuIdCounter++}`;
 
-  readonly menuClasses = computed(() => {
-    const base =
-      'bg-white dark:bg-slate-800 rounded-md shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-40 outline-none';
-    const size = this.size();
-    return size ? `${base} w-[${size}]` : base;
-  });
+  readonly menuClasses = computed(
+    () =>
+      'bg-white dark:bg-slate-800 rounded-[var(--ply-radius)] shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-40 outline-none',
+  );
 
   /** Focus the first menu item after the overlay opens. */
   focusFirstItem(): void {
@@ -72,11 +71,11 @@ export class DropdownMenuComponent<T> implements DropdownPanel<T> {
   }
 
   onMenuKeydown(event: KeyboardEvent): void {
+    if (!this.isSsrSafeBrowser) return;
     const root = this.menuRoot()?.nativeElement;
     if (!root) return;
 
     const active = document.activeElement as HTMLElement | null;
-    const items = getMenuItems(root);
 
     switch (event.key) {
       case 'ArrowDown':
@@ -99,36 +98,33 @@ export class DropdownMenuComponent<T> implements DropdownPanel<T> {
         event.preventDefault();
         this.closed.emit();
         break;
-      case 'ArrowRight': {
-        // Open cascading submenu when the focused item is a submenu trigger
-        const trigger = active?.closest('[role^="menuitem"]') as HTMLElement | null;
-        if (trigger?.getAttribute('aria-haspopup') === 'menu') {
-          event.preventDefault();
-          trigger.click();
-        }
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        this.activateHighlighted(root, active);
         break;
-      }
-      case 'ArrowLeft':
-        // Unwind one cascade level when this panel is a nested submenu
-        if (this.menuStack.size > 1) {
+      case 'ArrowRight':
+      case 'ArrowLeft': {
+        const dir = this.writingDirection();
+        if (isInlineForwardKey(event.key, dir)) {
+          const trigger = active?.closest('[role^="menuitem"]') as HTMLElement | null;
+          if (trigger?.getAttribute('aria-haspopup') === 'menu') {
+            event.preventDefault();
+            trigger.click();
+          }
+        } else if (isInlineBackwardKey(event.key, dir) && this.menuStack.size > 1) {
           event.preventDefault();
           this.closed.emit();
         }
         break;
+      }
       case 'Tab':
         this.menuStack.closeAll(true);
         break;
       default:
         if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          const char = event.key.toLowerCase();
-          const start = items.indexOf(active!) + 1;
-          for (let i = 0; i < items.length; i++) {
-            const item = items[(start + i) % items.length];
-            if (item.textContent?.trim().toLowerCase().startsWith(char)) {
-              event.preventDefault();
-              item.focus();
-              break;
-            }
+          if (focusMenuItemTypeahead(root, event.key, active)) {
+            event.preventDefault();
           }
         }
         break;
@@ -137,7 +133,7 @@ export class DropdownMenuComponent<T> implements DropdownPanel<T> {
 
   /**
    * Hovering a leaf item closes sibling submenus. Submenu triggers open on
-   * `pointerenter` via the dropdown trigger directive.
+   * `pointerenter` via {@link DropdownMenuDirective}.
    *
    * @example
    * // Bound on the menu root `(pointerover)`
@@ -154,17 +150,31 @@ export class DropdownMenuComponent<T> implements DropdownPanel<T> {
   /**
    * Leaf item clicks dismiss the whole cascade. Submenu triggers
    * (`aria-haspopup="menu"`) and selectable / `stayOpen` items keep the parent open.
+   * Bubble phase runs after the item's own click handler, including `routerLink`.
    *
    * @example
    * // Bound on the menu root `(click)`
    */
-  onMenuClick(event: MouseEvent): void {
+  onMenuClick(event: Event): void {
     const item = this.closestMenuItem(event.target);
     if (!item) return;
 
     if (item.getAttribute('aria-haspopup') === 'menu') return;
     if (this.keepsMenuOpen(item)) return;
 
+    this.menuStack.closeAll(true);
+  }
+
+  /** Enter/Space runs the focused item, or the hovered one when focus is still on the menu. */
+  private activateHighlighted(root: HTMLElement, active: HTMLElement | null): void {
+    const focused = active?.closest('[role^="menuitem"]');
+    const item =
+      focused instanceof HTMLElement && root.contains(focused)
+        ? focused
+        : root.querySelector<HTMLElement>('[role^="menuitem"]:hover');
+    if (!item || item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return;
+    item.click();
+    if (item.getAttribute('aria-haspopup') === 'menu' || this.keepsMenuOpen(item)) return;
     this.menuStack.closeAll(true);
   }
 

@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   OnInit,
@@ -11,11 +7,13 @@ import {
   output,
   signal,
   booleanAttribute,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { AlertColor, AlertVariant } from '../types';
 import { cn } from '../tw-merge/tw-merge';
+import { BASE_UI_I18N } from '../i18n/i18n';
 
 /**
  * A highly configurable alert component for displaying important messages.
@@ -36,6 +34,7 @@ import { cn } from '../tw-merge/tw-merge';
 }
 })
 export class AlertComponent implements OnInit, OnDestroy {
+  protected readonly i18n = inject(BASE_UI_I18N);
   readonly extraClass = input('', { alias: 'class' });
   readonly color      = input<AlertColor>('');
   readonly variant    = input<AlertVariant>('soft');
@@ -69,7 +68,7 @@ export class AlertComponent implements OnInit, OnDestroy {
   }
 
   readonly alertClasses = computed(() => {
-    const base = 'flex flex-col rounded-xl text-sm p-4 gap-3 not-prose border transition-all duration-200';
+    const base = 'flex flex-col rounded-[var(--ply-radius)] text-sm p-4 gap-3 not-prose border transition-all duration-200';
     const colorMap: Record<AlertVariant, Record<AlertColor, string>> = {
       soft: {
         '': 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800/50 dark:text-slate-200 dark:border-slate-700',
@@ -119,7 +118,7 @@ export class AlertComponent implements OnInit, OnDestroy {
   });
 
   readonly closeButtonClasses = computed(() => {
-    const base = 'w-7 h-7 min-w-7 flex justify-center items-center rounded-md -mr-2 -mt-2 transition-colors duration-200 cursor-pointer';
+    const base = 'w-7 h-7 min-w-7 flex justify-center items-center rounded-md -me-2 -mt-2 transition-colors duration-200 cursor-pointer';
     if (this.variant() === 'solid') return `${base} hover:bg-white/20`;
     const hoverMap: Record<AlertColor, string> = {
       '': 'hover:bg-slate-200 dark:hover:bg-slate-700',

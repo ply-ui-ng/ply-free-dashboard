@@ -1,12 +1,11 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   computed,
   forwardRef,
   input,
-  model,
+  signal,
+  viewChild,
+  ElementRef,
+  afterEveryRender,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -14,7 +13,7 @@ import { IconComponent } from '../icon/icon.component';
 import { cn } from '../tw-merge/tw-merge';
 
 /**
- * A native HTML `<select>` wrapper component.
+ * A native HTML `<select>` wrapper component. Bind `[(ngModel)]`, `formControlName`, or `[formField]`.
  *
  * @example
  * <ply-select [(ngModel)]="selectedValue" placeholder="Select an option">
@@ -33,24 +32,69 @@ import { cn } from '../tw-merge/tw-merge';
 export class SelectComponent implements ControlValueAccessor {
   readonly extraClass   = input('', { alias: 'class' });
   readonly placeholder  = input('');
-  readonly size = input<'sm' | 'default' | 'xl'>('default');
+  readonly size = input<'sm' | 'md' | 'default' | 'lg' | 'xl'>('default');
+
+  protected readonly sizeKey = computed(() => {
+    const s = this.size();
+    return s === 'md' ? 'default' : s;
+  });
 
   protected readonly hostCls = computed(() => cn('relative block', this.extraClass()));
 
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
 
-  value: unknown;
-  private onChange: (v: unknown) => void = () => {};
-  private onTouched: () => void = () => {};
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+
+  private readonly formDisabled = signal(false);
+
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
+
+  /** Current selection; template-read, so it must be a signal. */
+  readonly value = signal<unknown>(undefined);
+  private readonly nativeSelect = viewChild<ElementRef<HTMLSelectElement>>('nativeSelect');
+  private onChange: (v: unknown) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
+
+  constructor() {
+    afterEveryRender(() => this.syncNativeValue());
+  }
 
   onSelectChange(e: Event) {
-    this.value = (e.target as HTMLSelectElement).value;
-    this.onChange(this.value);
+    const next = (e.target as HTMLSelectElement).value;
+    this.value.set(next);
+    this.onChange(next);
     this.onTouched();
   }
 
-  writeValue(v: unknown)                  { this.value = v; }
+  writeValue(v: unknown) {
+    this.value.set(v);
+    this.syncNativeValue();
+  }
   registerOnChange(fn: (v: unknown) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void)        { this.onTouched = fn; }
-  setDisabledState(d: boolean)             { this.disabled.set(d); }
+  setDisabledState(d: boolean)             { this.formDisabled.set(d); }
+
+  /**
+   * Native selects ignore `[value]` until projected `<option>` nodes exist.
+   * Re-apply after each render so ng-content options can match.
+   */
+  private syncNativeValue(): void {
+    const el = this.nativeSelect()?.nativeElement;
+    if (!el) return;
+    const raw = this.value();
+    const next = raw == null ? '' : String(raw);
+    if (el.value !== next) {
+      el.value = next;
+    }
+  }
 }

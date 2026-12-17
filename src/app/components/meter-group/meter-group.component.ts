@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,11 +7,7 @@ import {
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import {
-  MeterGroupColor,
-  MeterGroupItem,
-  MeterGroupSize,
-} from '../types';
+import { MeterGroupColor, MeterGroupItem, MeterGroupSize } from '../types';
 import { cn } from '../tw-merge/tw-merge';
 
 const COLOR_CYCLE: MeterGroupColor[] = [

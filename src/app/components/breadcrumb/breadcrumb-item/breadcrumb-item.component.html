@@ -1,19 +1,14 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <!-- With icon -->
 @if (link() && icon()) {
   <a
     [href]="link()"
     class="peer dark:text-slate-200 hover:text-blue-500! cursor-pointer pointer-events-auto"
     [attr.title]="label()">
-    <label class="cursor-pointer">{{ label() }}</label>
+    <span class="cursor-pointer">{{ label() }}</span>
   </a>
   <ply-icon
     [name]="icon()"
-    class="w-4 h-4 min-w-4 stroke-slate-800 dark:stroke-slate-200 peer-hover:stroke-blue-500! -mr-1.5 order-first"
+    class="w-4 h-4 min-w-4 stroke-slate-800 dark:stroke-slate-200 peer-hover:stroke-blue-500! -me-1.5 order-first"
   ></ply-icon>
 }
 
@@ -24,7 +19,7 @@
     [attr.title]="label()">{{ label() }}</span>
   <ply-icon
     [name]="icon()"
-    class="w-4 h-4 min-w-4 shrink-0 stroke-slate-500 peer-hover:stroke-blue-500! -mr-1.5 order-first"
+    class="w-4 h-4 min-w-4 shrink-0 stroke-slate-500 peer-hover:stroke-blue-500! -me-1.5 order-first"
   ></ply-icon>
 }
 <!-- Without icon -->
@@ -33,7 +28,7 @@
     [href]="link()"
     class="peer hover:text-blue-500 cursor-pointer pointer-events-auto"
     [attr.title]="label()">
-  <label class="cursor-pointer">{{ label() }}</label>
+  <span class="cursor-pointer">{{ label() }}</span>
 </a>
 }
 

@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
 import { cn } from '../tw-merge/tw-merge';
 
@@ -20,29 +16,6 @@ import { cn } from '../tw-merge/tw-merge';
   imports: [],
   templateUrl: './scroll-area.component.html',
   host: { '[class]': 'hostCls()' },
-  styles: `
-    :host {
-      scrollbar-width: thin;
-      scrollbar-color: rgb(148 163 184) transparent;
-    }
-    :host::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    :host::-webkit-scrollbar-thumb {
-      background-color: rgb(148 163 184);
-      border-radius: 9999px;
-    }
-    :host::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    :host-context(.dark) {
-      scrollbar-color: rgb(71 85 105) transparent;
-    }
-    :host-context(.dark)::-webkit-scrollbar-thumb {
-      background-color: rgb(71 85 105);
-    }
-  `,
 })
 export class ScrollAreaComponent {
   /**
@@ -53,6 +26,9 @@ export class ScrollAreaComponent {
   readonly extraClass = input('', { alias: 'class' });
 
   protected readonly hostCls = computed(() =>
-    cn('block min-h-0 overflow-auto', this.extraClass()),
+    cn(
+      'block min-h-0 overflow-auto [scrollbar-width:thin] [scrollbar-color:rgb(148_163_184)_transparent] dark:[scrollbar-color:rgb(71_85_105)_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-400 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600',
+      this.extraClass(),
+    ),
   );
 }

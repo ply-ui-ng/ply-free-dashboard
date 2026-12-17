@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**
@@ -19,22 +15,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   template: `<ng-content></ng-content>`,
   host: {
     class:
-      'absolute inset-x-0 bottom-12 z-20 px-[15%] pt-4 pb-2 text-center pointer-events-none',
+      'absolute inset-x-0 bottom-12 z-20 px-[15%] pt-4 pb-2 text-center pointer-events-none [&_h5]:opacity-0 [&_p]:opacity-0 in-[.active]:[&_h5]:animate-fadeInDown in-[.active]:[&_p]:animate-fadeInUp',
   },
-  styles: [`@keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    :host-context(.active) ::ng-deep h5 { animation: fadeInDown 1s ease-out forwards; }
-    :host-context(.active) ::ng-deep p { animation: fadeInUp 1s forwards; }
-
-    /* Ensure hidden when not active to prevent"pop" before animation */
-    :host-context(:not(.active)) ::ng-deep h5,
-    :host-context(:not(.active)) ::ng-deep p { opacity: 0; }
-  `],
 })
 export class CarouselCaptionComponent {}

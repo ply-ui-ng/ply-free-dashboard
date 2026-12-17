@@ -1,8 +1,29 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Directive, ElementRef, Renderer2, OnInit, inject, input } from '@angular/core';
+
+/**
+ * Static class maps instead of `` bg-${color}-500 `` interpolation: Tailwind's
+ * scanner only sees complete class names in source, so interpolated classes
+ * are never generated in the CSS.
+ */
+const COLOR_CLASSES: Record<string, string> = {
+  red: 'bg-red-500',
+  blue: 'bg-blue-500',
+  green: 'bg-green-500',
+  yellow: 'bg-yellow-500',
+  purple: 'bg-purple-500',
+  gray: 'bg-gray-500',
+  indigo: 'bg-indigo-500',
+  pink: 'bg-pink-500',
+};
+
+const SIZE_CLASSES: Record<string, string> = {
+  '12': 'h-3 w-3',
+  '16': 'h-4 w-4',
+  '20': 'h-5 w-5',
+  '24': 'h-6 w-6',
+  '28': 'h-7 w-7',
+  '32': 'h-8 w-8',
+};
 
 /**
  * Applies badge styling to an icon.
@@ -25,22 +46,14 @@ export class BaseBadgeIconDirective implements OnInit {
 
   ngOnInit() {
     const icon = this.el.nativeElement.classList;
-    icon.add('absolute', '-top-2', '-right-2');
+    icon.add('absolute', '-top-2', '-end-2');
 
-    const color = this.color();
-    if (color) {
-      this.renderer.addClass(this.el.nativeElement, `bg-${color}-500`);
-    } else {
-      this.renderer.addClass(this.el.nativeElement, 'bg-red-500');
-    }
+    const colorClass = COLOR_CLASSES[this.color() ?? ''] ?? 'bg-red-500';
+    this.renderer.addClass(this.el.nativeElement, colorClass);
 
-    const size = this.size();
-    if (size) {
-      this.renderer.addClass(this.el.nativeElement, `h-${size}`);
-      this.renderer.addClass(this.el.nativeElement, `w-${size}`);
-    } else {
-      this.renderer.addClass(this.el.nativeElement, 'h-4');
-      this.renderer.addClass(this.el.nativeElement, 'w-4');
+    const sizeClasses = SIZE_CLASSES[this.size() ?? ''] ?? 'h-4 w-4';
+    for (const cls of sizeClasses.split(' ')) {
+      this.renderer.addClass(this.el.nativeElement, cls);
     }
 
     this.renderer.addClass(this.el.nativeElement, 'rounded-full');

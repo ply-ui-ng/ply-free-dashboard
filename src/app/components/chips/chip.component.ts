@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component, computed, input, output ,
   ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 
@@ -35,6 +31,7 @@ export class ChipComponent {
     const sizeMap: Record<ChipSize, string> = {
       sm: 'text-xs px-2 py-0.5 rounded-full',
       md: 'text-sm px-3 py-1 rounded-full',
+      default: 'text-sm px-3 py-1 rounded-full',
       lg: 'text-base px-4 py-1.5 rounded-full' };
     const colorMap: Record<ChipColor, string> = {
       '':      'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700',

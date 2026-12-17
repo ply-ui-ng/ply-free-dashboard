@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   ChangeDetectionStrategy,
   Component,
@@ -91,7 +87,7 @@ export class ProgressComponent {
   protected readonly trackClass = computed(() =>
     cn('group relative w-full overflow-visible rounded-full bg-slate-200 dark:bg-slate-700', {
       'h-1': this.size() === 'sm',
-      'h-2': this.size() === 'md',
+      'h-2': this.size() === 'md' || this.size() === 'default',
       'h-3': this.size() === 'lg',
       'h-4': this.size() === 'xl',
     })

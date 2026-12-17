@@ -1,18 +1,14 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   ChangeDetectionStrategy,
   forwardRef,
   signal,
-  computed,
   ElementRef,
   viewChild,
   OnDestroy,
   HostListener, PLATFORM_ID, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { injectElementDirection } from '../direction/inject-direction';
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export interface Country {
@@ -55,6 +51,7 @@ export const COMMON_COUNTRIES: Country[] = [
   templateUrl: './phone-input.component.html'
 })
 export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
+  private readonly writingDirection = injectElementDirection();
   /** Prerendering destroys the app after render; there is nothing to unbind on the server. */
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   countries = COMMON_COUNTRIES;
@@ -73,8 +70,8 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
     minWidth: '200px', width: '200px', maxHeight: '300px'
   });
 
-  onChange = (val: string) => {};
-  onTouched = () => {};
+  onChange: (value: string) => void = () => undefined;
+  onTouched: () => void = () => undefined;
 
   @HostListener('document:click', ['$event.target'])
   onClickOutside(target: EventTarget | null) {
@@ -94,7 +91,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
   private openDropdownTimeout?: number;
 
   private openDropdown() {
-    if (this.isDisabled()) return;
+    if (!this.isSsrSafeBrowser || this.isDisabled()) return;
     this.dropdownOpen.set(true);
     window.clearTimeout(this.openDropdownTimeout);
     this.openDropdownTimeout = window.setTimeout(() => {
@@ -106,6 +103,10 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
   }
 
   private closeDropdown() {
+    if (!this.isSsrSafeBrowser) {
+      this.dropdownOpen.set(false);
+      return;
+    }
     window.clearTimeout(this.openDropdownTimeout);
     this.dropdownOpen.set(false);
     this.panelStyle.set({
@@ -120,6 +121,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
   private reposition = () => { if (this.dropdownOpen()) this.calcPosition(); };
 
   private calcPosition() {
+    if (!this.isSsrSafeBrowser) return;
     const btn = this.buttonSlot()?.nativeElement;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
@@ -133,7 +135,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
       minWidth: '200px',
       width: '200px',
       maxHeight: '300px',
-      left: `${rect.left}px`
+      left: `${this.writingDirection() === 'rtl' ? rect.right - 200 : rect.left}px`,
     };
 
     const spaceBelow = vh - rect.bottom;
@@ -164,7 +166,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
   onInput(event: Event) {
     const val = (event.target as HTMLInputElement).value;
     // Allow only numbers, spaces, and hyphens in the local part
-    const sanitized = val.replace(/[^\d\s\-]/g, '');
+    const sanitized = val.replace(/[^\d\s-]/g, '');
     (event.target as HTMLInputElement).value = sanitized;
     
     this.phoneNumber.set(sanitized);
@@ -172,7 +174,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
   }
 
   private emitValue() {
-    const rawNumber = this.phoneNumber().replace(/[\s\-]/g, '');
+    const rawNumber = this.phoneNumber().replace(/[\s-]/g, '');
     if (!rawNumber) {
       this.onChange('');
     } else {
@@ -204,11 +206,11 @@ export class PhoneInputComponent implements ControlValueAccessor, OnDestroy {
     this.phoneNumber.set(val);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 

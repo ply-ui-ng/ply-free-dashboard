@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Directive, ElementRef, Renderer2, OnInit, inject } from '@angular/core';
 
 /**
@@ -19,7 +15,11 @@ export class CodeDirective implements OnInit {
 
 
   ngOnInit() {
-    const classes = 'bg-slate-100 dark:bg-slate-800 text-xs rounded-md px-0.5 py-px text-pink-700 dark:text-pink-400 font-mono';
-    this.renderer.setAttribute(this.el.nativeElement, 'class', classes);
+    // Add via addClass so classes the consumer put on the element are kept.
+    const classes =
+      'bg-slate-100 dark:bg-slate-800 text-pink-600 dark:text-pink-300 px-1.5 py-0.5 rounded text-sm font-mono';
+    for (const cls of classes.split(' ')) {
+      this.renderer.addClass(this.el.nativeElement, cls);
+    }
   }
 }

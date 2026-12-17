@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card>
           <div class="p-8 text-center flex flex-col justify-center h-full">
             <div
@@ -13,9 +8,11 @@
             </h3>
             <p class="text-xs text-slate-500 mb-6 leading-relaxed">No spam, I promise. You can unsubscribe at any time.
             </p>
+            <form (submit)="onSubmit($event)">
             <ply-input-group class="mb-4">
-              <input ply-input placeholder="Email" class="text-center" />
+              <input ply-input type="email" name="email" placeholder="Email" class="text-center" [(ngModel)]="email" />
             </ply-input-group>
-            <button ply-button color="primary" class="w-full py-3">Subscribe</button>
+            <button ply-button color="primary" type="submit" class="w-full py-3">Subscribe</button>
+            </form>
           </div>
         </ply-card>

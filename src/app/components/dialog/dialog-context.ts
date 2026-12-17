@@ -1,8 +1,5 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { ComponentRef, ApplicationRef, Injectable, inject } from '@angular/core';
+import { ComponentRef, Injectable } from '@angular/core';
+import { OverlayRef } from '@angular/cdk/overlay';
 import { DialogContainer } from './dialog-container';
 
 /**
@@ -20,25 +17,16 @@ import { DialogContainer } from './dialog-container';
  */
 @Injectable()
 export class DialogContext<TData = unknown, TResult = TData> {
-  private componentRef?: ComponentRef<DialogContainer>;
-  private appRef?: ApplicationRef;
+  private overlayRef?: OverlayRef;
 
   data?: TData;
   public _resolve?: (value: TResult | undefined) => void;
   public _reject?: (reason?: TResult) => void;
   private _promise?: Promise<TResult | undefined>;
 
-  constructor(componentRef?: ComponentRef<DialogContainer>) {
-    if (componentRef) {
-      this.componentRef = componentRef;
-    }
-  }
-
   private hide() {
-    if (this.appRef && this.componentRef) {
-      this.appRef.detachView(this.componentRef.hostView);
-      this.componentRef.destroy();
-    }
+    this.overlayRef?.dispose();
+    this.overlayRef = undefined;
   }
 
   close(result?: TResult) {
@@ -56,13 +44,12 @@ export class DialogContext<TData = unknown, TResult = TData> {
   }
 
   public promise(
-    componentRef: ComponentRef<DialogContainer>,
-    appRef: ApplicationRef
+    _componentRef: ComponentRef<DialogContainer>,
+    overlayRef: OverlayRef,
   ): Promise<TResult | undefined> {
     if (!this._promise) {
       this._promise = new Promise<TResult | undefined>((resolve, reject) => {
-        this.componentRef = componentRef;
-        this.appRef = appRef;
+        this.overlayRef = overlayRef;
         this._resolve = resolve;
         this._reject = reject;
       });

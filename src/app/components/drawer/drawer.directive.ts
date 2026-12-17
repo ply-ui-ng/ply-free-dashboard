@@ -1,18 +1,17 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Directive,
+  ElementRef,
   OnDestroy,
   ViewContainerRef,
   inject,
-  input
+  input,
+  signal,
 } from '@angular/core';
+import { injectElementDirection } from '../direction/inject-direction';
 import { DrawerPanel } from './drawer-panel';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
-import { merge, Subscription } from 'rxjs';
+import { filter, merge, Subscription } from 'rxjs';
 import { outputToObservable } from '@angular/core/rxjs-interop';
 
 /**
@@ -27,32 +26,49 @@ import { outputToObservable } from '@angular/core/rxjs-interop';
   selector: '[ply-drawer]',
   host: {
     '(click)': 'toggleDrawer()',
+    '(keydown.escape)': 'destroyDrawer()',
+    '[attr.aria-expanded]': 'drawerOpen()',
+    '[attr.aria-haspopup]': "'dialog'",
   },
 })
 export class DrawerDirective<T> implements OnDestroy {
-  private isDrawerOpen = false;
+  private readonly writingDirection = injectElementDirection();
+  /** Open state. A signal so zoneless hosts refresh aria-expanded when the overlay closes. */
+  protected readonly drawerOpen = signal(false);
+
+  /**
+   * Whether the drawer overlay is currently open.
+   *
+   * @example
+   * if (trigger.isDrawerOpen) { … }
+   */
+  get isDrawerOpen(): boolean {
+    return this.drawerOpen();
+  }
   private overlayRef?: OverlayRef;
   private closingSubscription = Subscription.EMPTY;
 
   /** The edge of the screen to slide the drawer in from. */
-  readonly placement = input('right');
+  readonly placement = input('end');
   
   /** The reference to the `ply-drawer` component to open. */
   readonly drawerPanel = input.required<DrawerPanel<T>>({ alias: "ply-drawer" });
 
   private overlay = inject(Overlay);
   private viewContainerRef = inject(ViewContainerRef);
+  private elementRef = inject(ElementRef);
 
   toggleDrawer(): void {
-    this.isDrawerOpen ? this.destroyDrawer() : this.openDrawer();
+    this.drawerOpen() ? this.destroyDrawer() : this.openDrawer();
   }
 
   openDrawer(): void {
     const drawerPanel = this.drawerPanel();
     if (!drawerPanel) return;
 
-    this.isDrawerOpen = true;
+    this.drawerOpen.set(true);
     this.overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
       hasBackdrop: true,
       backdropClass: ['bg-slate-300/50', 'dark:bg-slate-800/80', 'backdrop-blur-[8px]'],
       scrollStrategy: this.overlay.scrollStrategies.block(),
@@ -67,18 +83,21 @@ export class DrawerDirective<T> implements OnDestroy {
     this.closingSubscription = merge(
       this.overlayRef.backdropClick(),
       this.overlayRef.detachments(),
-      outputToObservable(drawerPanel.closed)
+      outputToObservable(drawerPanel.closed),
+      this.overlayRef.keydownEvents().pipe(filter((event) => event.key === 'Escape'))
     ).subscribe(() => this.destroyDrawer());
   }
 
-  private destroyDrawer(): void {
-    if (!this.overlayRef || !this.isDrawerOpen) {
+  destroyDrawer(): void {
+    if (!this.overlayRef || !this.drawerOpen()) {
       return;
     }
 
     this.closingSubscription.unsubscribe();
-    this.isDrawerOpen = false;
+    this.drawerOpen.set(false);
     this.overlayRef.detach();
+    // Return focus to the trigger, matching the other overlay components.
+    this.elementRef.nativeElement.focus?.();
   }
 
   ngOnDestroy(): void {

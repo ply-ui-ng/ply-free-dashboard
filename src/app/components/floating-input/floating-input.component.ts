@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Component,
   ChangeDetectionStrategy,
@@ -13,6 +9,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { cn } from '../tw-merge/tw-merge';
+
+let floatingInputIdCounter = 0;
 
 /**
  * A specialized input component that features a floating label.
@@ -41,11 +39,12 @@ export class FloatingInputComponent implements ControlValueAccessor {
   readonly label = input<string>('Label');
   readonly type = input<string>('text');
 
+  readonly inputId = `ply-floating-input-${++floatingInputIdCounter}`;
   value = signal<string>('');
   isDisabled = signal<boolean>(false);
 
-  onChange = (val: string) => {};
-  onTouched = () => {};
+  onChange: (value: string) => void = () => undefined;
+  onTouched: () => void = () => undefined;
 
   onInput(event: Event) {
     const val = (event.target as HTMLInputElement).value;
@@ -57,11 +56,11 @@ export class FloatingInputComponent implements ControlValueAccessor {
     this.value.set(val || '');
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 

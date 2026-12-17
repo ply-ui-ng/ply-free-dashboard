@@ -1,12 +1,8 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Directive, computed, input } from '@angular/core';
 import { LinkColor, LinkSize } from "../types";
 
 /**
- * A link directive applying Lussos theme styles.
+ * A link directive applying Ply theme styles.
  * Use this to style inline anchors and links.
  * 
  * @example
@@ -30,7 +26,7 @@ export class BaseLinkDirective {
   readonly width = input<string>();
 
   readonly classes = computed(() => {
-    const baseClasses = 'inline-flex items-center tracking-wide transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 [&_ply-icon]:stroke-current [&_ply-icon]:fill-current';
+    const baseClasses = 'inline-flex items-center tracking-wide transition-colors duration-200 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none [&_ply-icon]:stroke-current [&_ply-icon]:fill-current';
     
     const colorMap: Record<LinkColor, string> = {
       primary: 'text-blue-500 hover:text-blue-700 active:text-blue-900 disabled:text-blue-300',
@@ -39,10 +35,12 @@ export class BaseLinkDirective {
       warning: 'text-orange-500 hover:text-orange-700 active:text-orange-900 disabled:text-orange-300',
       accent: 'text-purple-500 hover:text-purple-700 active:text-purple-900 disabled:text-purple-300',
       default: 'text-blue-500 hover:text-blue-700 active:text-blue-900 disabled:text-blue-300',
+      secondary: 'text-slate-500 hover:text-slate-700 active:text-slate-900 disabled:text-slate-300',
     };
 
     const sizeMap: Record<LinkSize, string> = {
       sm: 'text-xs gap-2 [&_ply-icon]:w-3! [&_ply-icon]:h-3!',
+      md: 'text-sm gap-3 [&_ply-icon]:w-5! [&_ply-icon]:h-5!',
       default: 'text-sm gap-3 [&_ply-icon]:w-5! [&_ply-icon]:h-5!',
       lg: 'text-base gap-4 [&_ply-icon]:w-6! [&_ply-icon]:h-6!',
       xl: 'text-lg gap-5 [&_ply-icon]:w-7! [&_ply-icon]:h-7!',

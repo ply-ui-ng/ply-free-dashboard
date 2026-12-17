@@ -1,8 +1,5 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
+  DestroyRef,
   Component,
   ElementRef,
   OnDestroy,
@@ -11,13 +8,18 @@ import {
   ViewContainerRef,
   ChangeDetectionStrategy,
   computed,
+  effect,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
-import { ConnectedPosition, Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { A11yModule } from '@angular/cdk/a11y';
+import { injectElementDirection } from '../direction/inject-direction';
+import { overlayPositions } from '../overlay-position/overlay-position';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { cn } from '../tw-merge/tw-merge';
 import { PopoverPlacement } from '../types';
@@ -40,11 +42,14 @@ let popoverIdCounter = 0;
 @Component({
   selector: 'ply-popover',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [],
+  imports: [A11yModule],
   templateUrl: './popover.component.html',
   host: { '[class]': 'hostCls()' },
 })
 export class PopoverComponent implements OnDestroy {
+  private readonly writingDirection = injectElementDirection();
+  /** Lifecycle owner for takeUntilDestroyed — see rxjs-interop. */
+  private readonly destroyRef = inject(DestroyRef);
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly overlay = inject(Overlay);
   private readonly viewContainerRef = inject(ViewContainerRef);
@@ -66,6 +71,13 @@ export class PopoverComponent implements OnDestroy {
   readonly minWidth = input('200px');
 
   /**
+   * Accessible name for the popover dialog.
+   * @example
+   * <ply-popover label="Account menu"></ply-popover>
+   */
+  readonly label = input('Popover');
+
+  /**
    * Preferred placement relative to the trigger. Flips when there is not enough room.
    * @example
    * <ply-popover placement="top-end"></ply-popover>
@@ -78,6 +90,24 @@ export class PopoverComponent implements OnDestroy {
   protected readonly hostCls = computed(() => cn('inline-block relative', this.extraClass()));
 
   readonly isOpen = signal(false);
+
+  constructor() {
+    // The projected trigger is the control. A role=button wrapper around a
+    // native button is a nested interactive control.
+    effect(() => {
+      const open = this.isOpen();
+      const trigger = this.triggerSlot()?.nativeElement.querySelector('[popover-trigger]');
+      if (!(trigger instanceof HTMLElement)) return;
+      const named = trigger.matches('button, a, input, select, textarea, summary, [role="button"]');
+      if (!named) {
+        trigger.setAttribute('role', 'button');
+        if (!trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
+      }
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.setAttribute('aria-expanded', String(open));
+      trigger.setAttribute('aria-controls', this.panelId);
+    });
+  }
 
   private overlayRef: OverlayRef | null = null;
   private openTimeout?: number;
@@ -141,6 +171,7 @@ export class PopoverComponent implements OnDestroy {
 
     const placement = this.runtimePlacement ?? this.placement();
     this.overlayRef = this.overlay.create({
+      direction: this.writingDirection(),
       hasBackdrop: true,
       backdropClass: 'cdk-overlay-transparent-backdrop',
       positionStrategy: this.overlay
@@ -149,14 +180,14 @@ export class PopoverComponent implements OnDestroy {
         .withFlexibleDimensions(false)
         .withPush(true)
         .withViewportMargin(GAP)
-        .withPositions(this.positionsFor(placement)),
+        .withPositions(overlayPositions(placement, GAP, this.writingDirection())),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
       minWidth: this.minWidth(),
     });
     this.overlayRef.attach(new TemplatePortal(template, this.viewContainerRef));
     this.overlayRef.overlayElement.style.overflow = 'visible';
     queueMicrotask(() => {
-      this.overlayRef?.backdropClick().subscribe(() => this.close());
+      this.overlayRef?.backdropClick().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.close());
     });
     requestAnimationFrame(() => this.overlayRef?.updatePosition());
   }
@@ -164,80 +195,6 @@ export class PopoverComponent implements OnDestroy {
   private detachOverlay(): void {
     this.overlayRef?.dispose();
     this.overlayRef = null;
-  }
-
-  private positionsFor(pl: PopoverPlacement): ConnectedPosition[] {
-    const map: Record<PopoverPlacement, ConnectedPosition> = {
-      'bottom-start': {
-        originX: 'start',
-        originY: 'bottom',
-        overlayX: 'start',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      'bottom-end': {
-        originX: 'end',
-        originY: 'bottom',
-        overlayX: 'end',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      bottom: {
-        originX: 'center',
-        originY: 'bottom',
-        overlayX: 'center',
-        overlayY: 'top',
-        offsetY: GAP,
-      },
-      'top-start': {
-        originX: 'start',
-        originY: 'top',
-        overlayX: 'start',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      'top-end': {
-        originX: 'end',
-        originY: 'top',
-        overlayX: 'end',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      top: {
-        originX: 'center',
-        originY: 'top',
-        overlayX: 'center',
-        overlayY: 'bottom',
-        offsetY: -GAP,
-      },
-      left: {
-        originX: 'start',
-        originY: 'center',
-        overlayX: 'end',
-        overlayY: 'center',
-        offsetX: -GAP,
-      },
-      right: {
-        originX: 'end',
-        originY: 'center',
-        overlayX: 'start',
-        overlayY: 'center',
-        offsetX: GAP,
-      },
-    };
-    const flip: Record<PopoverPlacement, PopoverPlacement> = {
-      'bottom-start': 'top-start',
-      'bottom-end': 'top-end',
-      bottom: 'top',
-      'top-start': 'bottom-start',
-      'top-end': 'bottom-end',
-      top: 'bottom',
-      left: 'right',
-      right: 'left',
-    };
-    const preferred = map[pl] ?? map['bottom-start'];
-    const fallback = map[flip[pl] ?? 'top-start'];
-    return [preferred, fallback];
   }
 
   private focusFirstPanelElement(): void {

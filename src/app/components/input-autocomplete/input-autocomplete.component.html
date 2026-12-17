@@ -1,11 +1,6 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-input-group>
   <input ply-input type="text" [attr.list]="suggestions()" placeholder="Start typing...">
-  <ply-icon name="chevron-down" ply-addon-end class="mr-3 w-4 h-4 stroke-slate-500"></ply-icon>
+  <ply-icon name="chevron-down" ply-addon-end class="me-3 w-4 h-4 stroke-slate-500"></ply-icon>
   <datalist [attr.id]="suggestions()">
     <ng-content></ng-content>
   </datalist>

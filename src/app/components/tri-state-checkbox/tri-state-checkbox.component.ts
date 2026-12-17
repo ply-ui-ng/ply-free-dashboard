@@ -1,14 +1,12 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   forwardRef,
-  input,
-  model,
+  input, model,
+
+  signal,
+  booleanAttribute,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
@@ -70,7 +68,18 @@ export class TriStateCheckboxComponent implements ControlValueAccessor {
    * @example
    * <ply-tri-state-checkbox [disabled]="true" [(ngModel)]="value">Locked</ply-tri-state-checkbox>
    */
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
 
   /**
    * Current tri-state value. Prefer `[(ngModel)]` / `formControlName` in forms.
@@ -91,15 +100,15 @@ export class TriStateCheckboxComponent implements ControlValueAccessor {
 
   protected readonly hostCls = computed(() => cn('inline-block', this.extraClass()));
 
-  private onChange: (value: TriCheckboxState) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: TriCheckboxState) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   readonly isChecked = computed(() => this.state() === true);
   readonly isIndeterminate = computed(() => this.state() === 'indeterminate');
 
   readonly checkboxClasses = computed(() =>
     cn(
-      'peer mt-1 mr-2 h-4 w-4 min-w-4 max-w-4 cursor-pointer appearance-none rounded border border-slate-300 bg-slate-50 dark:border-slate-600 dark:bg-slate-800',
+      'peer mt-1 me-2 h-4 w-4 min-w-4 max-w-4 cursor-pointer appearance-none rounded border border-slate-300 bg-slate-50 dark:border-slate-600 dark:bg-slate-800',
       'hover:border-slate-400 dark:hover:border-slate-500',
       'disabled:cursor-default disabled:opacity-50 disabled:hover:border-slate-300 dark:disabled:hover:border-slate-600',
       {
@@ -130,7 +139,7 @@ export class TriStateCheckboxComponent implements ControlValueAccessor {
    */
   onClick(event: Event): void {
     event.preventDefault();
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
     const next = this.nextState(this.state());
@@ -152,7 +161,7 @@ export class TriStateCheckboxComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 
   private nextState(current: TriCheckboxState): TriCheckboxState {

@@ -1,11 +1,10 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Injectable, signal } from '@angular/core';
 
 /**
- * A service to control the visibility state of the application sidebar.
+ * Open/close boolean for a simple app rail (the docs site sidebar uses this).
+ * It is not a layout primitive. For a docs/section rail copy `sidenav`.
+ * For product chrome (page/dashboard modes, drawers, mini rail) copy `shell`
+ * and use `ShellService` from that tree.
  *
  * @example
  * sidebar = inject(SidebarService);

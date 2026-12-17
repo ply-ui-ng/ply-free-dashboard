@@ -1,8 +1,4 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
-import { Component, InjectionToken, forwardRef, input, model, ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
+import { Component, InjectionToken, forwardRef, input, model, ChangeDetectionStrategy, booleanAttribute, computed, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export const RADIO_GROUP = new InjectionToken<RadioGroupComponent>('RadioGroup');
@@ -28,7 +24,7 @@ let radioGroupIdCounter = 0;
     role: 'radiogroup',
     '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-labelledby]': 'groupLabel() ? labelId : (labelledBy() || null)',
-    '[attr.aria-disabled]': 'disabled() ? true : null',
+    '[attr.aria-disabled]': 'isDisabled() ? true : null',
   },
   providers: [
     {
@@ -44,7 +40,18 @@ export class RadioGroupComponent implements ControlValueAccessor {
   readonly value = model<unknown>(undefined);
 
   /** Disables all radio buttons within this group when true. */
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+  private readonly formDisabled = signal(false);
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
 
   /** Visible group label; wired to aria-labelledby for screen readers. */
   readonly groupLabel = input('');
@@ -61,8 +68,8 @@ export class RadioGroupComponent implements ControlValueAccessor {
   /** Element id for the optional visible group label. */
   readonly labelId = `ply-radio-group-label-${radioGroupIdCounter++}`;
 
-  private onChange: (value: unknown) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (value: unknown) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
 
   writeValue(value: unknown): void {
     this.value.set(value);
@@ -77,11 +84,11 @@ export class RadioGroupComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+    this.formDisabled.set(isDisabled);
   }
 
   select(value: unknown): void {
-    if (!this.disabled()) {
+    if (!this.isDisabled()) {
       this.value.set(value);
       this.onChange(value);
       this.onTouched();

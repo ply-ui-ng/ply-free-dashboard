@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   ElementRef,
   HostListener,
@@ -10,12 +6,13 @@ import { Component,
   forwardRef,
   inject,
   input,
-  model,
+
   signal,
   viewChild,
   ChangeDetectionStrategy, booleanAttribute, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { injectElementDirection } from '../direction/inject-direction';
 import { cn } from '../tw-merge/tw-merge';
 
 const PANEL_WIDTH  = 248;
@@ -41,6 +38,7 @@ let colorPickerIdCounter = 0;
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ColorPickerComponent), multi: true }]
 })
 export class ColorPickerComponent implements OnDestroy {
+  private readonly writingDirection = injectElementDirection();
   /** Prerendering destroys the app after render; there is nothing to unbind on the server. */
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly panelId = `ply-color-picker-panel-${++colorPickerIdCounter}`;
@@ -56,21 +54,37 @@ export class ColorPickerComponent implements OnDestroy {
 
   readonly trigger = viewChild<ElementRef<HTMLButtonElement>>('trigger');
 
-  readonly disabled = model(false);
+  /** Whether the control is disabled (consumer-facing input). */
+
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+
+  /** Disabled state applied by Angular Forms via `setDisabledState`. */
+
+
+  private readonly formDisabled = signal(false);
+
+
+  /** Effective disabled state: consumer `disabled` input OR forms-disabled. */
+
+
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
 
   readonly isOpen    = signal(false);
   readonly value     = signal('#3b82f6');
   readonly hexInput  = signal('#3b82f6');
   readonly panelStyle = signal<Record<string, string>>({});
 
-  private onChange: (v: string) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (v: string) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
   private el = inject(ElementRef);
 
   toggle() { this.isOpen() ? this.close() : this.open(); }
 
   open() {
-    if (this.disabled()) return;
+    if (!this.isSsrSafeBrowser || this.isDisabled()) return;
     this.isOpen.set(true);
     this.calcPosition();
     window.addEventListener('scroll', this.onScrollResize, true);
@@ -79,6 +93,7 @@ export class ColorPickerComponent implements OnDestroy {
 
   close() {
     this.isOpen.set(false);
+    if (!this.isSsrSafeBrowser) return;
     window.removeEventListener('scroll', this.onScrollResize, true);
     window.removeEventListener('resize', this.onScrollResize);
   }
@@ -86,15 +101,17 @@ export class ColorPickerComponent implements OnDestroy {
   private onScrollResize = () => { if (this.isOpen()) this.calcPosition(); };
 
   private calcPosition() {
+    if (!this.isSsrSafeBrowser) return;
     const btn = this.trigger()?.nativeElement;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    let top  = rect.bottom + GAP >= vh - PANEL_HEIGHT
+    const top  = rect.bottom + GAP >= vh - PANEL_HEIGHT
       ? Math.max(GAP, rect.top - GAP - PANEL_HEIGHT)
       : rect.bottom + GAP;
-    let left = Math.max(GAP, Math.min(rect.left, vw - PANEL_WIDTH - GAP));
+    const aligned = this.writingDirection() === 'rtl' ? rect.right - PANEL_WIDTH : rect.left;
+    const left = Math.max(GAP, Math.min(aligned, vw - PANEL_WIDTH - GAP));
     this.panelStyle.set({ position: 'fixed', top: `${top}px`, left: `${left}px`, width: `${PANEL_WIDTH}px`, zIndex: '10000' });
   }
 
@@ -136,5 +153,5 @@ export class ColorPickerComponent implements OnDestroy {
   writeValue(v: string)                    { this.value.set(v ?? '#3b82f6'); this.hexInput.set(this.value()); }
   registerOnChange(fn: (v: string) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void)         { this.onTouched = fn; }
-  setDisabledState(d: boolean)              { this.disabled.set(d); }
+  setDisabledState(d: boolean)              { this.formDisabled.set(d); }
 }

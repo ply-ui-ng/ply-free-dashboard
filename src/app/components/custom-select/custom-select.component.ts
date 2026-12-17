@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import { Component,
   ElementRef,
   OnDestroy,
@@ -12,25 +8,33 @@ import { Component,
   output,
   signal,
   viewChild,
+  contentChild,
   ChangeDetectionStrategy, booleanAttribute, PLATFORM_ID } from '@angular/core';
-import { NgStyle, isPlatformBrowser } from '@angular/common';
+import { NgStyle, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
-import { cn } from '../tw-merge/tw-merge';
+import { cn, PRIMARY_SOFT } from '../tw-merge/tw-merge';
+import { BASE_UI_I18N } from '../i18n/i18n';
+import { CustomSelectOptionDirective } from './custom-select-option.directive';
 
 let customSelectIdCounter = 0;
 
 /**
- * A searchable dropdown select component.
+ * A searchable dropdown select component. Bind `[(ngModel)]`, `formControlName`, or `[formField]`.
+ * Override option rows with `<ng-template plySelectOption>`. Unit tests: `CustomSelectHarness`
+ * with `TestbedHarnessEnvironment.loader(fixture)`.
  *
  * @example
  * <ply-custom-select [(ngModel)]="selectedId" [options]="users" displayKey="name" valueKey="id">
+ *   <ng-template plySelectOption let-option let-label="label">
+ *     <span>{{ label }}</span>
+ *   </ng-template>
  * </ply-custom-select>
  */
 @Component({
   selector: 'ply-custom-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgStyle, FormsModule, IconComponent],
+  imports: [NgStyle, NgTemplateOutlet, FormsModule, IconComponent],
   templateUrl: './custom-select.component.html',
   host: {
     '[class]': 'hostCls()',
@@ -43,6 +47,7 @@ let customSelectIdCounter = 0;
 export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
   /** Prerendering destroys the app after render; there is nothing to unbind on the server. */
   private readonly isSsrSafeBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  protected readonly i18n = inject(BASE_UI_I18N);
   readonly extraClass = input('', { alias: 'class' });
   readonly label = input('');
   readonly placeholder = input('Select an option');
@@ -61,6 +66,7 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
   readonly disabled = this._disabled.asReadonly();
 
   readonly buttonElement = viewChild<ElementRef<HTMLButtonElement>>('buttonElement');
+  protected readonly optionTemplate = contentChild(CustomSelectOptionDirective);
 
   readonly isOpen = signal(false);
   readonly selectedOption = signal<unknown>(null);
@@ -72,8 +78,8 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
   readonly labelId = `ply-select-label-${customSelectIdCounter++}`;
 
   private el = inject(ElementRef);
-  private onChange: (v: unknown) => void = () => {};
-  private onTouched: () => void = () => {};
+  private onChange: (v: unknown) => void = () => undefined;
+  private onTouched: () => void = () => undefined;
   private typeaheadBuffer = '';
   private typeaheadTimeout?: number;
   private positionTimeout?: number;
@@ -245,6 +251,14 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
       (this.valueKey()
         ? (opt as Record<string, unknown>)[this.valueKey()]
         : opt) === this.selectedOption()
+    );
+  }
+
+  protected optionRowClass(option: unknown, index: number): string {
+    const highlighted = this.isSelected(option) || this.activeIndex() === index;
+    return cn(
+      'relative cursor-pointer select-none py-2 px-4 transition-colors duration-150',
+      highlighted ? PRIMARY_SOFT : 'hover:bg-slate-100 dark:hover:bg-slate-700',
     );
   }
 

@@ -1,28 +1,27 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
   computed,
   effect,
   inject,
   input,
   signal,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { IconComponent } from '../icon/icon.component';
-import { IconButtonDirective } from '../button/ply-icon-button.directive';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { BreadcrumbItemComponent } from '../breadcrumb/breadcrumb-item/breadcrumb-item.component';
-import { IconButtonColor, SidenavLayoutMode } from '../types';
+import { IconStrokedButtonColor, SidenavLayoutMode } from '../types';
 import { cn } from '../tw-merge/tw-merge';
+import { injectTimers } from '../safe-timer/safe-timer';
+import { IconButtonDirective } from '../button/ply-icon-button.directive';
 
 /**
  * Responsive section shell with a left nav rail and scrollable body.
@@ -33,7 +32,7 @@ import { cn } from '../tw-merge/tw-merge';
  * <ply-sidenav>
  *   <ply-sidenav-nav>
  *     <ply-nav-list>
- *       <button ply-list-item routerLink="overview" routerLinkActive="text-blue-500!">Overview</button>
+ *       <button ply-list-item routerLink="overview" routerLinkActive="!text-blue-600 dark:!text-blue-400">Overview</button>
  *     </ply-nav-list>
  *   </ply-sidenav-nav>
  *   <ply-sidenav-body>
@@ -54,8 +53,11 @@ import { cn } from '../tw-merge/tw-merge';
 })
 export class SidenavComponent implements AfterViewInit {
   private readonly router = inject(Router);
-  private readonly el = inject(ElementRef);
+  private readonly el = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** Timers cancelled automatically on destroy — see utils/safe-timer. */
+  private readonly timers = injectTimers();
 
   /**
    * Extra host classes merged via `cn()`.
@@ -71,7 +73,7 @@ export class SidenavComponent implements AfterViewInit {
    * @example
    * <ply-sidenav color="accent"></ply-sidenav>
    */
-  readonly color = input<IconButtonColor | undefined>(undefined);
+  readonly color = input<IconStrokedButtonColor | undefined>(undefined);
 
   /**
    * Layout chrome mode. `auto` follows the viewport `lg` breakpoint;
@@ -82,9 +84,7 @@ export class SidenavComponent implements AfterViewInit {
    */
   readonly layout = input<SidenavLayoutMode>('auto');
 
-  protected readonly hostCls = computed(() =>
-    cn('flex flex-col w-full h-full overflow-hidden', this.extraClass()),
-  );
+  protected readonly hostCls = computed(() => cn('flex flex-col w-full h-full overflow-hidden', this.extraClass()));
 
   /** Whether the mobile hamburger bar should render. */
   readonly showMobileBar = computed(() => {
@@ -109,14 +109,14 @@ export class SidenavComponent implements AfterViewInit {
     const open = this.navBarOpen();
     const mode = this.layout();
     const base =
-      'h-full w-60 min-w-60 max-w-60 shrink-0 overflow-y-auto border-r border-slate-200 bg-slate-50 py-4 transition-all duration-300 dark:border-slate-700 dark:bg-slate-900';
+      'h-full w-60 min-w-60 max-w-60 shrink-0 overflow-y-auto border-e border-slate-200 bg-slate-50 py-4 transition-all duration-300 dark:border-slate-700 dark:bg-slate-900';
     if (mode === 'desktop') {
-      return cn(base, 'ml-0');
+      return cn(base, 'ms-0');
     }
     if (mode === 'mobile') {
-      return cn(base, open ? 'ml-0' : '-ml-60');
+      return cn(base, open ? 'ms-0' : '-ms-60');
     }
-    return cn(base, open ? 'ml-0' : '-ml-60', 'lg:ml-0');
+    return cn(base, open ? 'ms-0' : '-ms-60', 'lg:ms-0');
   });
 
   readonly bodyClass = computed(() => {
@@ -141,7 +141,12 @@ export class SidenavComponent implements AfterViewInit {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => this.updateSelectedLabel());
+      .subscribe(() => {
+        // A chosen page should collapse the mobile drawer. Desktop keeps the
+        // rail via `lg:ms-0` inside navRailClass.
+        this.navBarOpen.set(false);
+        this.updateSelectedLabel();
+      });
 
     effect(() => {
       // Collapse the drawer when entering forced mobile preview.
@@ -156,12 +161,21 @@ export class SidenavComponent implements AfterViewInit {
   }
 
   updateSelectedLabel() {
-    setTimeout(() => {
+    this.timers.setTimeout(() => {
       // Scope to this shell's nav slot so nested demos / pages with
-      // `!text-blue-500` (or their own sidenav) do not steal the label.
-      const nav = this.el.nativeElement.querySelector('ply-sidenav-nav');
+      // active text utilities (or their own sidenav) do not steal the label.
+      // Match AA `blue-600` and the legacy `blue-500` class, in both Tailwind
+      // important placements (`!text-…` and `text-…!`), plus `aria-current`.
+      const nav = this.el.nativeElement.querySelector('ply-sidenav-nav') as HTMLElement | null;
       const activeElement = (nav ?? this.el.nativeElement).querySelector(
-        '.\\!text-blue-500',
+        [
+          '.\\!text-blue-600',
+          '.text-blue-600\\!',
+          '.\\!text-blue-500',
+          '.text-blue-500\\!',
+          '[aria-current="page"]',
+          '[aria-current="location"]',
+        ].join(', '),
       ) as HTMLElement | null;
       if (activeElement) {
         const label =
@@ -185,8 +199,37 @@ export class SidenavComponent implements AfterViewInit {
           }
           previous = previous.previousElementSibling as HTMLElement | null;
         }
+
+        this.scrollActiveItemToTop(activeElement, nav);
       }
     }, 50);
+  }
+
+  /** Bring the active list item to the top of the sidenav (⌘K / deep links). */
+  private scrollActiveItemToTop(active: HTMLElement, nav: HTMLElement | null) {
+    if (!this.isBrowser) return;
+    const scroller = this.findScrollContainer(active, nav);
+    if (!scroller) return;
+
+    const scrollerRect = scroller.getBoundingClientRect();
+    const itemRect = active.getBoundingClientRect();
+    const fullyVisible = itemRect.top >= scrollerRect.top && itemRect.bottom <= scrollerRect.bottom;
+    if (fullyVisible) return;
+
+    const top = scroller.scrollTop + (itemRect.top - scrollerRect.top) - 8;
+    scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  private findScrollContainer(from: HTMLElement, fallback: HTMLElement | null): HTMLElement | null {
+    let current: HTMLElement | null = from.parentElement;
+    while (current && current !== this.el.nativeElement) {
+      const overflowY = getComputedStyle(current).overflowY;
+      if ((overflowY === 'auto' || overflowY === 'scroll') && current.scrollHeight > current.clientHeight + 1) {
+        return current;
+      }
+      current = current.parentElement;
+    }
+    return fallback;
   }
 
   openNavBar() {

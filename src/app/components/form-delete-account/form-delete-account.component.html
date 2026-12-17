@@ -1,10 +1,5 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card>
-  <div class="p-8 flex flex-col gap-6">
+  <form class="p-8 flex flex-col gap-6" (submit)="onSubmit($event)">
 
     <div class="flex items-start gap-4 p-5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50">
       <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/50 flex items-center justify-center shrink-0">
@@ -19,9 +14,9 @@
     <div>
       <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
         Before proceeding, consider
-        <a href="#" class="text-blue-600 dark:text-blue-400 underline underline-offset-2">exporting your data</a>
+        <a [routerLink]="exportLink()" class="text-blue-600 dark:text-blue-400 underline underline-offset-2">exporting your data</a>
         or
-        <a href="#" class="text-blue-600 dark:text-blue-400 underline underline-offset-2">transferring ownership</a>
+        <a [routerLink]="transferLink()" class="text-blue-600 dark:text-blue-400 underline underline-offset-2">transferring ownership</a>
         to another team member.
       </p>
       <div class="flex flex-col gap-2.5">
@@ -44,17 +39,19 @@
       <ply-label class="text-[10px]! uppercase font-light! tracking-[2px]!">Type DELETE to confirm</ply-label>
       <input
         ply-input
+        name="confirmText"
         placeholder="DELETE"
         class="font-mono tracking-widest"
-        (input)="updateConfirm($event)" />
+        [(ngModel)]="confirmText" />
     </ply-input-group>
 
     <button
       ply-button
+      type="submit"
       [disabled]="!canDelete"
       class="w-full bg-red-600! hover:bg-red-700! border-red-600! text-white! disabled:opacity-40 disabled:cursor-not-allowed">
       Delete Account Permanently
     </button>
 
-  </div>
+  </form>
 </ply-card>

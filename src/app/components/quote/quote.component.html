@@ -1,14 +1,9 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <div [class]="containerClass()">
 
   <!-- Background Icon for icon-top -->
   @if (variant() === 'icon-top') {
   <ply-icon name="quote"
-    class="w-16 h-16 opacity-30 text-slate-300 dark:text-slate-700 stroke-current absolute top-0 left-0 -z-10"></ply-icon>
+    class="w-16 h-16 opacity-30 stroke-slate-300 dark:stroke-slate-700 absolute top-0 start-0 -z-10"></ply-icon>
   }
 
   <!-- Avatar Left Section -->
@@ -22,7 +17,7 @@
       <div class="text-xs font-bold mt-2 dark:text-white">{{ authorName() }}</div>
       }
       @if (authorRole()) {
-      <div class="text-xs text-slate-500 text-left">{{ authorRole() }}</div>
+      <div class="text-xs text-slate-500 text-start">{{ authorRole() }}</div>
       }
     </div>
   </div>
@@ -41,7 +36,7 @@
     <div [class]="authorClass()">
       <div class="font-bold text-slate-900 dark:text-white">{{ authorName() }}</div>
       @if (authorRole()) {
-      <div class="text-slate-500 text-left">{{ authorRole() }}</div>
+      <div class="text-slate-500 text-start">{{ authorRole() }}</div>
       }
     </div>
     }

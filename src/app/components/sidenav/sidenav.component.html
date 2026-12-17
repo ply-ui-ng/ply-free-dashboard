@@ -1,16 +1,12 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 @if (showMobileBar()) {
   <div [class]="mobileBarClass()">
     <button
-      ply-icon-button color="transparent"
+      ply-icon-button
+      color="transparent"
       (click)="openNavBar()"
       size="sm"
       aria-label="Toggle Navigation"
-      class="mr-3"
+      class="me-3"
       >
       <ply-icon [name]="navBarOpen() ? 'close' : 'more'"></ply-icon>
     </button>
@@ -23,7 +19,11 @@
   </div>
 }
 <div class="relative flex h-full w-full flex-1 overflow-hidden">
-  <div [class]="navRailClass()" (click)="onNavClick()">
+  <div
+    tabindex="0"
+    [class]="navRailClass()"
+    (click)="onNavClick()"
+    (keydown.enter)="onNavClick()">
     <ng-content select="ply-sidenav-nav"></ng-content>
   </div>
 

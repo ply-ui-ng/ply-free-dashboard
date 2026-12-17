@@ -1,8 +1,3 @@
-<!--
-  Ply (free tier) — https://ply-ui.com
-  Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-  Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
--->
 <ply-card class="mb-8">
         <div class="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-widest">Confirmation</h3>
@@ -13,6 +8,7 @@
           </div>
         </div>
         <ply-card-body class="p-6 flex flex-col flex-1">
+          <form class="contents" (submit)="onSubmit($event)">
           <div class="space-y-3 mb-6">
             <div class="flex justify-between text-xs">
               <span class="text-[10px]! uppercase font-light! tracking-[2px]! text-slate-400">Items</span>
@@ -35,7 +31,7 @@
             </div>
             <div class="flex justify-between text-xs items-start">
               <span class="text-[10px]! uppercase font-light! tracking-[2px]! text-slate-400 mt-0.5">Delivery</span>
-              <div class="text-right">
+              <div class="text-end">
                 <p class="font-bold text-slate-900 dark:text-white">Design St, 542</p>
                 <p class="text-slate-400">New York, NY 10012, USA</p>
               </div>
@@ -43,14 +39,14 @@
             <div class="flex justify-between text-xs items-start">
               <span class="text-[10px]! uppercase font-light! tracking-[2px]! text-slate-400 mt-0.5">Payment</span>
               <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2">
-                  <input type="radio" checked class="w-4 h-4 accent-slate-900">
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="payment" value="visa" class="w-4 h-4 accent-slate-900" [(ngModel)]="payment">
                   <span class="font-bold text-blue-600 italic">VISA 4521</span>
-                </div>
-                <div class="flex items-center gap-2 opacity-50">
-                  <input type="radio" class="w-4 h-4 accent-slate-900">
+                </label>
+                <label class="flex items-center gap-2" [class.opacity-50]="payment !== 'paypal'">
+                  <input type="radio" name="payment" value="paypal" class="w-4 h-4 accent-slate-900" [(ngModel)]="payment">
                   <span class="text-blue-800 font-bold italic">PayPal</span>
-                </div>
+                </label>
               </div>
             </div>
           </div>
@@ -75,14 +71,16 @@
           </div>
 
           <div class="mb-6">
-            <ply-checkbox class="text-xs text-slate-500">I accept the <span
-                class="text-slate-900 dark:text-white font-semibold">Terms and Conditions</span></ply-checkbox>
+            <ply-checkbox class="text-xs text-slate-500" name="acceptTerms" [(ngModel)]="acceptTerms">I accept the <a
+                [routerLink]="termsLink()"
+                class="text-slate-900 dark:text-white font-semibold">Terms and Conditions</a></ply-checkbox>
           </div>
 
           <div class="flex flex-col gap-4">
-            <button ply-button color="primary" class="w-full py-3">Proceed to Checkout</button>
-            <button
+            <button ply-button color="primary" type="submit" class="w-full py-3">Proceed to Checkout</button>
+            <button type="button"
               class="text-[10px]! uppercase font-light! tracking-[2px]! text-slate-400 hover:text-slate-600 transition-colors w-full text-center py-2">Back</button>
           </div>
+          </form>
         </ply-card-body>
       </ply-card>

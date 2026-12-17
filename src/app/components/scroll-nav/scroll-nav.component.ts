@@ -1,7 +1,3 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   AfterViewInit,
   Component,
@@ -24,6 +20,7 @@ import { Subject, fromEvent } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { cn } from '../tw-merge/tw-merge';
+import { injectTimers } from '../safe-timer/safe-timer';
 
 /** Offset from the top of the content pane used to pick the active section. */
 const ACTIVATION_OFFSET_PX = 48;
@@ -66,12 +63,17 @@ export class ScrollNavComponent implements AfterViewInit, OnDestroy {
   private windowResizeBound = false;
   private platformId = inject(PLATFORM_ID);
   private destroyRef = inject(DestroyRef);
+  /** Timers cancelled automatically on destroy — see utils/safe-timer. */
+  private readonly timers = injectTimers();
+  private initRaf?: number;
+  private tempScrollCleanup?: () => void;
+  private tempScrollTimer?: ReturnType<typeof setTimeout>;
 
   ngAfterViewInit() {
     if (!isPlatformBrowser(this.platformId)) return;
 
     this.initialize();
-    requestAnimationFrame(() => this.initialize());
+    this.initRaf = requestAnimationFrame(() => this.initialize());
   }
 
   private initialize() {
@@ -114,6 +116,10 @@ export class ScrollNavComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy() {
     this.itemsDestroy$.next();
     this.itemsDestroy$.complete();
+    if (this.initRaf !== undefined) {
+      cancelAnimationFrame(this.initRaf);
+    }
+    this.tempScrollCleanup?.();
   }
 
   /**
@@ -220,9 +226,15 @@ export class ScrollNavComponent implements AfterViewInit, OnDestroy {
     scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 
     const syncActive = () => this.updateActiveItem();
+    this.tempScrollCleanup?.();
+    this.timers.clear(this.tempScrollTimer);
     scrollEl.addEventListener('scroll', syncActive, { passive: true });
-    window.setTimeout(() => {
+    this.tempScrollCleanup = () => {
       scrollEl.removeEventListener('scroll', syncActive);
+      this.tempScrollCleanup = undefined;
+    };
+    this.tempScrollTimer = this.timers.setTimeout(() => {
+      this.tempScrollCleanup?.();
       syncActive();
     }, 800);
   }

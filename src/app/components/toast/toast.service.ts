@@ -1,10 +1,7 @@
-// Ply (free tier) — https://ply-ui.com
-// Free to use in unlimited projects. Do not redistribute this source as a library, kit, or template collection.
-// Full license terms: https://github.com/ply-ui-ng/ply/blob/main/LICENSE.md
-
 import {
   Injectable,
   ApplicationRef,
+  ComponentRef,
   createComponent,
   EnvironmentInjector,
   inject,
@@ -13,7 +10,6 @@ import {
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ToastComponent } from './toast.component';
 import { ToastAction, ToastColor, ToastPosition } from '../types';
-import { injectTimers } from '../safe-timer/safe-timer';
 
 /**
  * Options passed to ToastService.show and the color shortcuts.
@@ -28,7 +24,7 @@ export interface ToastConfig {
   duration?: number;
   /** `ply-icon` name. Defaults from `color` when omitted. */
   icon?: string;
-  /** Viewport corner. Defaults to `top-right`. */
+  /** Viewport corner. Defaults to `top-end` (the inline end, so it follows `dir`). */
   position?: ToastPosition;
   /** Optional inline button (e.g. Undo). `{ label, onClick, dismiss? }`. */
   action?: ToastAction;
@@ -61,8 +57,9 @@ export interface ToastItem {
 }
 
 /**
- * Imperative toast API. Mounts a live region on first use.
+ * Imperative stacked toast API with expandable deck, swipe-to-dismiss, hover pause, and a reduced-motion static list.
  * SSR-safe: skips DOM work off the browser; creates and appends the host via `DOCUMENT`.
+ * Do not place `ply-toast-container` in templates.
  *
  * @example
  * this.toast.success('Copied');
@@ -72,14 +69,13 @@ export interface ToastItem {
   providedIn: 'root',
 })
 export class ToastService {
-  /** Timers cancelled with the injector — see utils/safe-timer. */
-  private readonly timers = injectTimers();
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
   private appRef = inject(ApplicationRef);
   private environmentInjector = inject(EnvironmentInjector);
 
   private hostEl?: HTMLElement;
+  private toastRef?: ComponentRef<ToastComponent>;
   private toastComponent?: ToastComponent;
   private nextId = 0;
   private defaultDuration = 4000;
@@ -98,8 +94,14 @@ export class ToastService {
     });
 
     this.appRef.attachView(componentRef.hostView);
+    this.toastRef = componentRef;
     this.toastComponent = componentRef.instance;
     this.hostEl = hostEl;
+    this.toastRef.changeDetectorRef.detectChanges();
+  }
+
+  private refresh() {
+    this.toastRef?.changeDetectorRef.detectChanges();
   }
 
   /**
@@ -118,17 +120,13 @@ export class ToastService {
       color: config.color || 'primary',
       icon: config.icon || this.getDefaultIcon(config.color),
       duration: config.duration ?? this.defaultDuration,
-      position: config.position || 'top-right',
+      position: config.position || 'top-end',
       removing: false,
       action: config.action,
     };
 
     this.toastComponent.addToast(toast);
-
-    if (toast.duration > 0) {
-      this.timers.setTimeout(() => this.dismiss(id), toast.duration);
-    }
-
+    this.refresh();
     return id;
   }
 
@@ -138,14 +136,8 @@ export class ToastService {
    * this.toast.dismiss(id);
    */
   dismiss(id: number) {
-    if (!this.toastComponent) return;
-    this.toastComponent.removeToast(id);
-
-    this.timers.setTimeout(() => {
-      if (this.toastComponent) {
-        this.toastComponent.cleanToast(id);
-      }
-    }, 300);
+    this.toastComponent?.dismissById(id);
+    this.refresh();
   }
 
   /**
@@ -229,15 +221,8 @@ export class ToastService {
    * this.toast.clearAll();
    */
   clearAll() {
-    if (!this.toastComponent) return;
-    this.toastComponent.toasts.set(
-      this.toastComponent.toasts().map((t) => ({ ...t, removing: true })),
-    );
-    this.timers.setTimeout(() => {
-      if (this.toastComponent) {
-        this.toastComponent.toasts.set([]);
-      }
-    }, 300);
+    this.toastComponent?.dismissAll();
+    this.refresh();
   }
 
   private getDefaultIcon(color?: ToastColor): string {
